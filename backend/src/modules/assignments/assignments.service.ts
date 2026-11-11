@@ -101,6 +101,7 @@ export const assignmentsService = {
       }
       return {
         id: a.id,
+        lessonId: a.lessonId,
         type: 'course' as const,
         title: a.title,
         titleAr: a.titleAr,

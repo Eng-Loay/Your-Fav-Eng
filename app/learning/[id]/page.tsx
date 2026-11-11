@@ -812,7 +812,7 @@ export default function LearningPage() {
                   <Button
                     size="lg"
                     className="gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-8 font-bold text-white hover:opacity-90"
-                    onClick={() => router.push(`/dashboard/assignments`)}
+                    onClick={() => router.push(`/dashboard/assignments?lesson=${encodeURIComponent(currentLesson.id)}`)}
                   >
                     <NotebookPen className="h-4 w-4" />
                     {locale === "ar" ? "عرض الواجب" : "View Assignment"}

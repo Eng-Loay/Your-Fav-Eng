@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { m } from "framer-motion"
 import { FileText, BookOpen, GraduationCap, Calendar, Send, CheckCircle2 } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
@@ -16,10 +16,23 @@ export default function StudentAssignmentsPage() {
   const [autoAnswers, setAutoAnswers] = useState<Record<string, Record<string, string | string[]>>>({})
 
   const { data: res, refetch } = useApi(() => api.getStudentAssignments())
-  const list = (() => {
+  const allAssignments = (() => {
     const r = res as { data?: any[] } | any[] | undefined
     return Array.isArray(r) ? r : (r?.data ?? [])
   })()
+
+  // A lesson's "View Assignment" button links here with ?lesson=<lessonId>: show only that homework.
+  const [lessonFilter, setLessonFilter] = useState<string | null>(null)
+  useEffect(() => {
+    setLessonFilter(new URLSearchParams(window.location.search).get("lesson"))
+  }, [])
+  const filtered = lessonFilter ? allAssignments.filter((a: any) => a.lessonId === lessonFilter) : []
+  const filtering = !!lessonFilter && filtered.length > 0
+  const list = filtering ? filtered : allAssignments
+  const showAll = () => {
+    setLessonFilter(null)
+    window.history.replaceState(null, "", window.location.pathname)
+  }
 
   const setAnswer = (assignmentId: string, questionId: string, value: string | string[]) => {
     setAutoAnswers((prev) => ({
@@ -88,6 +101,16 @@ export default function StudentAssignmentsPage() {
         <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الواجبات" : "Assignments"}</h2>
         <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "عرض وتسليم الواجبات" : "View and submit your assignments"}</p>
       </m.div>
+
+      {filtering && (
+        <button
+          type="button"
+          onClick={showAll}
+          className="text-sm font-semibold text-primary hover:underline"
+        >
+          {locale === "ar" ? "عرض كل الواجبات" : "Show all assignments"}
+        </button>
+      )}
 
       {list.length === 0 ? (
         <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 p-12 text-center">
