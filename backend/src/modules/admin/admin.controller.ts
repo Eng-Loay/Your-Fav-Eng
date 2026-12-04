@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import { AuthRequest } from '../../middleware/auth';
 import { ApiResponse } from '../../utils/apiResponse';
+import { errorDetails } from '../../utils/errorDetails';
 import { adminService } from './admin.service';
 import { messagesService } from '../messages/messages.service';
 
@@ -1255,14 +1256,15 @@ export const adminController = {
   },
 
   async syncCourseContent(req: AuthRequest, res: Response) {
+    const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
     try {
-      const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
       const { chapters } = req.body;
       const result = await adminService.syncCourseContent(id, chapters ?? []);
       if (!result) return ApiResponse.notFound(res, 'Course not found');
       return ApiResponse.success(res, result, 'Content synced');
     } catch (err) {
-      return ApiResponse.error(res, 'Failed to sync course content', 500);
+      console.error(`[admin.syncCourseContent] Failed to sync content for course ${id}:`, err);
+      return ApiResponse.error(res, 'Failed to sync course content', 500, errorDetails(err));
     }
   },
 

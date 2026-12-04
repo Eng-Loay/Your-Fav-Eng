@@ -404,14 +404,18 @@ export const coursesService = {
       },
     });
 
-    const filterLesson = <T extends { videoUrl: string | null; content: string | null; pdfUrl: string | null; description: string | null; attachments: unknown[]; isFree: boolean; isPreview: boolean }>(l: T) => {
+    const canSeeTeacherContent = userRole === 'ADMIN' || (!!userId && course.instructorId === userId);
+
+    const filterLesson = <T extends { type: string; videoUrl: string | null; content: string | null; pdfUrl: string | null; description: string | null; attachments: unknown[]; isFree: boolean; isPreview: boolean }>(l: T) => {
       const { videoUrl, content, pdfUrl, description, attachments, ...rest } = l;
-      if (isEnrolled) {
-        return { ...rest, videoUrl, content, pdfUrl, description, attachments };
+      // Assignment content contains the answer key. Never return it to students through the curriculum.
+      const safeContent = l.type === 'ASSIGNMENT' && !canSeeTeacherContent ? null : content;
+      if (isEnrolled || canSeeTeacherContent) {
+        return { ...rest, videoUrl, content: safeContent, pdfUrl, description, attachments };
       }
       const canAccessFree = (l.isFree === true) || (l.isPreview === true);
       if (canAccessFree) {
-        return { ...rest, videoUrl, content, pdfUrl, description, attachments };
+        return { ...rest, videoUrl, content: safeContent, pdfUrl, description, attachments };
       }
       return { ...rest, attachments: [] };
     };

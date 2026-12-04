@@ -184,6 +184,37 @@ export interface SendNotificationInput {
   userIds?: string[];
 }
 
+/** Lesson shape accepted by the course content sync endpoint. */
+export interface SyncLessonInput {
+  id?: string;
+  title: string;
+  titleAr?: string;
+  type?: string;
+  duration?: number;
+  isFree?: boolean;
+  allowDownload?: boolean;
+  videoUrl?: string;
+  content?: string;
+  meetingProvider?: string;
+  meetingUrl?: string;
+  scheduledAt?: string;
+  attachments?: Array<{ id?: string; name: string; url: string; type: string }>;
+}
+
+/** Chapter/sub-section shape accepted by the course content sync endpoint. */
+export interface SyncSectionInput {
+  id?: string;
+  title: string;
+  titleAr?: string;
+  lessons: SyncLessonInput[];
+  subsections?: Array<{
+    id?: string;
+    title: string;
+    titleAr?: string;
+    lessons: SyncLessonInput[];
+  }>;
+}
+
 export const adminService = {
   // ==================== DASHBOARD ====================
   async getDashboardStats() {
@@ -3324,6 +3355,48 @@ export const adminService = {
     });
   },
 
+  /**
+   * @internal Create Zoom meetings for LIVE_SESSION lessons that need one and write the
+   * resulting join URL back onto the payload.
+   *
+   * This MUST run before the interactive transaction opens. `createZoomMeeting` reads the
+   * platform settings through the global Prisma client, and this app pins
+   * `connection_limit=1` (see config/database.ts). A global query issued while the
+   * transaction holds the single pooled connection waits forever for that connection, so the
+   * transaction times out (P2028) and the whole save fails. Doing the network call up front
+   * also keeps Zoom's response time out of the transaction.
+   */
+  async _prepareZoomMeetings(chapters: SyncSectionInput[]) {
+    const lessons: SyncLessonInput[] = [];
+    for (const ch of chapters) {
+      lessons.push(...(ch.lessons ?? []));
+      for (const sub of ch.subsections ?? []) {
+        lessons.push(...(sub.lessons ?? []));
+      }
+    }
+
+    for (const les of lessons) {
+      if ((les.type?.toUpperCase() || 'VIDEO') !== 'LIVE_SESSION') continue;
+      if ((les.meetingProvider ?? 'zoom') !== 'zoom') continue;
+      if (les.meetingUrl || !les.scheduledAt) continue;
+
+      const startTime = new Date(les.scheduledAt);
+      if (isNaN(startTime.getTime())) continue;
+
+      try {
+        const zoomMeeting = await createZoomMeeting({
+          topic: les.titleAr ?? les.title,
+          startTime,
+          durationMinutes: les.duration ?? 60,
+        });
+        if (zoomMeeting) les.meetingUrl = zoomMeeting.joinUrl;
+      } catch (err) {
+        // A Zoom outage must not block saving the rest of the course content.
+        console.error('[syncCourseContent] Failed to create Zoom meeting:', err);
+      }
+    }
+  },
+
   /** @internal Upsert a single chapter/sub-section row; returns its id */
   async _upsertChapterRow(
     tx: Omit<Prisma.TransactionClient, '$connect' | '$disconnect' | '$on' | '$transaction' | '$use'>,
@@ -3357,25 +3430,25 @@ export const adminService = {
     chapterId: string,
     courseId: string,
     instructorId: string,
-    lessons: Array<{
-      id?: string;
-      title: string;
-      titleAr?: string;
-      type?: string;
-      duration?: number;
-      isFree?: boolean;
-      allowDownload?: boolean;
-      videoUrl?: string;
-      content?: string;
-      meetingProvider?: string;
-      meetingUrl?: string;
-      scheduledAt?: string;
-      attachments?: Array<{ id?: string; name: string; url: string; type: string }>;
-    }>
+    lessons: SyncLessonInput[]
   ) {
     const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const isValidUuid = (s: string | undefined): s is string => !!s && UUID_REGEX.test(s);
     const keptLessonIds = new Set<string>();
+
+    // One query per chapter instead of one per lesson: every lesson round-trip goes over the
+    // network pooler, and this transaction holds the app's only pooled connection.
+    const existingLessonIds = new Set(
+      (await tx.lesson.findMany({ where: { chapterId }, select: { id: true } })).map((l) => l.id)
+    );
+    const lessonsWithAttachments = new Set(
+      (
+        await tx.lessonAttachment.findMany({
+          where: { lesson: { chapterId } },
+          select: { lessonId: true },
+        })
+      ).map((a) => a.lessonId)
+    );
 
     for (let lesIdx = 0; lesIdx < lessons.length; lesIdx++) {
       const les = lessons[lesIdx];
@@ -3386,21 +3459,15 @@ export const adminService = {
       const videoUrl = type === 'PDF' ? undefined : (les.videoUrl ?? undefined);
       const pdfUrl = type === 'PDF' ? (les.videoUrl ?? undefined) : undefined;
 
-      let meetingUrl = les.meetingUrl ?? null;
+      const meetingUrl = les.meetingUrl ?? null;
       const meetingProvider = type === 'LIVE_SESSION' ? (les.meetingProvider ?? 'zoom') : null;
       let scheduledAt: Date | null = null;
       if (type === 'LIVE_SESSION' && les.scheduledAt) {
         const d = new Date(les.scheduledAt);
         if (!isNaN(d.getTime())) scheduledAt = d;
       }
-      if (type === 'LIVE_SESSION' && meetingProvider === 'zoom' && scheduledAt && !meetingUrl) {
-        const zoomMeeting = await createZoomMeeting({
-          topic: les.titleAr ?? les.title,
-          startTime: scheduledAt,
-          durationMinutes: les.duration ?? 60,
-        });
-        if (zoomMeeting) meetingUrl = zoomMeeting.joinUrl;
-      }
+      // Zoom links for live sessions are created by `_prepareZoomMeetings` before the
+      // transaction opens; never call the Zoom API (or the global Prisma client) in here.
 
       const lessonData = {
         title: les.title,
@@ -3419,21 +3486,17 @@ export const adminService = {
       };
 
       let lessonId: string;
-      if (isValidUuid(les.id)) {
-        const existingLesson = await tx.lesson.findFirst({ where: { id: les.id!, chapterId } });
-        if (existingLesson) {
-          await tx.lesson.update({ where: { id: les.id! }, data: { ...lessonData } });
-          lessonId = les.id!;
-        } else {
-          const created = await tx.lesson.create({ data: { chapterId, ...lessonData } });
-          lessonId = created.id;
-        }
+      if (isValidUuid(les.id) && existingLessonIds.has(les.id)) {
+        await tx.lesson.update({ where: { id: les.id }, data: { ...lessonData } });
+        lessonId = les.id;
       } else {
         const created = await tx.lesson.create({ data: { chapterId, ...lessonData } });
         lessonId = created.id;
       }
       keptLessonIds.add(lessonId);
-      await adminService._syncLessonAttachments(tx as any, lessonId, les.attachments ?? []);
+      if ((les.attachments?.length ?? 0) > 0 || lessonsWithAttachments.has(lessonId)) {
+        await adminService._syncLessonAttachments(tx as any, lessonId, les.attachments ?? []);
+      }
       if (type === 'QUIZ' && les.content) {
         await adminService._syncLessonQuizToTable(tx as any, lessonId, les.content);
       }
@@ -3462,46 +3525,7 @@ export const adminService = {
 
   async syncCourseContent(
     courseId: string,
-    chapters: Array<{
-      id?: string;
-      title: string;
-      titleAr?: string;
-      lessons: Array<{
-        id?: string;
-        title: string;
-        titleAr?: string;
-        type?: string;
-        duration?: number;
-        isFree?: boolean;
-        allowDownload?: boolean;
-        videoUrl?: string;
-        content?: string;
-        meetingProvider?: string;
-        meetingUrl?: string;
-        scheduledAt?: string;
-        attachments?: Array<{ id?: string; name: string; url: string; type: string }>;
-      }>;
-      subsections?: Array<{
-        id?: string;
-        title: string;
-        titleAr?: string;
-        lessons: Array<{
-          id?: string;
-          title: string;
-          titleAr?: string;
-          type?: string;
-          duration?: number;
-          isFree?: boolean;
-          allowDownload?: boolean;
-          videoUrl?: string;
-          content?: string;
-          meetingProvider?: string;
-          meetingUrl?: string;
-          scheduledAt?: string;
-          attachments?: Array<{ id?: string; name: string; url: string; type: string }>;
-        }>;
-      }>;
-    }>
+    chapters: SyncSectionInput[]
   ) {
     const course = await prisma.course.findUnique({ where: { id: courseId } });
     if (!course) return null;
@@ -3511,56 +3535,79 @@ export const adminService = {
       include: { lessons: true },
     });
 
+    // External Zoom calls and their settings lookup must happen before the transaction:
+    // this app runs Prisma with connection_limit=1, so any query issued outside `tx` while
+    // the transaction holds the pooled connection deadlocks until the transaction times out.
+    await adminService._prepareZoomMeetings(chapters);
+
     const payloadChapterIds = new Set<string>();
 
-    const syncedChapters = await prisma.$transaction(async (tx) => {
-      const result: Array<{ id: string; title: string; titleAr: string | null; order: number; lessons: any[]; children: any[] }> = [];
+    const syncedChapters = await prisma.$transaction(
+      async (tx) => {
+        const result: Array<{ id: string; title: string; titleAr: string | null; order: number; lessons: any[]; children: any[] }> = [];
 
-      for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
-        const ch = chapters[chIdx];
-        const chapterId = await adminService._upsertChapterRow(tx as any, courseId, null, chIdx, ch);
-        payloadChapterIds.add(chapterId);
-        await adminService._syncLessonsForChapter(tx as any, chapterId, courseId, course.instructorId, ch.lessons ?? []);
+        for (let chIdx = 0; chIdx < chapters.length; chIdx++) {
+          const ch = chapters[chIdx];
+          const chapterId = await adminService._upsertChapterRow(tx as any, courseId, null, chIdx, ch);
+          payloadChapterIds.add(chapterId);
+          await adminService._syncLessonsForChapter(tx as any, chapterId, courseId, course.instructorId, ch.lessons ?? []);
 
-        const subsections = ch.subsections ?? [];
-        for (let subIdx = 0; subIdx < subsections.length; subIdx++) {
-          const sub = subsections[subIdx];
-          const subId = await adminService._upsertChapterRow(tx as any, courseId, chapterId, subIdx, sub);
-          payloadChapterIds.add(subId);
-          await adminService._syncLessonsForChapter(tx as any, subId, courseId, course.instructorId, sub.lessons ?? []);
+          const subsections = ch.subsections ?? [];
+          for (let subIdx = 0; subIdx < subsections.length; subIdx++) {
+            const sub = subsections[subIdx];
+            const subId = await adminService._upsertChapterRow(tx as any, courseId, chapterId, subIdx, sub);
+            payloadChapterIds.add(subId);
+            await adminService._syncLessonsForChapter(tx as any, subId, courseId, course.instructorId, sub.lessons ?? []);
+          }
+
+          const chapter = await tx.chapter.findUnique({
+            where: { id: chapterId },
+            include: {
+              lessons: { orderBy: { order: 'asc' }, include: { attachments: true } },
+              children: {
+                orderBy: { order: 'asc' },
+                include: { lessons: { orderBy: { order: 'asc' }, include: { attachments: true } } },
+              },
+            },
+          });
+          if (chapter) result.push(chapter as any);
         }
 
-        const chapter = await tx.chapter.findUnique({
-          where: { id: chapterId },
-          include: {
-            lessons: { orderBy: { order: 'asc' }, include: { attachments: true } },
-            children: {
-              orderBy: { order: 'asc' },
-              include: { lessons: { orderBy: { order: 'asc' }, include: { attachments: true } } },
-            },
-          },
-        });
-        if (chapter) result.push(chapter as any);
-      }
+        const toDelete = existingChapters.filter((c) => !payloadChapterIds.has(c.id));
+        // Delete sub-sections before top-level chapters so a cascade delete of a
+        // removed parent never races with an explicit delete of its (also removed) child.
+        const toDeleteSubsections = toDelete.filter((c) => (c as any).parentId !== null);
+        const toDeleteTopLevel = toDelete.filter((c) => (c as any).parentId === null);
+        for (const ch of toDeleteSubsections) {
+          await tx.chapter.delete({ where: { id: ch.id } });
+        }
+        for (const ch of toDeleteTopLevel) {
+          await tx.chapter.delete({ where: { id: ch.id } });
+        }
 
+        return result;
+      },
+      // Saving a full course is a long chain of round-trips to the Neon pooler, and the
+      // Prisma default (5s) is easily exceeded. `maxWait` covers waiting for the single
+      // pooled connection behind a concurrent request.
+      { maxWait: 15_000, timeout: 120_000 }
+    );
+
+    // Rebuild GAME lesson content from the committed GameQuestion rows. This is deliberately
+    // after the transaction: it reads through the global client, so it must not run while the
+    // transaction holds the only pooled connection, and it cannot see uncommitted rows anyway.
+    // The save has already committed at this point, so a hydration hiccup must not be reported
+    // as a failed save (the editor would retry and duplicate work).
+    try {
       await adminService._hydrateGameLessonContent(
-        result.flatMap((ch) => [...ch.lessons, ...ch.children.flatMap((c: any) => c.lessons)])
+        syncedChapters.flatMap((ch) => [
+          ...ch.lessons,
+          ...ch.children.flatMap((c: any) => c.lessons),
+        ])
       );
-
-      const toDelete = existingChapters.filter((c) => !payloadChapterIds.has(c.id));
-      // Delete sub-sections before top-level chapters so a cascade delete of a
-      // removed parent never races with an explicit delete of its (also removed) child.
-      const toDeleteSubsections = toDelete.filter((c) => (c as any).parentId !== null);
-      const toDeleteTopLevel = toDelete.filter((c) => (c as any).parentId === null);
-      for (const ch of toDeleteSubsections) {
-        await tx.chapter.delete({ where: { id: ch.id } });
-      }
-      for (const ch of toDeleteTopLevel) {
-        await tx.chapter.delete({ where: { id: ch.id } });
-      }
-
-      return result;
-    });
+    } catch (err) {
+      console.error('[syncCourseContent] Failed to hydrate game lesson content:', err);
+    }
 
     return syncedChapters;
   },

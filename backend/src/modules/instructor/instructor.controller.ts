@@ -2,6 +2,7 @@ import { Response } from 'express';
 import prisma from '../../config/database';
 import { AuthRequest } from '../../middleware/auth';
 import { ApiResponse } from '../../utils/apiResponse';
+import { errorDetails } from '../../utils/errorDetails';
 import { adminService } from '../admin/admin.service';
 import { instructorService } from './instructor.service';
 
@@ -469,9 +470,9 @@ export const instructorController = {
   },
 
   async syncCourseContent(req: AuthRequest, res: Response) {
+    const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
     try {
       if (!req.user) return ApiResponse.unauthorized(res);
-      const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
       const course = await prisma.course.findUnique({
         where: { id },
         select: { instructorId: true },
@@ -484,7 +485,8 @@ export const instructorController = {
       if (!result) return ApiResponse.notFound(res, 'Course not found');
       return ApiResponse.success(res, result, 'Content synced');
     } catch (err) {
-      return ApiResponse.error(res, 'Failed to sync course content', 500);
+      console.error(`[instructor.syncCourseContent] Failed to sync content for course ${id}:`, err);
+      return ApiResponse.error(res, 'Failed to sync course content', 500, errorDetails(err));
     }
   },
 

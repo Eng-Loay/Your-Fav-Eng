@@ -1266,6 +1266,7 @@ class ApiClient {
         type?: string;
         duration?: number;
         isFree?: boolean;
+        allowDownload?: boolean;
         videoUrl?: string;
         content?: string;
         meetingProvider?: string;
@@ -1284,6 +1285,7 @@ class ApiClient {
           type?: string;
           duration?: number;
           isFree?: boolean;
+          allowDownload?: boolean;
           videoUrl?: string;
           content?: string;
           meetingProvider?: string;
@@ -1297,6 +1299,9 @@ class ApiClient {
     return this.request(`/admin/courses/${courseId}/content`, {
       method: 'POST',
       body: { chapters },
+      // Saving a whole course is a long chain of database round-trips; the default 15s
+      // client timeout can abort a save that the server would still complete.
+      timeoutMs: 150_000,
     });
   }
 

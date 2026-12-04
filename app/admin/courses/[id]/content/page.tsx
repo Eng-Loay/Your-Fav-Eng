@@ -622,9 +622,11 @@ export default function ContentBuilderPage() {
         setSections(res.data.map(mapApiChapter))
         showToast("تم حفظ المحتوى بنجاح")
       } else {
+        console.error("Failed to save course content:", res)
         showToast(res.message || "فشل في حفظ المحتوى", "error")
       }
-    } catch {
+    } catch (error) {
+      console.error("Failed to save course content:", error)
       showToast("فشل في حفظ المحتوى", "error")
     } finally {
       setSaving(false)
