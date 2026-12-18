@@ -89,6 +89,32 @@ export default function LiveGamePage() {
   const locked = useRef(false)
   const gameEndedRef = useRef(false)
   const [musicOn, setMusicOn] = useState(true)
+  const [reconnecting, setReconnecting] = useState(false)
+  // An answer that hasn't been acknowledged yet. Kept until the server replies so it can be
+  // re-sent after a dropped connection instead of silently disappearing.
+  const pendingAnswerRef = useRef<{ questionId: string; answer: any } | null>(null)
+  const answerTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const fullTimerRef = useRef(30)
+  // Seconds to start the countdown from for the current question (less than the full timer on resume).
+  const startFromRef = useRef<number | null>(null)
+
+  const clearAnswerTimeout = () => {
+    if (answerTimeoutRef.current) clearTimeout(answerTimeoutRef.current)
+    answerTimeoutRef.current = null
+  }
+
+  const sendPendingAnswer = useCallback(() => {
+    const pending = pendingAnswerRef.current
+    const ws = wsRef.current
+    if (!pending || !ws || ws.readyState !== WebSocket.OPEN) return
+    ws.send(JSON.stringify({ type: "player:submit-answer", ...pending }))
+    clearAnswerTimeout()
+    // No reply in time means the connection is dead even if the browser hasn't noticed:
+    // drop it so the reconnect + resume path takes over.
+    answerTimeoutRef.current = setTimeout(() => {
+      if (pendingAnswerRef.current) wsRef.current?.close(4999, "answer timeout")
+    }, 8000)
+  }, [])
 
   // Hype background music: play while in the lobby / actively playing so
   // the game feels energetic; stop once results/end screens show.
@@ -110,11 +136,14 @@ export default function LiveGamePage() {
   const submitAnswer = useCallback((answer: any) => {
     if (locked.current || !question) return
     locked.current = true
-    wsRef.current?.send(JSON.stringify({ type: "player:submit-answer", questionId: question.id, answer }))
-  }, [question])
+    pendingAnswerRef.current = { questionId: question.id, answer }
+    sendPendingAnswer() // if offline right now, it goes out as soon as we reconnect
+  }, [question, sendPendingAnswer])
 
   useEffect(() => {
     let cancelled = false
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null
+    let onVisible: (() => void) | null = null
     ;(async () => {
       try {
         const gameRes = await api.getLessonGame(lessonId)
@@ -138,39 +167,91 @@ export default function LiveGamePage() {
         const token = typeof window !== "undefined" ? localStorage.getItem("lms_token") : null
         if (!token) return
         const url = `${api.getGameWebSocketBase()}?token=${encodeURIComponent(token)}&sessionId=${sessionId}`
-        const ws = new WebSocket(url)
-        wsRef.current = ws
+        let everOpened = false
 
-        ws.onopen = () => {
+        const connect = () => {
           if (cancelled) return
-          setPhase((p) => (p === "loading" ? "lobby" : p))
-        }
-        ws.onclose = (ev) => {
-          if (cancelled) return
-          if (ev.code === 4409) {
-            if (ev.reason === "already_played") {
-              setErrorMessage(locale === "ar" ? "أنت لعبت اللعبة دي قبل كده — مش هتقدر تلعبها تاني" : "You've already played this game — you can't play it again")
-            } else {
-              setErrorMessage(locale === "ar" ? "اللعبة بدأت قبل ما تنضم" : "The game already started before you joined")
+          const ws = new WebSocket(url)
+          wsRef.current = ws
+          let pingTimer: ReturnType<typeof setInterval> | null = null
+
+          ws.onopen = () => {
+            if (cancelled) return
+            everOpened = true
+            attempt = 0
+            setReconnecting(false)
+            setPhase((p) => (p === "loading" ? "lobby" : p))
+            // App-level keepalive so proxies/load balancers don't close a quiet socket.
+            pingTimer = setInterval(() => {
+              if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "ping" }))
+            }, 20000)
+            // The server sends a `game:resume` snapshot on connect; a pending answer is
+            // re-sent from there once we know it's still for the current question.
+          }
+          ws.onclose = (ev) => {
+            if (pingTimer) clearInterval(pingTimer)
+            clearAnswerTimeout()
+            if (cancelled || wsRef.current !== ws) return
+            if (ev.code === 4409) {
+              if (ev.reason === "already_played") {
+                setErrorMessage(locale === "ar" ? "أنت لعبت اللعبة دي قبل كده — مش هتقدر تلعبها تاني" : "You've already played this game — you can't play it again")
+              } else {
+                setErrorMessage(locale === "ar" ? "اللعبة بدأت قبل ما تنضم" : "The game already started before you joined")
+              }
+              setPhase("error")
+              return
             }
-            setPhase("error")
+            // Final closes: the game is over, or we're not allowed in. Don't retry those.
+            if (gameEndedRef.current || ev.code === 4000 || ev.code === 4001 || ev.code === 4002 || ev.code === 4003 || ev.code === 4403 || ev.code === 4404) {
+              if (!gameEndedRef.current) {
+                setErrorMessage(locale === "ar" ? "تعذر الاتصال باللعبة" : "Could not connect to the game")
+                setPhase("error")
+              }
+              return
+            }
+            if (!everOpened && attempt >= 5) {
+              setErrorMessage(locale === "ar" ? "تعذر الاتصال باللعبة" : "Could not connect to the game")
+              setPhase("error")
+              return
+            }
+            scheduleReconnect()
+          }
+          ws.onerror = () => {
+            // onclose always follows and decides whether to retry.
+          }
+          ws.onmessage = (event) => {
+            if (cancelled) return
+            try {
+              const msg = JSON.parse(event.data)
+              handleMessage(msg)
+            } catch {
+              // ignore malformed messages
+            }
           }
         }
-        ws.onerror = () => {
-          if (!cancelled) {
-            setErrorMessage(locale === "ar" ? "تعذر الاتصال باللعبة" : "Could not connect to the game")
-            setPhase("error")
+
+        let attempt = 0
+        const scheduleReconnect = () => {
+          setReconnecting(true)
+          const delay = Math.min(8000, 500 * 2 ** attempt) + Math.random() * 400
+          attempt += 1
+          reconnectTimer = setTimeout(connect, delay)
+        }
+
+        // Phones suspend sockets in the background: reconnect right away when the tab comes back.
+        onVisible = () => {
+          if (document.visibilityState !== "visible" || cancelled || gameEndedRef.current) return
+          const ws = wsRef.current
+          if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+            if (reconnectTimer) clearTimeout(reconnectTimer)
+            attempt = 0
+            connect()
           }
         }
-        ws.onmessage = (event) => {
-          if (cancelled) return
-          try {
-            const msg = JSON.parse(event.data)
-            handleMessage(msg)
-          } catch {
-            // ignore malformed messages
-          }
-        }
+        document.addEventListener("visibilitychange", onVisible)
+        window.addEventListener("online", onVisible)
+
+        connect()
       } catch {
         if (!cancelled) {
           setErrorMessage(locale === "ar" ? "حدث خطأ" : "Something went wrong")
@@ -180,6 +261,12 @@ export default function LiveGamePage() {
     })()
     return () => {
       cancelled = true
+      if (reconnectTimer) clearTimeout(reconnectTimer)
+      clearAnswerTimeout()
+      if (onVisible) {
+        document.removeEventListener("visibilitychange", onVisible)
+        window.removeEventListener("online", onVisible)
+      }
       wsRef.current?.close()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -190,12 +277,17 @@ export default function LiveGamePage() {
       setLobbyCount((msg.participants ?? []).length)
     } else if (msg.type === "question:show") {
       locked.current = false
+      pendingAnswerRef.current = null
+      fullTimerRef.current = msg.timerSeconds
+      startFromRef.current = null
       setLastResult(null)
       setQuestion(msg.question)
       setTimerSeconds(msg.timerSeconds)
       setTimeLeft(msg.timerSeconds)
       setPhase("playing")
     } else if (msg.type === "answer:result") {
+      pendingAnswerRef.current = null
+      clearAnswerTimeout()
       setScore(msg.newScore)
       setStreak(msg.newStreak)
       setLastResult({ correct: msg.correct, pointsEarned: msg.pointsEarned })
@@ -207,25 +299,42 @@ export default function LiveGamePage() {
           setPhase("waiting")
         } else if (msg.nextQuestion) {
           locked.current = false
+          startFromRef.current = null
           setLastResult(null)
           setQuestion(msg.nextQuestion)
-          setTimeLeft(timerSeconds)
+          setTimerSeconds(fullTimerRef.current)
+          setTimeLeft(fullTimerRef.current)
           setPhase("playing")
         }
       }, 1800)
     } else if (msg.type === "game:resume") {
       setScore(msg.score)
       setStreak(msg.streak)
+      if (msg.fullTimerSeconds) fullTimerRef.current = msg.fullTimerSeconds
+      const pending = pendingAnswerRef.current
       if (msg.completed) {
+        pendingAnswerRef.current = null
         setPhase("waiting")
       } else if (msg.question) {
+        if (pending && pending.questionId === msg.question.id) {
+          // Our answer never reached the server: send it again and keep the screen as is.
+          sendPendingAnswer()
+          return
+        }
+        // Either nothing was pending, or the server already took our answer and moved on.
+        pendingAnswerRef.current = null
+        locked.current = false
+        startFromRef.current = msg.timerSeconds
+        setLastResult(null)
         setQuestion(msg.question)
-        setTimerSeconds(msg.timerSeconds)
+        setTimerSeconds(fullTimerRef.current)
         setTimeLeft(msg.timerSeconds)
         setPhase("playing")
       }
     } else if (msg.type === "game:ended") {
       gameEndedRef.current = true
+      pendingAnswerRef.current = null
+      clearAnswerTimeout()
       setLeaderboard(msg.leaderboard ?? [])
       setPhase("ended")
     } else if (msg.type === "error") {
@@ -236,7 +345,8 @@ export default function LiveGamePage() {
   // Cosmetic client-side countdown ring (server is authoritative on actual timing)
   useEffect(() => {
     if (phase !== "playing") return
-    setTimeLeft(timerSeconds)
+    setTimeLeft(startFromRef.current ?? timerSeconds)
+    startFromRef.current = null
     const interval = setInterval(() => {
       setTimeLeft((t) => Math.max(0, t - 1))
     }, 1000)
@@ -283,6 +393,13 @@ export default function LiveGamePage() {
           <BackIcon className="h-3.5 w-3.5" />
           {locale === "ar" ? "رجوع للدرس" : "Back to lesson"}
         </Link>
+
+        {reconnecting && phase !== "ended" && (
+          <div className="fixed inset-x-0 top-0 z-30 flex items-center justify-center gap-2 bg-amber-500/90 px-4 py-2 text-xs font-semibold text-black">
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            {locale === "ar" ? "النت فصل — بنرجعك للعبة تلقائي، متقفلش الصفحة" : "Connection lost — reconnecting automatically, don't close the page"}
+          </div>
+        )}
 
         {(phase === "lobby" || phase === "playing" || phase === "feedback") && (
           <button

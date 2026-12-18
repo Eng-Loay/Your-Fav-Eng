@@ -46,16 +46,36 @@ export function tryGetRedis(): Redis | null {
   }
 }
 
-export async function publishChannel(channel: string, payload: unknown): Promise<void> {
-  const rest = tryGetRedis();
-  if (rest) {
-    await rest.publish(channel, JSON.stringify(payload));
-    return;
-  }
-  // Local-dev fallback: fan out in-process when Redis is not provisioned.
+// Unique per process: lets an instance recognise (and skip) its own messages when they
+// come back through Redis, since it has already delivered them locally.
+const INSTANCE_ID = `${process.pid}-${Math.random().toString(36).slice(2, 10)}`;
+
+function deliverLocally(channel: string, payload: unknown): void {
   const set = handlers.get(channel);
   if (!set) return;
-  for (const handler of set) handler(payload);
+  for (const handler of set) {
+    try {
+      handler(payload);
+    } catch (err) {
+      console.error('[realtime] handler failed', (err as Error)?.message);
+    }
+  }
+}
+
+/**
+ * Deliver to sockets on this instance immediately, then relay through Redis so other
+ * instances can deliver to theirs. Never throws: a Redis hiccup must not crash the
+ * process (which would drop every live socket) or stop local players getting updates.
+ */
+export async function publishChannel(channel: string, payload: unknown): Promise<void> {
+  deliverLocally(channel, payload);
+  const rest = tryGetRedis();
+  if (!rest) return;
+  try {
+    await rest.publish(channel, JSON.stringify({ __origin: INSTANCE_ID, payload }));
+  } catch (err) {
+    console.error('[redis-pub]', (err as Error)?.message);
+  }
 }
 
 export function subscribeChannel(channel: string, handler: (payload: unknown) => void): void {
@@ -92,13 +112,18 @@ async function ensureSubscriber(): Promise<void> {
   subscriber.on('message', (channel, message) => {
     const set = handlers.get(channel);
     if (!set) return;
-    let payload: unknown = message;
+    let parsed: any = message;
     try {
-      payload = JSON.parse(message);
+      parsed = JSON.parse(message);
     } catch {
       // keep raw string
     }
-    for (const handler of set) handler(payload);
+    if (parsed && typeof parsed === 'object' && '__origin' in parsed) {
+      // Already delivered locally by publishChannel on this instance.
+      if (parsed.__origin === INSTANCE_ID) return;
+      parsed = parsed.payload;
+    }
+    deliverLocally(channel, parsed);
   });
 
   subscriber.on('error', (err) => {

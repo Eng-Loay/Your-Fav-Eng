@@ -50,6 +50,12 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
   const wsRef = useRef<WebSocket | null>(null)
   const resumingRef = useRef(false)
   const [musicOn, setMusicOn] = useState(true)
+  // The socket handlers are created once per connection, so they read the latest lobby list
+  // and phase through refs rather than the (stale) values captured at connect time.
+  const participantsRef = useRef<LobbyParticipant[]>([])
+  participantsRef.current = participants
+  const phaseRef = useRef<Phase>("loading")
+  phaseRef.current = phase
 
   useEffect(() => {
     if (!musicOn || (phase !== "lobby" && phase !== "live")) {
@@ -112,13 +118,28 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
     if (!token) return
 
     const url = `${api.getGameWebSocketBase()}?token=${encodeURIComponent(token)}&sessionId=${sessionId}`
+    let disposed = false
+    let attempt = 0
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null
+
+    const connect = () => {
+    if (disposed) return
     const ws = new WebSocket(url)
     wsRef.current = ws
+    let pingTimer: ReturnType<typeof setInterval> | null = null
 
     ws.onopen = () => {
+      attempt = 0
       setConnected(true)
+      pingTimer = setInterval(() => {
+        if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "ping" }))
+      }, 20000)
+      if (phaseRef.current === "live") {
+        // Reconnected mid-game: the server sends a fresh `host:resume` board; keep showing the live view.
+        return
+      }
       if (!resumingRef.current) {
-        setPhase("lobby")
+        setPhase((p) => (p === "loading" ? "lobby" : p))
       } else {
         // Safety net: if the resume snapshot never arrives, fall back to the lobby rather than spin forever.
         setTimeout(() => {
@@ -129,7 +150,15 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
         }, 5000)
       }
     }
-    ws.onclose = () => setConnected(false)
+    ws.onclose = (ev) => {
+      if (pingTimer) clearInterval(pingTimer)
+      setConnected(false)
+      if (disposed || wsRef.current !== ws) return
+      if (phaseRef.current === "ended" || ev.code === 4000 || ev.code === 4003 || ev.code === 4403 || ev.code === 4404) return
+      const delay = Math.min(8000, 500 * 2 ** attempt) + Math.random() * 400
+      attempt += 1
+      reconnectTimer = setTimeout(connect, delay)
+    }
     ws.onerror = () => setConnected(false)
 
     ws.onmessage = (event) => {
@@ -154,13 +183,13 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
           setTotalQuestions(msg.totalQuestions)
           setProgress(
             Object.fromEntries(
-              participants.map((p) => [p.userId, { userId: p.userId, name: p.name, score: 0, streak: 0, answeredCount: 0, completed: false }])
+              participantsRef.current.map((p) => [p.userId, { userId: p.userId, name: p.name, score: 0, streak: 0, answeredCount: 0, completed: false }])
             )
           )
           setPhase("live")
         } else if (msg.type === "host:progress") {
           setProgress((prev) => {
-            const existing = participants.find((p) => p.userId === msg.userId)
+            const existing = participantsRef.current.find((p) => p.userId === msg.userId)
             return {
               ...prev,
               [msg.userId]: {
@@ -184,8 +213,28 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
       }
     }
 
+    }
+
+    const onVisible = () => {
+      if (document.visibilityState !== "visible" || disposed) return
+      const ws = wsRef.current
+      if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+        if (reconnectTimer) clearTimeout(reconnectTimer)
+        attempt = 0
+        connect()
+      }
+    }
+    document.addEventListener("visibilitychange", onVisible)
+    window.addEventListener("online", onVisible)
+
+    connect()
+
     return () => {
-      ws.close()
+      disposed = true
+      if (reconnectTimer) clearTimeout(reconnectTimer)
+      document.removeEventListener("visibilitychange", onVisible)
+      window.removeEventListener("online", onVisible)
+      wsRef.current?.close()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId])
@@ -195,12 +244,20 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
       showToast("لازم طالب واحد على الأقل يدخل الانتظار الأول", "error")
       return
     }
-    wsRef.current?.send(JSON.stringify({ type: "host:start", timerSeconds }))
+    if (wsRef.current?.readyState !== WebSocket.OPEN) {
+      showToast("الاتصال بيرجع دلوقتي — جرب تاني بعد ثانية", "error")
+      return
+    }
+    wsRef.current.send(JSON.stringify({ type: "host:start", timerSeconds }))
   }, [participants.length, timerSeconds, showToast])
 
   const handleEnd = useCallback(() => {
-    wsRef.current?.send(JSON.stringify({ type: "host:end" }))
-  }, [])
+    if (wsRef.current?.readyState !== WebSocket.OPEN) {
+      showToast("الاتصال بيرجع دلوقتي — جرب تاني بعد ثانية", "error")
+      return
+    }
+    wsRef.current.send(JSON.stringify({ type: "host:end" }))
+  }, [showToast])
 
   if (phase === "loading") {
     return (
@@ -236,7 +293,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
           )}
           <span className={`flex items-center gap-1.5 text-xs font-bold ${connected ? "text-emerald-600" : "text-red-500"}`}>
             {connected ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
-            {connected ? "متصل" : "غير متصل"}
+            {connected ? "متصل" : "بيعيد الاتصال..."}
           </span>
         </div>
       </div>

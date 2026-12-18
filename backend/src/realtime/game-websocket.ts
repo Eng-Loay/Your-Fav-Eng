@@ -9,7 +9,14 @@ import { getSharedWebSocketServer, registerSocketPath } from './shared-wss';
 
 type Role = 'host' | 'player';
 
-type GameSocket = WebSocket & { userId?: string; sessionId?: string; role?: Role };
+type GameSocket = WebSocket & {
+  userId?: string;
+  sessionId?: string;
+  role?: Role;
+  isAlive?: boolean;
+  /** Serialises this socket's messages so a double-tap can't race two submits. */
+  queue?: Promise<void>;
+};
 
 interface Room {
   hostSockets: Set<GameSocket>;
@@ -100,6 +107,55 @@ async function broadcastLobbyUpdate(sessionId: string) {
   broadcastToRoom(sessionId, 'lobby:update', payload);
 }
 
+/** Send a player the exact state they should be showing right now (used on connect and to re-sync). */
+async function sendPlayerResume(socket: GameSocket, sessionId: string, userId: string) {
+  const detail = await gamesService.getSessionDetail(sessionId);
+  const participant = detail?.participants.find((p) => p.userId === userId);
+  const questions = detail ? await prisma.gameQuestion.findMany({ where: { gameId: detail.game.id }, orderBy: { order: 'asc' } }) : [];
+  const current = participant && !participant.completed ? questions[participant.currentQuestionIndex] : null;
+  const fullTimer = detail?.timerSeconds ?? 30;
+  let secondsRemaining = fullTimer;
+  if (current && participant?.currentQuestionStartedAt) {
+    const elapsedMs = Math.max(0, Date.now() - participant.currentQuestionStartedAt.getTime());
+    secondsRemaining = Math.max(0, fullTimer - Math.floor(elapsedMs / 1000));
+  }
+  send(socket, 'game:resume', {
+    score: participant?.score ?? 0,
+    streak: participant?.streak ?? 0,
+    completed: participant?.completed ?? true,
+    question: current ? gamesService.sanitizeQuestion(current) : null,
+    timerSeconds: secondsRemaining,
+    fullTimerSeconds: fullTimer,
+    index: participant?.currentQuestionIndex ?? 0,
+    totalQuestions: questions.length,
+  });
+}
+
+// Protocol-level heartbeat: finds sockets whose network silently died (phone slept, wifi
+// switched) so they stop holding a room slot, and keeps proxies from closing idle sockets.
+const HEARTBEAT_MS = 25_000;
+let heartbeat: NodeJS.Timeout | null = null;
+const allGameSockets = new Set<GameSocket>();
+
+function ensureHeartbeat() {
+  if (heartbeat) return;
+  heartbeat = setInterval(() => {
+    for (const socket of allGameSockets) {
+      if (socket.isAlive === false) {
+        socket.terminate();
+        continue;
+      }
+      socket.isAlive = false;
+      try {
+        socket.ping();
+      } catch {
+        // socket already closing
+      }
+    }
+  }, HEARTBEAT_MS);
+  heartbeat.unref?.();
+}
+
 let wss: WebSocketServer | null = null;
 let subscribed = false;
 
@@ -118,6 +174,7 @@ function ensureRedisFanout() {
 export function initGameWebSocketServer(server: Server) {
   if (wss) return wss;
   ensureRedisFanout();
+  ensureHeartbeat();
 
   wss = getSharedWebSocketServer(server);
   registerSocketPath(WS_PATH, (rawSocket, req) => {
@@ -129,7 +186,20 @@ export function initGameWebSocketServer(server: Server) {
     // until setup finishes, then replayed in order.
     let ready = false
     const pending: Buffer[] = []
+    socket.isAlive = true
+    allGameSockets.add(socket)
+    socket.on('pong', () => {
+      socket.isAlive = true
+    })
+    socket.on('close', () => {
+      allGameSockets.delete(socket)
+      removeFromRoom(socket)
+    })
+    socket.on('error', () => {
+      // Without a listener an 'error' event is thrown and takes the whole process down.
+    })
     socket.on('message', (raw: Buffer) => {
+      socket.isAlive = true
       if (!ready) {
         pending.push(raw)
         return
@@ -210,8 +280,6 @@ export function initGameWebSocketServer(server: Server) {
         set.add(socket);
       }
 
-      socket.on('close', () => removeFromRoom(socket));
-
       if (role === 'host' && session.status === 'ACTIVE') {
         // Host refreshed mid-game: hand back the live board instead of dropping them into the lobby.
         const [detail, totalQuestions] = await Promise.all([
@@ -237,27 +305,9 @@ export function initGameWebSocketServer(server: Server) {
       } else if (session.status === 'LOBBY') {
         await broadcastLobbyUpdate(sessionId);
       } else if (session.status === 'ACTIVE') {
-        // Resume mid-game: send the player their current question snapshot, with the time
-        // actually left on the clock — not a fresh full timer — so a refresh can't be used to
-        // buy extra time. The server already enforces this for scoring in submitAnswer; this
-        // just makes the display agree with it.
-        const detail = await gamesService.getSessionDetail(sessionId);
-        const participant = detail?.participants.find((p) => p.userId === userId);
-        const questions = detail?.game.lesson ? await prisma.gameQuestion.findMany({ where: { gameId: detail.game.id }, orderBy: { order: 'asc' } }) : [];
-        const current = participant && !participant.completed ? questions[participant.currentQuestionIndex] : null;
-        const fullTimer = detail?.timerSeconds ?? 30;
-        let secondsRemaining = fullTimer;
-        if (current && participant?.currentQuestionStartedAt) {
-          const elapsedMs = Math.max(0, Date.now() - participant.currentQuestionStartedAt.getTime());
-          secondsRemaining = Math.max(0, fullTimer - Math.floor(elapsedMs / 1000));
-        }
-        send(socket, 'game:resume', {
-          score: participant?.score ?? 0,
-          streak: participant?.streak ?? 0,
-          completed: participant?.completed ?? true,
-          question: current ? gamesService.sanitizeQuestion(current) : null,
-          timerSeconds: secondsRemaining,
-        });
+        // Resume mid-game with the time actually left on the clock — not a fresh full timer —
+        // so a refresh can't be used to buy extra time (submitAnswer enforces this for scoring).
+        await sendPlayerResume(socket, sessionId, userId);
       }
 
       ready = true;
@@ -265,8 +315,12 @@ export function initGameWebSocketServer(server: Server) {
         handleRawMessage(socket, raw);
       }
       pending.length = 0;
-    } catch {
-      socket.close(4003, 'Auth failed');
+    } catch (err) {
+      const isAuthError = err instanceof jwt.JsonWebTokenError;
+      if (!isAuthError) console.error('[game-ws] connect failed', (err as Error)?.message);
+      // 1011 = server error: the client will retry. 4003 = bad token: it won't.
+      if (isAuthError) socket.close(4003, 'Auth failed');
+      else socket.close(1011, 'Server error');
     }
     })();
   });
@@ -275,12 +329,28 @@ export function initGameWebSocketServer(server: Server) {
 }
 
 function handleRawMessage(socket: GameSocket, raw: Buffer) {
+  let msg: any;
   try {
-    const msg = JSON.parse(raw.toString());
-    void handleMessage(socket, msg);
+    msg = JSON.parse(raw.toString());
   } catch {
     send(socket, 'error', { code: 'bad_message', message: 'Invalid message' });
+    return;
   }
+  if (msg?.type === 'ping') {
+    send(socket, 'pong', {});
+    return;
+  }
+  // One message at a time per socket, and never let a failure escape: an unhandled
+  // rejection here used to crash the server and disconnect every player at once.
+  socket.queue = (socket.queue ?? Promise.resolve()).then(() =>
+    handleMessage(socket, msg).catch((err) => {
+      console.error('[game-ws] message failed', msg?.type, (err as Error)?.message);
+      send(socket, 'error', { code: 'server_error', message: 'حصل خطأ، جرب تاني' });
+      if (msg?.type === 'player:submit-answer' && socket.sessionId && socket.userId) {
+        return sendPlayerResume(socket, socket.sessionId, socket.userId).catch(() => {});
+      }
+    })
+  );
 }
 
 async function handleMessage(socket: GameSocket, msg: { type: string; [key: string]: any }) {
@@ -320,6 +390,12 @@ async function handleMessage(socket: GameSocket, msg: { type: string; [key: stri
   if (msg.type === 'player:submit-answer' && socket.role === 'player') {
     const result = await gamesService.submitAnswer(sessionId, socket.userId, msg.questionId, msg.answer);
     if ('error' in result) {
+      if (result.error === 'wrong_question' || result.error === 'already_answered' || result.error === 'not_a_player') {
+        // The player's screen is out of step with the server (usually an answer that was
+        // retried after a reconnect). Re-sync them silently instead of leaving them stuck.
+        await sendPlayerResume(socket, sessionId, socket.userId);
+        return;
+      }
       send(socket, 'error', { code: result.error, message: 'Could not submit answer' });
       return;
     }
