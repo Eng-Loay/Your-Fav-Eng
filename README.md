@@ -57,7 +57,7 @@ backend/src/       Express API, one folder per feature in modules/
 backend/prisma/    Database schema and seed scripts
 ```
 
-See [DEPLOY.md](DEPLOY.md) for deployment.
+See [the deployment guide](docs/DEPLOY.md) for deployment.
 
 ## Author
 
