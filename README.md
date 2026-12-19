@@ -1,43 +1,64 @@
-# DemoLMS
+# Your Fav Engineer
 
-منصة تعليمية (LMS) هجينة — Udemy + Teachable + Marketplace + School LMS
+A learning platform for teaching programming and AI, with separate experiences for students, parents, teachers, instructors and admins.
 
-## تشغيل المشروع
+**Live:** https://your-fav-eng-lms-two.vercel.app
+
+## Features
+
+- **Courses:** chapters, video and text lessons, notes, progress tracking and reviews
+- **Assessment:** quizzes, exams, a question bank and graded assignments
+- **Live games:** real-time quiz sessions with several question types
+- **AI tutor:** lesson-aware chat and quiz generation using Gemini, with a daily usage limit
+- **Commerce:** cart, bundles, coupons, Stripe payments, marketplace and memberships
+- **Certificates:** generated PDFs with a public verification page
+- **Communication:** messaging, notifications and a community feed
+- **Administration:** users, roles and permissions, billing and reports
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS, Radix UI |
+| Backend | Node.js, Express, TypeScript, Zod |
+| Data | PostgreSQL, Prisma, Redis (Upstash) |
+| Services | Stripe, Gemini, Vercel Blob |
+
+## Getting started
+
+Requires Node.js and a PostgreSQL database.
 
 ```bash
-# تثبيت الاعتماديات (مرة واحدة)
+git clone https://github.com/Eng-Loay/Your-Fav-Eng.git
+cd Your-Fav-Eng
 npm install --legacy-peer-deps
 cd backend && npm install && cd ..
+```
 
-# تشغيل الباك إند + الفرونت إند معاً
+Copy the variables from `.env.example` into your environment files and fill in your own values. Then prepare the database and start both apps:
+
+```bash
+cd backend
+npm run db:push
+npm run db:seed
+cd ..
 npm run dev:all
 ```
 
-بعد التشغيل:
-- **الفرونت إند:** http://localhost:3000
-- **الباك إند API:** http://localhost:5001/api
+- Frontend: http://localhost:3000
+- API: http://localhost:5001/api
 
-## حسابات تجريبية (بعد db:seed)
+## Structure
 
-| الدور | البريد | كلمة المرور |
-|------|--------|-------------|
-| Admin | admin@animka.com | admin123 |
-| Instructor | instructor@animka.com | instructor123 |
-| Teacher | teacher@animka.com | teacher123 |
-| Student | student1@animka.com | student123 |
-| Parent | parent@animka.com | parent123 |
-
-## أوامر إضافية
-
-```bash
-# تشغيل منفصل
-npm run dev:backend   # الباك إند فقط
-npm run dev:frontend  # الفرونت إند فقط
-
-# قاعدة البيانات
-cd backend
-npm run db:generate   # توليد Prisma client
-npm run db:push       # تطبيق schema
-npm run db:seed       # بيانات تجريبية
-npm run db:studio     # Prisma Studio
 ```
+app/               Next.js pages
+components/        UI components
+backend/src/       Express API, one folder per feature in modules/
+backend/prisma/    Database schema and seed scripts
+```
+
+See [DEPLOY.md](DEPLOY.md) for deployment.
+
+## Author
+
+[Loay Essam](https://github.com/Eng-Loay)
