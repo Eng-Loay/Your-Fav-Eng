@@ -72,11 +72,10 @@ export const gamesController = {
     try {
       if (!req.user) return ApiResponse.unauthorized(res);
       const sessionId = req.params.sessionId as string;
-      const result = await gamesService.endSession(sessionId, req.user.id);
-      if ('error' in result) {
-        if (result.error === 'forbidden') return ApiResponse.forbidden(res);
-        return ApiResponse.notFound(res, 'Session not found');
-      }
+      const role = await gamesService.resolveSessionRole(sessionId, req.user.id, req.user.role);
+      if (role !== 'host') return ApiResponse.forbidden(res);
+      const result = await gamesService.endSession(sessionId);
+      if ('error' in result) return ApiResponse.notFound(res, 'Session not found');
       return ApiResponse.success(res, result.session, 'Session ended');
     } catch (err) {
       return ApiResponse.error(res, 'Failed to end session', 500);

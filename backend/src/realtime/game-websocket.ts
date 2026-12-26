@@ -131,6 +131,32 @@ async function sendPlayerResume(socket: GameSocket, sessionId: string, userId: s
   });
 }
 
+/** Send a host the live board as it stands right now. */
+async function sendHostResume(socket: GameSocket, sessionId: string) {
+  const detail = await gamesService.getSessionDetail(sessionId);
+  if (!detail) return;
+  const totalQuestions = await prisma.gameQuestion.count({ where: { gameId: detail.gameId } });
+  const participants = detail.participants
+    .slice()
+    .sort((a, b) => a.joinedAt.getTime() - b.joinedAt.getTime())
+    .map((p) => ({
+      userId: p.userId,
+      name: p.user.name,
+      avatar: p.user.avatar,
+      joinedAt: p.joinedAt,
+      score: p.score,
+      streak: p.streak,
+      answeredCount: p.currentQuestionIndex,
+      completed: p.completed,
+    }));
+  send(socket, 'host:resume', { timerSeconds: detail.timerSeconds, totalQuestions, participants });
+}
+
+const START_ERRORS: Record<string, string> = {
+  not_found: 'الجلسة دي مش موجودة — اعمل ريلود للصفحة',
+  empty_lobby: 'لازم طالب واحد على الأقل يدخل الانتظار الأول',
+};
+
 // Protocol-level heartbeat: finds sockets whose network silently died (phone slept, wifi
 // switched) so they stop holding a room slot, and keeps proxies from closing idle sockets.
 const HEARTBEAT_MS = 25_000;
@@ -282,24 +308,7 @@ export function initGameWebSocketServer(server: Server) {
 
       if (role === 'host' && session.status === 'ACTIVE') {
         // Host refreshed mid-game: hand back the live board instead of dropping them into the lobby.
-        const [detail, totalQuestions] = await Promise.all([
-          gamesService.getSessionDetail(sessionId),
-          prisma.gameQuestion.count({ where: { gameId: session.gameId } }),
-        ]);
-        const participants = (detail?.participants ?? [])
-          .slice()
-          .sort((a, b) => a.joinedAt.getTime() - b.joinedAt.getTime())
-          .map((p) => ({
-            userId: p.userId,
-            name: p.user.name,
-            avatar: p.user.avatar,
-            joinedAt: p.joinedAt,
-            score: p.score,
-            streak: p.streak,
-            answeredCount: p.currentQuestionIndex,
-            completed: p.completed,
-          }));
-        send(socket, 'host:resume', { timerSeconds: session.timerSeconds, totalQuestions, participants });
+        await sendHostResume(socket, sessionId);
       } else if (role === 'host') {
         await broadcastLobbyUpdate(sessionId);
       } else if (session.status === 'LOBBY') {
@@ -358,9 +367,20 @@ async function handleMessage(socket: GameSocket, msg: { type: string; [key: stri
   const sessionId = socket.sessionId;
 
   if (msg.type === 'host:start' && socket.role === 'host') {
-    const result = await gamesService.startSession(sessionId, socket.userId, Number(msg.timerSeconds) || 30);
+    const result = await gamesService.startSession(sessionId, Number(msg.timerSeconds) || 30);
     if ('error' in result) {
-      send(socket, 'error', { code: result.error, message: 'Could not start game' });
+      if (result.error === 'already_started') {
+        // Double tap, or started from another device: show the running game, not an error.
+        const session = await prisma.gameSession.findUnique({ where: { id: sessionId } });
+        if (session?.status === 'ENDED') {
+          const leaderboard = await gamesService.getSessionLeaderboard(sessionId);
+          send(socket, 'game:ended', { leaderboard, reason: session.endedReason ?? 'host_ended' });
+        } else {
+          await sendHostResume(socket, sessionId);
+        }
+        return;
+      }
+      send(socket, 'error', { code: result.error, message: START_ERRORS[result.error ?? ''] ?? 'تعذر بدء اللعبة' });
       return;
     }
     broadcastToHost(sessionId, 'game:started', { timerSeconds: result.timerSeconds, totalQuestions: result.totalQuestions });
@@ -377,7 +397,7 @@ async function handleMessage(socket: GameSocket, msg: { type: string; [key: stri
   }
 
   if (msg.type === 'host:end' && socket.role === 'host') {
-    const result = await gamesService.endSession(sessionId, socket.userId);
+    const result = await gamesService.endSession(sessionId);
     if ('error' in result) {
       send(socket, 'error', { code: result.error, message: 'Could not end game' });
       return;

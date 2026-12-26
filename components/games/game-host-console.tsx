@@ -42,6 +42,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
   const [errorMessage, setErrorMessage] = useState("")
   const [sessionId, setSessionId] = useState<string | null>(null)
   const [connected, setConnected] = useState(false)
+  const [starting, setStarting] = useState(false)
   const [participants, setParticipants] = useState<LobbyParticipant[]>([])
   const [progress, setProgress] = useState<Record<string, ProgressRow>>({})
   const [leaderboard, setLeaderboard] = useState<LeaderboardRow[]>([])
@@ -206,6 +207,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
           setLeaderboard(msg.leaderboard ?? [])
           setPhase("ended")
         } else if (msg.type === "error") {
+          setStarting(false)
           showToast(msg.message || "حدث خطأ", "error")
         }
       } catch {
@@ -239,6 +241,17 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId])
 
+  // Release the start button once the game is live, or if no answer came back.
+  useEffect(() => {
+    if (!starting) return
+    if (phase !== "lobby" || !connected) {
+      setStarting(false)
+      return
+    }
+    const t = setTimeout(() => setStarting(false), 8000)
+    return () => clearTimeout(t)
+  }, [starting, phase, connected])
+
   const handleStart = useCallback(() => {
     if (participants.length === 0) {
       showToast("لازم طالب واحد على الأقل يدخل الانتظار الأول", "error")
@@ -248,6 +261,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
       showToast("الاتصال بيرجع دلوقتي — جرب تاني بعد ثانية", "error")
       return
     }
+    setStarting(true)
     wsRef.current.send(JSON.stringify({ type: "host:start", timerSeconds }))
   }, [participants.length, timerSeconds, showToast])
 
@@ -338,11 +352,11 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
 
           <Button
             onClick={handleStart}
-            disabled={!connected}
+            disabled={!connected || starting}
             className="w-full gap-2 rounded-xl h-12 text-base font-bold bg-emerald-500 hover:bg-emerald-600"
           >
-            <Play className="w-5 h-5" />
-            ابدأ اللعبة
+            {starting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Play className="w-5 h-5" />}
+            {starting ? "جاري البدء..." : "ابدأ اللعبة"}
           </Button>
         </div>
       )}

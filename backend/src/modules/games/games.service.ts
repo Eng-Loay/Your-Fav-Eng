@@ -290,13 +290,16 @@ export const gamesService = {
     });
   },
 
-  async startSession(sessionId: string, hostUserId: string, timerSeconds: number) {
+  /**
+   * Callers must have checked the user is a host via resolveSessionRole. Any host may start:
+   * the course teacher and an admin share one session, whichever of them opened it.
+   */
+  async startSession(sessionId: string, timerSeconds: number) {
     const session = await prisma.gameSession.findUnique({
       where: { id: sessionId },
       include: { game: { include: { questions: { orderBy: { order: 'asc' } } } } },
     });
     if (!session) return { error: 'not_found' as const };
-    if (session.hostId !== hostUserId) return { error: 'forbidden' as const };
     if (session.status !== 'LOBBY') return { error: 'already_started' as const };
 
     const participants = await prisma.gameParticipant.findMany({ where: { sessionId } });
@@ -305,16 +308,20 @@ export const gamesService = {
     const now = new Date();
     const clampedTimer = Math.min(120, Math.max(5, Math.floor(timerSeconds) || session.timerSeconds));
 
-    await prisma.$transaction([
-      prisma.gameSession.update({
-        where: { id: sessionId },
+    // Claim the LOBBY → ACTIVE switch so two simultaneous starts can't reset players' progress.
+    const claimed = await prisma.$transaction(async (tx) => {
+      const { count } = await tx.gameSession.updateMany({
+        where: { id: sessionId, status: 'LOBBY' },
         data: { status: 'ACTIVE', startedAt: now, timerSeconds: clampedTimer },
-      }),
-      prisma.gameParticipant.updateMany({
+      });
+      if (count === 0) return false;
+      await tx.gameParticipant.updateMany({
         where: { sessionId },
         data: { currentQuestionIndex: 0, currentQuestionStartedAt: now },
-      }),
-    ]);
+      });
+      return true;
+    });
+    if (!claimed) return { error: 'already_started' as const };
 
     return {
       timerSeconds: clampedTimer,
@@ -416,10 +423,10 @@ export const gamesService = {
     };
   },
 
-  async endSession(sessionId: string, userId: string) {
+  /** Callers must have checked the user is a host via resolveSessionRole. */
+  async endSession(sessionId: string) {
     const session = await prisma.gameSession.findUnique({ where: { id: sessionId } });
     if (!session) return { error: 'not_found' as const };
-    if (session.hostId !== userId) return { error: 'forbidden' as const };
     if (session.status === 'ENDED') return { session };
 
     const now = new Date();
