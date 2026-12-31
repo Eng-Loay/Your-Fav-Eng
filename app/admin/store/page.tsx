@@ -354,12 +354,12 @@ export default function StorePage() {
               <div className="relative h-44 overflow-hidden bg-slate-100">
                 <CourseImage src={product.thumbnail} alt={product.title} />
                 <div className="absolute top-3 start-3 flex gap-2">
-                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold backdrop-blur-sm ${statusConfig[product.status]?.bg || statusConfig.inactive.bg}`}>
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold backdrop-blur-sm ${statusConfig[product.status]?.bg || statusConfig.inactive.bg}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${statusConfig[product.status]?.dot || statusConfig.inactive.dot}`} />
                     {statusConfig[product.status]?.label || product.status}
                   </span>
                   {product.type === "DIGITAL" && (
-                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-500/90 text-white backdrop-blur-sm">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold bg-primary/90 text-white backdrop-blur-sm">
                       <FileDown className="w-3 h-3" /> رقمي
                     </span>
                   )}
@@ -372,7 +372,7 @@ export default function StorePage() {
                     <h3 className="text-sm font-bold text-slate-900 line-clamp-1">{product.titleAr || product.title}</h3>
                     <div className="flex items-center gap-2 mt-1">
                       {product.category && (
-                        <Badge variant="secondary" className="text-[10px] bg-slate-100 hover:bg-slate-100">
+                        <Badge variant="secondary" className="text-xs bg-slate-100 hover:bg-slate-100">
                           <Tag className="w-2.5 h-2.5 ml-0.5" /> {product.category}
                         </Badge>
                       )}
@@ -433,7 +433,7 @@ export default function StorePage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[800px]">
               <thead>
-                <tr className="text-[11px] text-slate-400 uppercase tracking-wider border-b border-slate-100">
+                <tr className="text-xs text-slate-400 uppercase tracking-wider border-b border-slate-100">
                   <th className="text-start px-5 py-3.5 font-semibold">المنتج</th>
                   <th className="text-start px-3 py-3.5 font-semibold">النوع</th>
                   <th className="text-start px-3 py-3.5 font-semibold">التصنيف</th>
@@ -453,17 +453,17 @@ export default function StorePage() {
                         </div>
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-slate-900 line-clamp-1">{product.titleAr || product.title}</p>
-                          <p className="text-[10px] text-slate-400 mt-0.5" dir="ltr">{product.title}</p>
+                          <p className="text-xs text-slate-400 mt-0.5" dir="ltr">{product.title}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-3 py-3.5">
                       {product.type === "DIGITAL" ? (
-                        <Badge variant="secondary" className="text-[10px] bg-violet-50 text-violet-600">
+                        <Badge variant="secondary" className="text-xs bg-primary/5 text-primary">
                           <FileDown className="w-2.5 h-2.5 ml-0.5" /> رقمي
                         </Badge>
                       ) : (
-                        <Badge variant="secondary" className="text-[10px]">
+                        <Badge variant="secondary" className="text-xs">
                           <Package className="w-2.5 h-2.5 ml-0.5" /> مادي
                         </Badge>
                       )}
@@ -476,7 +476,7 @@ export default function StorePage() {
                       {product.type === "DIGITAL" ? "∞" : product.stock || 0}
                     </td>
                     <td className="px-3 py-3.5">
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${statusConfig[product.status]?.bg || statusConfig.inactive.bg}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${statusConfig[product.status]?.bg || statusConfig.inactive.bg}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${statusConfig[product.status]?.dot || statusConfig.inactive.dot}`} />
                         {statusConfig[product.status]?.label || product.status}
                       </span>

@@ -112,10 +112,10 @@ export default function ParentMessagesPage() {
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الرسائل" : "Messages"}</h2>
-          <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "تواصل مع معلمي أبنائك" : "Contact your children's teachers"}</p>
+          <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الرسائل" : "Messages"}</h2>
+          <p className="text-sm text-soft mt-1">{locale === "ar" ? "تواصل مع معلمي أبنائك" : "Contact your children's teachers"}</p>
         </div>
-        <Button onClick={() => setNewMessageOpen(true)} className="bg-[#EC4899] hover:bg-[#DB2777] text-white rounded-xl gap-2 shadow-lg shadow-[#EC4899]/25">
+        <Button onClick={() => setNewMessageOpen(true)} className="bg-primary hover:bg-primary-hover text-white rounded-xl gap-2 shadow-lg shadow-primary/25">
           <Plus className="w-4 h-4" />
           {locale === "ar" ? "رسالة جديدة" : "New Message"}
         </Button>
@@ -124,14 +124,14 @@ export default function ParentMessagesPage() {
       {newMessageOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl">
-            <h3 className="font-bold text-lg text-[#0F172A] mb-4">{locale === "ar" ? "رسالة جديدة للمعلم" : "New Message to Teacher"}</h3>
+            <h3 className="font-bold text-lg text-ink mb-4">{locale === "ar" ? "رسالة جديدة للمعلم" : "New Message to Teacher"}</h3>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#64748B] mb-1">{locale === "ar" ? "المعلم" : "Teacher"}</label>
+                <label className="block text-sm font-medium text-soft mb-1">{locale === "ar" ? "المعلم" : "Teacher"}</label>
                 <select
                   value={selectedInstructor}
                   onChange={(e) => setSelectedInstructor(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line text-sm"
                 >
                   <option value="">{locale === "ar" ? "اختر المعلم" : "Select teacher"}</option>
                   {instructors.map((inst: { id: string; name: string; children?: { name: string }[] }) => (
@@ -142,11 +142,11 @@ export default function ParentMessagesPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[#64748B] mb-1">{locale === "ar" ? "بخصوص الابن (اختياري)" : "Regarding child (optional)"}</label>
+                <label className="block text-sm font-medium text-soft mb-1">{locale === "ar" ? "بخصوص الابن (اختياري)" : "Regarding child (optional)"}</label>
                 <select
                   value={selectedChildForMsg}
                   onChange={(e) => setSelectedChildForMsg(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line text-sm"
                 >
                   <option value="">{locale === "ar" ? "الكل" : "All"}</option>
                   {children.map((ch: { id: string; name?: string }) => (
@@ -158,7 +158,7 @@ export default function ParentMessagesPage() {
                 <Button type="button" variant="outline" onClick={() => { setNewMessageOpen(false); setSelectedInstructor(""); setSelectedChildForMsg(""); }}>
                   {locale === "ar" ? "إلغاء" : "Cancel"}
                 </Button>
-                <Button onClick={handleCreateConversation} disabled={!selectedInstructor || creating} className="bg-[#EC4899] hover:bg-[#DB2777]">
+                <Button onClick={handleCreateConversation} disabled={!selectedInstructor || creating} className="bg-primary hover:bg-primary-hover">
                   {creating ? (locale === "ar" ? "جاري..." : "Creating...") : (locale === "ar" ? "بدء المحادثة" : "Start Conversation")}
                 </Button>
               </div>
@@ -171,25 +171,25 @@ export default function ParentMessagesPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden"
+        className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden"
         style={{ height: "calc(100vh - 280px)", minHeight: 500 }}
       >
         <div className="flex h-full">
-          <div className={`w-full sm:w-80 border-e border-[#E2E8F0]/60 flex flex-col ${conversations.length === 0 ? "hidden sm:flex" : ""}`}>
-            <div className="p-4 border-b border-[#E2E8F0]/60">
+          <div className={`w-full sm:w-80 border-e border-line/60 flex flex-col ${conversations.length === 0 ? "hidden sm:flex" : ""}`}>
+            <div className="p-4 border-b border-line/60">
               <div className="relative">
-                <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+                <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-soft" />
                 <input
                   type="text"
                   placeholder={locale === "ar" ? "بحث..." : "Search..."}
-                  className="w-full ps-10 pe-4 py-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20"
+                  className="w-full ps-10 pe-4 py-2 rounded-xl border border-line bg-mist text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
             </div>
             <div className="flex-1 overflow-y-auto">
               {conversations.length === 0 ? (
                 <div className="p-6 text-center">
-                  <p className="text-sm text-[#94A3B8]">{locale === "ar" ? "لا توجد محادثات. اضغط على رسالة جديدة للتواصل مع معلم ابنك." : "No conversations. Click New Message to contact your child's teacher."}</p>
+                  <p className="text-sm text-soft">{locale === "ar" ? "لا توجد محادثات. اضغط على رسالة جديدة للتواصل مع معلم ابنك." : "No conversations. Click New Message to contact your child's teacher."}</p>
                 </div>
               ) : (
               conversations.map((conv, i) => (
@@ -199,26 +199,26 @@ export default function ParentMessagesPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                   onClick={() => setSelectedConversation(i)}
-                  className={`flex items-center gap-3 p-4 cursor-pointer transition-colors border-b border-[#E2E8F0]/30 ${
-                    selectedConversation === i ? "bg-[#EC4899]/5" : "hover:bg-[#F8FAFC]"
+                  className={`flex items-center gap-3 p-4 cursor-pointer transition-colors border-b border-line/30 ${
+                    selectedConversation === i ? "bg-primary/5" : "hover:bg-mist"
                   }`}
                 >
-                  <div className="relative h-10 w-10 overflow-hidden rounded-full bg-gradient-to-br from-[#EC4899] to-[#F472B6] flex items-center justify-center flex-shrink-0">
+                  <div className="relative h-10 w-10 overflow-hidden rounded-full bg-primary flex items-center justify-center flex-shrink-0">
                     <span className="text-sm font-bold text-white">{conv.avatar}</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-0.5">
-                      <p className="text-sm font-semibold text-[#0F172A] truncate">{locale === "ar" ? conv.nameAr : conv.nameEn}</p>
-                      <span className="text-[10px] text-[#94A3B8] flex-shrink-0 ms-2">{locale === "ar" ? conv.timeAr : conv.time}</span>
+                      <p className="text-sm font-semibold text-ink truncate">{locale === "ar" ? conv.nameAr : conv.nameEn}</p>
+                      <span className="text-xs text-soft flex-shrink-0 ms-2">{locale === "ar" ? conv.timeAr : conv.time}</span>
                     </div>
-                    <p className="text-xs text-[#64748B] truncate">{locale === "ar" ? conv.lastMessageAr : conv.lastMessageEn}</p>
-                    <Badge variant="secondary" className="text-[8px] mt-1 bg-[#EC4899]/10 text-[#EC4899] border-0">
+                    <p className="text-xs text-soft truncate">{locale === "ar" ? conv.lastMessageAr : conv.lastMessageEn}</p>
+                    <Badge variant="secondary" className="text-xs mt-1 bg-primary/10 text-primary border-0">
                       {locale === "ar" ? conv.childAr : conv.childEn}
                     </Badge>
                   </div>
                   {conv.unread > 0 && (
-                    <div className="flex-shrink-0 h-5 min-w-[20px] rounded-full bg-[#EC4899] flex items-center justify-center">
-                      <span className="text-[10px] font-bold text-white px-1.5">{conv.unread}</span>
+                    <div className="flex-shrink-0 h-5 min-w-[20px] rounded-full bg-primary flex items-center justify-center">
+                      <span className="text-xs font-bold text-white px-1.5">{conv.unread}</span>
                     </div>
                   )}
                 </m.div>
@@ -228,23 +228,23 @@ export default function ParentMessagesPage() {
           </div>
 
           <div className="flex-1 flex flex-col">
-            <div className="flex items-center justify-between p-4 border-b border-[#E2E8F0]/60">
+            <div className="flex items-center justify-between p-4 border-b border-line/60">
               <div className="flex items-center gap-3">
                 <button className="sm:hidden p-1" onClick={() => setSelectedConversation(0)}>
                   {isRTL ? "→" : "←"}
                 </button>
-                <div className="relative h-9 w-9 overflow-hidden rounded-full bg-gradient-to-br from-[#EC4899] to-[#F472B6] flex items-center justify-center">
+                <div className="relative h-9 w-9 overflow-hidden rounded-full bg-primary flex items-center justify-center">
                   <span className="text-sm font-bold text-white">{conversations[selectedConversation]?.avatar ?? "?"}</span>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-[#0F172A]">
+                  <p className="text-sm font-semibold text-ink">
                     {locale === "ar" ? conversations[selectedConversation]?.nameAr : conversations[selectedConversation]?.nameEn ?? (locale === "ar" ? "اختر محادثة" : "Select conversation")}
                   </p>
-                  <p className="text-[10px] text-[#EC4899]">{conversations.length > 0 ? (locale === "ar" ? "متصل" : "Online") : ""}</p>
+                  <p className="text-xs text-primary">{conversations.length > 0 ? (locale === "ar" ? "متصل" : "Online") : ""}</p>
                 </div>
               </div>
-              <button className="p-2 rounded-lg hover:bg-[#F1F5F9]">
-                <MoreVertical className="w-4 h-4 text-[#94A3B8]" />
+              <button className="p-2 rounded-lg hover:bg-tint">
+                <MoreVertical className="w-4 h-4 text-soft" />
               </button>
             </div>
 
@@ -258,34 +258,34 @@ export default function ParentMessagesPage() {
                 >
                   <div className={`max-w-[75%] rounded-2xl px-4 py-2.5 ${
                     msg.sender === "me"
-                      ? "bg-[#EC4899] text-white rounded-ee-sm"
-                      : "bg-[#F1F5F9] text-[#0F172A] rounded-es-sm"
+                      ? "bg-primary text-white rounded-ee-sm"
+                      : "bg-tint text-ink rounded-es-sm"
                   }`}>
                     <p className="text-sm">{locale === "ar" ? msg.textAr : msg.textEn}</p>
-                    <p className={`text-[10px] mt-1 ${msg.sender === "me" ? "text-white/60" : "text-[#94A3B8]"}`}>{msg.time}</p>
+                    <p className={`text-xs mt-1 ${msg.sender === "me" ? "text-white/60" : "text-soft"}`}>{msg.time}</p>
                   </div>
                 </m.div>
               ))}
             </div>
 
-            <div className="p-4 border-t border-[#E2E8F0]/60">
+            <div className="p-4 border-t border-line/60">
               <div className="flex items-center gap-2">
-                <button className="p-2 rounded-xl hover:bg-[#F1F5F9] transition-colors">
-                  <Paperclip className="w-5 h-5 text-[#94A3B8]" />
+                <button className="p-2 rounded-xl hover:bg-tint transition-colors">
+                  <Paperclip className="w-5 h-5 text-soft" />
                 </button>
                 <input
                   type="text"
                   value={messageText}
                   onChange={(e) => setMessageText(e.target.value)}
                   placeholder={locale === "ar" ? "اكتب رسالتك..." : "Type a message..."}
-                  className="flex-1 px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899]"
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-line bg-mist text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
                 <m.button
                   type="button"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleSendMessage}
-                  className="p-2.5 rounded-xl bg-[#EC4899] text-white hover:bg-[#DB2777] transition-colors"
+                  className="p-2.5 rounded-xl bg-primary text-white hover:bg-primary-hover transition-colors"
                 >
                   <Send className="w-4 h-4" />
                 </m.button>

@@ -73,48 +73,48 @@ export default function TeacherComprehensiveExamQuestionsPage() {
     try { const arr = JSON.parse(o); return Array.isArray(arr) ? arr : [] } catch { return [] }
   }
 
-  if (loading || !exam) return <div className="flex items-center justify-center min-h-[400px]"><Loader2 className="w-8 h-8 animate-spin text-[#7C3AED]" /></div>
+  if (loading || !exam) return <div className="flex items-center justify-center min-h-[400px]"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <Link href="/teacher-dashboard/comprehensive-exams" className="inline-flex items-center gap-2 text-sm text-[#64748B] hover:text-[#7C3AED]">
+      <Link href="/teacher-dashboard/comprehensive-exams" className="inline-flex items-center gap-2 text-sm text-soft hover:text-primary">
         <ChevronLeft className="w-4 h-4" /> {isAr ? "العودة" : "Back"}
       </Link>
 
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{exam.titleAr || exam.title}</h1>
-          <p className="text-sm text-[#64748B]">{questions.length} {isAr ? "أسئلة" : "questions"}</p>
+          <h1 className="text-2xl font-bold text-ink">{exam.titleAr || exam.title}</h1>
+          <p className="text-sm text-soft">{questions.length} {isAr ? "أسئلة" : "questions"}</p>
         </div>
-        <Button onClick={() => setShowAddModal(true)} className="gap-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9]">
+        <Button onClick={() => setShowAddModal(true)} className="gap-2 rounded-xl bg-primary hover:bg-primary-hover">
           <Plus className="w-4 h-4" /> {isAr ? "إضافة سؤال" : "Add Question"}
         </Button>
       </div>
 
       {questions.length === 0 ? (
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center">
-          <ListChecks className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-sm font-medium text-[#64748B]">{isAr ? "لا توجد أسئلة" : "No questions yet"}</p>
-          <Button onClick={() => setShowAddModal(true)} className="mt-4 gap-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9]"><Plus className="w-4 h-4" /> {isAr ? "إضافة سؤال" : "Add Question"}</Button>
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center">
+          <ListChecks className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-sm font-medium text-soft">{isAr ? "لا توجد أسئلة" : "No questions yet"}</p>
+          <Button onClick={() => setShowAddModal(true)} className="mt-4 gap-2 rounded-xl bg-primary hover:bg-primary-hover"><Plus className="w-4 h-4" /> {isAr ? "إضافة سؤال" : "Add Question"}</Button>
         </m.div>
       ) : (
         <div className="space-y-4">
           {questions.map((q, idx) => {
             const opts = parseOpts(q.options)
             return (
-              <m.div key={q.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+              <m.div key={q.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-line bg-white p-5">
                 <div className="flex justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <GripVertical className="w-4 h-4 text-[#94A3B8]" />
-                      <span className="text-xs font-semibold text-[#7C3AED]">{isAr ? `سؤال ${idx + 1}` : `Q${idx + 1}`}</span>
+                      <GripVertical className="w-4 h-4 text-soft" />
+                      <span className="text-xs font-semibold text-primary">{isAr ? `سؤال ${idx + 1}` : `Q${idx + 1}`}</span>
                     </div>
-                    <p className="text-sm font-medium text-[#0F172A]">{q.questionAr || q.question}</p>
+                    <p className="text-sm font-medium text-ink">{q.questionAr || q.question}</p>
                     {opts.length > 0 && (
                       <ul className="mt-2 space-y-1">
                         {opts.map((o: any) => (
-                          <li key={String(o.id)} className="flex items-center gap-2 text-sm text-[#64748B]">
-                            {String(o.id) === q.correctAnswer ? <CheckCircle className="w-3.5 h-3.5 text-green-500" /> : <Circle className="w-3.5 h-3.5 text-[#CBD5E1]" />}
+                          <li key={String(o.id)} className="flex items-center gap-2 text-sm text-soft">
+                            {String(o.id) === q.correctAnswer ? <CheckCircle className="w-3.5 h-3.5 text-green-500" /> : <Circle className="w-3.5 h-3.5 text-soft" />}
                             {o.textAr || o.text || "—"}
                           </li>
                         ))}
@@ -149,7 +149,7 @@ export default function TeacherComprehensiveExamQuestionsPage() {
                         ...q, type: t.value,
                         options: t.value === "true_false" ? [{ id: "true", text: "True", textAr: "صح", isCorrect: true }, { id: "false", text: "False", textAr: "خطأ", isCorrect: false }] : [{ id: "a", text: "", textAr: "", isCorrect: false }],
                       }))}
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 text-xs font-medium transition-all ${newQuestion.type === t.value ? "border-[#7C3AED] bg-[#7C3AED]/10 text-[#7C3AED]" : "border-[#E2E8F0] hover:border-[#94A3B8]"}`}
+                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 text-xs font-medium transition-all ${newQuestion.type === t.value ? "border-primary bg-primary/10 text-primary" : "border-line hover:border-soft"}`}
                     ><t.icon className="w-3.5 h-3.5" />{t.label}</button>
                   ))}
                 </div>
@@ -192,7 +192,7 @@ export default function TeacherComprehensiveExamQuestionsPage() {
             </div>
             <div className="flex gap-3 mt-6 justify-end">
               <Button variant="outline" onClick={() => setShowAddModal(false)} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
-              <Button onClick={handleAddQuestion} disabled={saving} className="rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9]">
+              <Button onClick={handleAddQuestion} disabled={saving} className="rounded-xl bg-primary hover:bg-primary-hover">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : isAr ? "إضافة" : "Add"}
               </Button>
             </div>

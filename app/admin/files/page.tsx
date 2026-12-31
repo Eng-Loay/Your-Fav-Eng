@@ -58,7 +58,7 @@ const typeIcons: Record<string, React.ElementType> = {
 }
 
 const typeColors: Record<string, string> = {
-  video: "bg-purple-100 text-purple-700",
+  video: "bg-primary/10 text-primary",
   pdf: "bg-red-100 text-red-700",
   image: "bg-primary/10 text-primary",
   document: "bg-yellow-100 text-yellow-700",
@@ -198,7 +198,7 @@ export default function FilesPage() {
 
   const storageStats = [
     { label: isAr ? "المساحة المستخدمة" : "Used Storage", value: storage.used || "0 GB", total: storage.total || "50 GB", percent: storage.percent || 0, icon: HardDrive, color: "bg-primary/10 text-primary" },
-    { label: isAr ? "فيديوهات" : "Videos", value: videoCount, icon: Film, color: "bg-purple-100 text-purple-700" },
+    { label: isAr ? "فيديوهات" : "Videos", value: videoCount, icon: Film, color: "bg-primary/10 text-primary" },
     { label: isAr ? "ملفات PDF" : "PDFs", value: pdfCount, icon: FileType, color: "bg-red-100 text-red-700" },
     { label: isAr ? "صور" : "Images", value: imageCount, icon: FileImage, color: "bg-primary/10 text-primary" },
   ]
@@ -232,8 +232,8 @@ export default function FilesPage() {
 
       <m.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "إدارة الملفات" : "File Management"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "إدارة ملفات ووسائط المنصة" : "Manage platform files and media"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "إدارة الملفات" : "File Management"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "إدارة ملفات ووسائط المنصة" : "Manage platform files and media"}</p>
         </div>
         <Button
           onClick={() => fileInputRef.current?.click()}
@@ -247,18 +247,18 @@ export default function FilesPage() {
 
       <m.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {storageStats.map((s, i) => (
-          <div key={i} className="bg-white rounded-2xl p-4 border border-[#E2E8F0]/60 shadow-sm">
+          <div key={i} className="bg-white rounded-2xl p-4 border border-line/60 shadow-sm">
             <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${s.color} mb-2`}>
               <s.icon className="w-5 h-5" />
             </div>
-            <p className="text-xl font-bold text-[#0F172A]">{s.value}</p>
-            <p className="text-xs text-[#94A3B8]">{s.label}</p>
+            <p className="text-xl font-bold text-ink">{s.value}</p>
+            <p className="text-xs text-soft">{s.label}</p>
             {"percent" in s && (
               <div className="mt-2">
-                <div className="w-full h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
+                <div className="w-full h-1.5 bg-line rounded-full overflow-hidden">
                   <div className="h-full rounded-full bg-primary" style={{ width: `${s.percent}%` }} />
                 </div>
-                <p className="text-[10px] text-[#94A3B8] mt-1">{s.value} / {s.total}</p>
+                <p className="text-xs text-soft mt-1">{s.value} / {s.total}</p>
               </div>
             )}
           </div>
@@ -272,50 +272,50 @@ export default function FilesPage() {
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`bg-white rounded-2xl border-2 border-dashed p-8 text-center transition-colors cursor-pointer ${
-          isDragOver ? "border-primary bg-primary/5" : "border-[#E2E8F0] hover:border-primary/30"
+          isDragOver ? "border-primary bg-primary/5" : "border-line hover:border-primary/30"
         }`}
       >
         {uploading ? (
           <Loader2 className="w-10 h-10 text-primary mx-auto mb-3 animate-spin" />
         ) : (
-          <Upload className="w-10 h-10 text-[#94A3B8] mx-auto mb-3" />
+          <Upload className="w-10 h-10 text-soft mx-auto mb-3" />
         )}
-        <p className="text-sm font-semibold text-[#0F172A]">
+        <p className="text-sm font-semibold text-ink">
           {uploading
             ? (isAr ? "جاري رفع الملف..." : "Uploading file...")
             : (isAr ? "اسحب الملفات هنا أو انقر للرفع" : "Drag & drop files here or click to upload")}
         </p>
-        <p className="text-xs text-[#94A3B8] mt-1">{isAr ? "يدعم: MP4, PDF, PNG, JPG, DOCX" : "Supports: MP4, PDF, PNG, JPG, DOCX"}</p>
+        <p className="text-xs text-soft mt-1">{isAr ? "يدعم: MP4, PDF, PNG, JPG, DOCX" : "Supports: MP4, PDF, PNG, JPG, DOCX"}</p>
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-        <div className="p-4 border-b border-[#E2E8F0]/60 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-          <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2 flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#94A3B8]" />
-            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={isAr ? "بحث عن ملف..." : "Search files..."} className="bg-transparent text-sm outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]" />
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm">
+        <div className="p-4 border-b border-line/60 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+          <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2 flex-1 max-w-md">
+            <Search className="w-4 h-4 text-soft" />
+            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={isAr ? "بحث عن ملف..." : "Search files..."} className="bg-transparent text-sm outline-none w-full text-ink placeholder:text-soft" />
           </div>
           <div className="flex items-center gap-2">
-            <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="text-sm border border-[#E2E8F0]/60 rounded-xl px-3 py-2 bg-white text-[#0F172A] outline-none">
+            <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="text-sm border border-line/60 rounded-xl px-3 py-2 bg-white text-ink outline-none">
               <option value="all">{isAr ? "كل الأنواع" : "All Types"}</option>
               <option value="video">{isAr ? "فيديو" : "Videos"}</option>
               <option value="pdf">PDF</option>
               <option value="image">{isAr ? "صور" : "Images"}</option>
               <option value="document">{isAr ? "مستندات" : "Documents"}</option>
             </select>
-            <div className="flex border border-[#E2E8F0]/60 rounded-xl overflow-hidden">
-              <button onClick={() => setViewMode("grid")} className={`p-2 ${viewMode === "grid" ? "bg-primary text-white" : "text-[#94A3B8] hover:bg-[#F1F5F9]"}`}><Grid3X3 className="w-4 h-4" /></button>
-              <button onClick={() => setViewMode("list")} className={`p-2 ${viewMode === "list" ? "bg-primary text-white" : "text-[#94A3B8] hover:bg-[#F1F5F9]"}`}><List className="w-4 h-4" /></button>
+            <div className="flex border border-line/60 rounded-xl overflow-hidden">
+              <button onClick={() => setViewMode("grid")} className={`p-2 ${viewMode === "grid" ? "bg-primary text-white" : "text-soft hover:bg-tint"}`}><Grid3X3 className="w-4 h-4" /></button>
+              <button onClick={() => setViewMode("list")} className={`p-2 ${viewMode === "list" ? "bg-primary text-white" : "text-soft hover:bg-tint"}`}><List className="w-4 h-4" /></button>
             </div>
           </div>
         </div>
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1F5F9] mb-4">
-              <FolderOpen className="w-8 h-8 text-[#94A3B8]" />
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-tint mb-4">
+              <FolderOpen className="w-8 h-8 text-soft" />
             </div>
-            <p className="text-sm font-semibold text-[#0F172A]">{isAr ? "لا توجد ملفات" : "No files found"}</p>
-            <p className="text-xs text-[#94A3B8] mt-1">{isAr ? "ابدأ برفع ملفاتك" : "Start by uploading your files"}</p>
+            <p className="text-sm font-semibold text-ink">{isAr ? "لا توجد ملفات" : "No files found"}</p>
+            <p className="text-xs text-soft mt-1">{isAr ? "ابدأ برفع ملفاتك" : "Start by uploading your files"}</p>
             <Button
               onClick={() => fileInputRef.current?.click()}
               className="mt-4 gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white"
@@ -327,7 +327,7 @@ export default function FilesPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[600px]">
               <thead>
-                <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                   <th className="text-start px-5 py-3 font-semibold">{isAr ? "الملف" : "File"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "النوع" : "Type"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "الحجم" : "Size"}</th>
@@ -340,25 +340,25 @@ export default function FilesPage() {
         {filtered.map(file => {
           const Icon = typeIcons[file.type] || File
                   return (
-                    <tr key={file.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
+                    <tr key={file.id} className="border-t border-line/40 hover:bg-mist transition-colors">
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${typeColors[file.type] || "bg-slate-100 text-slate-700"}`}>
                             <Icon className="w-4 h-4" />
                           </div>
-                          <span className="text-sm font-medium text-[#0F172A]">{file.name}</span>
+                          <span className="text-sm font-medium text-ink">{file.name}</span>
                         </div>
                       </td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex px-2 py-0.5 rounded-md text-[10px] font-semibold ${typeColors[file.type] || "bg-slate-100 text-slate-700"}`}>{file.type.toUpperCase()}</span>
+                        <span className={`inline-flex px-2 py-0.5 rounded-md text-xs font-semibold ${typeColors[file.type] || "bg-slate-100 text-slate-700"}`}>{file.type.toUpperCase()}</span>
                       </td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{file.size}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{file.uploadedBy}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{file.uploadedAt}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{file.size}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{file.uploadedBy}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{file.uploadedAt}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => handleViewFile(file)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9] text-[#64748B]"><Eye className="w-3.5 h-3.5" /></button>
-                          <button onClick={() => handleDownloadFile(file)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9] text-[#64748B]"><Download className="w-3.5 h-3.5" /></button>
+                          <button onClick={() => handleViewFile(file)} className="p-1.5 rounded-lg hover:bg-tint text-soft"><Eye className="w-3.5 h-3.5" /></button>
+                          <button onClick={() => handleDownloadFile(file)} className="p-1.5 rounded-lg hover:bg-tint text-soft"><Download className="w-3.5 h-3.5" /></button>
                           <button
                             onClick={() => setConfirmDelete(file.id)}
                             disabled={deleting === file.id}
@@ -379,15 +379,15 @@ export default function FilesPage() {
             {filtered.map(file => {
               const Icon = typeIcons[file.type] || File
               return (
-                <m.div key={file.id} whileHover={{ y: -2 }} className="bg-[#F8FAFC] rounded-xl p-3 border border-[#E2E8F0]/60 hover:shadow-md transition-all cursor-pointer group relative">
+                <m.div key={file.id} whileHover={{ y: -2 }} className="bg-mist rounded-xl p-3 border border-line/60 hover:shadow-md transition-all cursor-pointer group relative">
                   <div className={`flex h-14 w-14 items-center justify-center rounded-xl ${typeColors[file.type] || "bg-slate-100 text-slate-700"} mx-auto mb-2`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <p className="text-xs font-medium text-[#0F172A] text-center truncate">{file.name}</p>
-                  <p className="text-[10px] text-[#94A3B8] text-center mt-0.5">{file.size}</p>
-                  <div className="absolute top-2 right-2 hidden group-hover:flex items-center gap-0.5 bg-white rounded-lg shadow-sm border border-[#E2E8F0]/60 p-0.5">
-                    <button onClick={() => handleViewFile(file)} className="p-1 rounded hover:bg-[#F1F5F9] text-[#64748B]"><Eye className="w-3 h-3" /></button>
-                    <button onClick={() => handleDownloadFile(file)} className="p-1 rounded hover:bg-[#F1F5F9] text-[#64748B]"><Download className="w-3 h-3" /></button>
+                  <p className="text-xs font-medium text-ink text-center truncate">{file.name}</p>
+                  <p className="text-xs text-soft text-center mt-0.5">{file.size}</p>
+                  <div className="absolute top-2 right-2 hidden group-hover:flex items-center gap-0.5 bg-white rounded-lg shadow-sm border border-line/60 p-0.5">
+                    <button onClick={() => handleViewFile(file)} className="p-1 rounded hover:bg-tint text-soft"><Eye className="w-3 h-3" /></button>
+                    <button onClick={() => handleDownloadFile(file)} className="p-1 rounded hover:bg-tint text-soft"><Download className="w-3 h-3" /></button>
                     <button onClick={() => setConfirmDelete(file.id)} className="p-1 rounded hover:bg-red-50 text-red-500"><Trash2 className="w-3 h-3" /></button>
                   </div>
                 </m.div>
@@ -403,8 +403,8 @@ export default function FilesPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 mx-auto mb-4">
               <AlertTriangle className="w-6 h-6 text-red-600" />
             </div>
-            <h3 className="text-lg font-bold text-[#0F172A] mb-2">{isAr ? "تأكيد الحذف" : "Confirm Delete"}</h3>
-            <p className="text-sm text-[#64748B] mb-6">{isAr ? "هل أنت متأكد من حذف هذا الملف؟ لا يمكن التراجع." : "Are you sure you want to delete this file? This cannot be undone."}</p>
+            <h3 className="text-lg font-bold text-ink mb-2">{isAr ? "تأكيد الحذف" : "Confirm Delete"}</h3>
+            <p className="text-sm text-soft mb-6">{isAr ? "هل أنت متأكد من حذف هذا الملف؟ لا يمكن التراجع." : "Are you sure you want to delete this file? This cannot be undone."}</p>
             <div className="flex gap-3 justify-center">
               <Button variant="outline" onClick={() => setConfirmDelete(null)} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button onClick={() => handleDeleteFile(confirmDelete)} className="rounded-xl bg-red-600 hover:bg-red-700 text-white">{isAr ? "حذف" : "Delete"}</Button>

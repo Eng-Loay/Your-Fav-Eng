@@ -361,7 +361,7 @@ export default function CategoriesPage() {
 
                     <div className="flex items-center gap-2 mt-4 flex-wrap">
                       <Badge
-                        className={`text-[10px] font-semibold px-2 py-0.5 ${
+                        className={`text-xs font-semibold px-2 py-0.5 ${
                           cat.service === "platform"
                             ? "bg-violet-50 text-violet-600 hover:bg-violet-50"
                             : "bg-amber-50 text-amber-600 hover:bg-amber-50"
@@ -374,7 +374,7 @@ export default function CategoriesPage() {
                         )}
                       </Badge>
                       {children.length > 0 && (
-                        <Badge className="text-[10px] font-semibold px-2 py-0.5 bg-slate-100 text-slate-600">
+                        <Badge className="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-600">
                           {children.length} تصنيف فرعي
                         </Badge>
                       )}
@@ -409,7 +409,7 @@ export default function CategoriesPage() {
                               </div>
                               <div>
                                 <h4 className="text-sm font-semibold text-slate-800">{sub.name}</h4>
-                                {sub.nameEn && <p className="text-[11px] text-slate-400" dir="ltr">{sub.nameEn}</p>}
+                                {sub.nameEn && <p className="text-xs text-slate-400" dir="ltr">{sub.nameEn}</p>}
                               </div>
                             </div>
                             <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -479,7 +479,7 @@ export default function CategoriesPage() {
                       <GraduationCap className={`w-8 h-8 ${form.service === "platform" ? "text-violet-600" : "text-slate-400"}`} />
                       <div className="text-center">
                         <p className={`text-sm font-bold ${form.service === "platform" ? "text-violet-700" : "text-slate-700"}`}>المنصة التعليمية</p>
-                        <p className="text-[10px] text-slate-400 mt-0.5">دورات ومحتوى تعليمي</p>
+                        <p className="text-xs text-slate-400 mt-0.5">دورات ومحتوى تعليمي</p>
                       </div>
                     </button>
                     <button
@@ -492,7 +492,7 @@ export default function CategoriesPage() {
                       <ShoppingBag className={`w-8 h-8 ${form.service === "store" ? "text-amber-600" : "text-slate-400"}`} />
                       <div className="text-center">
                         <p className={`text-sm font-bold ${form.service === "store" ? "text-amber-700" : "text-slate-700"}`}>المتجر الإلكتروني</p>
-                        <p className="text-[10px] text-slate-400 mt-0.5">منتجات وبضائع</p>
+                        <p className="text-xs text-slate-400 mt-0.5">منتجات وبضائع</p>
                       </div>
                     </button>
                   </div>

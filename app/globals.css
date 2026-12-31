@@ -1,60 +1,55 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Cairo for Arabic: --font-cairo comes from next/font on <html> (see layout). */
-@layer base {
-  html[lang="ar"] body,
-  html[lang="ar"] {
-    font-family: var(--font-cairo), "Cairo", ui-sans-serif, system-ui, sans-serif !important;
-  }
-}
-
 @layer base {
   :root {
-    --color-primary: #EB2D3C;
-    --color-primary-hover: #d42535;
-    --color-secondary: #1a1a2e;
-    --color-secondary-hover: #2d2d44;
-    --color-primary-rgb: 235, 45, 60;
-    --color-secondary-rgb: 26, 26, 46;
-    --color-accent: #EB2D3C;
-    --color-accent-rgb: 235, 45, 60;
+    --color-primary: #1345D6;
+    --color-primary-hover: #0F38B0;
+    --color-secondary: #0B1E5B;
+    --color-secondary-hover: #101B3F;
+    --color-primary-rgb: 19, 69, 214;
+    --color-secondary-rgb: 11, 30, 91;
+    /* Space-separated channels, for Tailwind opacity classes (bg-primary/10) */
+    --color-primary-ch: 19 69 214;
+    --color-secondary-ch: 11 30 91;
+    --color-accent: #FFC340;
+    --color-accent-rgb: 255, 195, 64;
 
-    --primary: 355 82% 55%;
+    --primary: 225 84% 46%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 28% 14%;
+    --secondary: 226 59% 15%;
     --secondary-foreground: 0 0% 100%;
     --background: 0 0% 100%;
-    --foreground: 240 28% 14%;
+    --foreground: 226 59% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 240 28% 14%;
+    --card-foreground: 226 59% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 28% 14%;
-    --muted: 210 20% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 20% 96%;
-    --accent-foreground: 240 28% 14%;
+    --popover-foreground: 226 59% 15%;
+    --muted: 223 100% 96%;
+    --muted-foreground: 224 20% 42%;
+    --accent: 223 100% 96%;
+    --accent-foreground: 226 59% 15%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 355 82% 55%;
+    --border: 222 40% 90%;
+    --input: 222 40% 90%;
+    --ring: 225 84% 46%;
     --radius: 0.75rem;
     --success: 142 76% 36%;
     --warning: 38 92% 50%;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 240 28% 14%;
-    --sidebar-primary: 355 82% 55%;
+    --sidebar-foreground: 226 59% 15%;
+    --sidebar-primary: 225 84% 46%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 20% 96%;
-    --sidebar-accent-foreground: 240 28% 14%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 355 82% 55%;
+    --sidebar-accent: 223 100% 96%;
+    --sidebar-accent-foreground: 226 59% 15%;
+    --sidebar-border: 222 40% 90%;
+    --sidebar-ring: 225 84% 46%;
 
-    --chart-1: 355 82% 55%;
-    --chart-2: 355 60% 40%;
+    --chart-1: 225 84% 46%;
+    --chart-2: 44 100% 63%;
     --chart-3: 142 76% 36%;
     --chart-4: 38 92% 50%;
     --chart-5: 0 84% 60%;
@@ -81,9 +76,17 @@
     }
   }
 
-  html[dir="rtl"] body,
-  html[dir="ltr"] body {
-    font-family: var(--font-inter), system-ui, sans-serif;
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Arabic letters join up: tracking breaks them, and tight leading clips the dots. */
+  html[lang="ar"] * {
+    letter-spacing: 0 !important;
+  }
+
+  html[lang="ar"] :is(h1, h2, h3) {
+    line-height: 1.4;
   }
 }
 
@@ -92,7 +95,7 @@
     text-wrap: balance;
   }
   .font-display {
-    font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-alexandria), system-ui, sans-serif;
   }
 }
 
@@ -106,29 +109,29 @@
   }
 
   .gradient-primary {
-    background: linear-gradient(135deg, #EB2D3C, #d42535, #b91c28);
+    background: linear-gradient(135deg, #1345D6, #1345D6);
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, #1a1a2e, #333);
+    background: linear-gradient(135deg, #101B3F, #101B3F);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .gradient-text-accent {
-    background: linear-gradient(135deg, #EB2D3C, #ff4757, #ff6b6b);
+    background: linear-gradient(135deg, #1345D6, #1345D6);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .gradient-primary-soft {
-    background: linear-gradient(to bottom right, #fff5f5, #ffffff);
+    background: linear-gradient(to bottom right, #EDF2FF, #ffffff);
   }
 
   .gradient-primary-to-secondary {
-    background: linear-gradient(135deg, #EB2D3C, #1a1a2e);
+    background: linear-gradient(135deg, #1345D6, #0B1E5B);
   }
 
   .bg-theme-primary {
@@ -168,24 +171,24 @@
   }
 
   .medex-glow {
-    box-shadow: 0 0 40px rgba(235, 45, 60, 0.15), 0 0 80px rgba(235, 45, 60, 0.05);
+    box-shadow: 0 0 40px rgba(19, 69, 214, 0.15), 0 0 80px rgba(19, 69, 214, 0.05);
   }
 
   .medex-border {
-    border: 1px solid rgba(235, 45, 60, 0.15);
+    border: 1px solid rgba(19, 69, 214, 0.15);
   }
 
   /* Marketing surface (mds.* Tailwind tokens) — opt-in via class names */
   .mds-hero-gradient {
-    background: linear-gradient(135deg, #0B2F8C 0%, #1345D6 50%, #3D74F2 100%);
+    background: #1345D6;
   }
 
   .mds-tonal-layering-1 {
-    background-color: #faf9f7;
+    background-color: #ffffff;
   }
 
   .mds-tonal-layering-2 {
-    background-color: #f5f2ed;
+    background-color: #F6F8FD;
   }
 
   .mds-tonal-layering-3 {

@@ -56,19 +56,19 @@ function QuestionCard({
     <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-sm"
+      className="rounded-2xl border border-line bg-white p-5 sm:p-6 shadow-sm"
     >
       <div className="mb-4 flex items-center justify-between">
-        <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">
+        <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary">
           {getQuestionTypeLabel(question.type, locale)}
         </span>
-        <span className="text-[10px] font-medium text-[#94A3B8]">
+        <span className="text-xs font-medium text-soft">
           {locale === "ar" ? `سؤال ${index + 1} من ${total}` : `Question ${index + 1} of ${total}`}
         </span>
       </div>
 
       {question.image && (
-        <div className="mb-4 rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
+        <div className="mb-4 rounded-xl overflow-hidden border border-line bg-mist">
           <div className="relative aspect-video w-full max-w-md">
             <Image
               src={question.image}
@@ -81,7 +81,7 @@ function QuestionCard({
         </div>
       )}
 
-      <h3 className="mb-4 text-base font-bold text-[#0F172A] sm:text-lg">{questionText}</h3>
+      <h3 className="mb-4 text-base font-bold text-ink sm:text-lg">{questionText}</h3>
 
       <RadioGroup
         value={userAnswer ?? ""}
@@ -113,11 +113,11 @@ function QuestionCard({
                 className="flex flex-1 cursor-pointer gap-3 items-start"
               >
                 {option.image && (
-                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0]">
+                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-line">
                     <Image src={option.image} alt="" fill className="object-cover" />
                   </div>
                 )}
-                <span className="text-sm font-medium text-[#334155]">{optText}</span>
+                <span className="text-sm font-medium text-ink">{optText}</span>
               </label>
               {showCorrect && (
                 <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
@@ -198,9 +198,9 @@ export function LessonQuiz({ questions, locale, dir, onComplete, onSubmitAnswer,
 
   if (questions.length === 0) {
     return (
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center">
-        <HelpCircle className="mx-auto mb-3 h-12 w-12 text-[#94A3B8]" />
-        <p className="text-sm font-medium text-[#64748B]">
+      <div className="rounded-2xl border border-line bg-white p-8 text-center">
+        <HelpCircle className="mx-auto mb-3 h-12 w-12 text-soft" />
+        <p className="text-sm font-medium text-soft">
           {locale === "ar" ? "لا يوجد اختبار لهذا الدرس" : "No quiz for this lesson"}
         </p>
       </div>
@@ -213,7 +213,7 @@ export function LessonQuiz({ questions, locale, dir, onComplete, onSubmitAnswer,
       <m.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center shadow-sm"
+        className="rounded-2xl border border-line bg-white p-8 text-center shadow-sm"
       >
         <div
           className={cn(
@@ -227,11 +227,11 @@ export function LessonQuiz({ questions, locale, dir, onComplete, onSubmitAnswer,
             <XCircle className="h-10 w-10 text-amber-600" />
           )}
         </div>
-        <h3 className="mb-2 text-xl font-bold text-[#0F172A]">
+        <h3 className="mb-2 text-xl font-bold text-ink">
           {locale === "ar" ? "انتهى الاختبار!" : "Quiz Complete!"}
         </h3>
         <p className="mb-4 text-4xl font-black text-primary">{scorePercent}%</p>
-        <p className="text-sm text-[#64748B]">
+        <p className="text-sm text-soft">
           {locale === "ar"
             ? `أجبت بشكل صحيح على ${correctCount} من ${questions.length} سؤال`
             : `You got ${correctCount} out of ${questions.length} questions correct`}
@@ -304,8 +304,8 @@ export function LessonQuiz({ questions, locale, dir, onComplete, onSubmitAnswer,
               key={q.id}
               className={cn(
                 "h-2 w-2 rounded-full transition-colors",
-                i === currentIndex ? "bg-primary scale-125" : "bg-[#E2E8F0]",
-                answers[q.id] && i !== currentIndex && "bg-[#94A3B8]"
+                i === currentIndex ? "bg-primary scale-125" : "bg-line",
+                answers[q.id] && i !== currentIndex && "bg-soft"
               )}
               title={locale === "ar" ? `سؤال ${i + 1}` : `Question ${i + 1}`}
             />

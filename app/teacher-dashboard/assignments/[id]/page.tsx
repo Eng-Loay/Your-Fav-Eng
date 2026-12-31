@@ -75,7 +75,7 @@ export default function TeacherAssignmentGradingPage() {
   if (loading || !assignment) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#059669]" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     )
   }
@@ -85,21 +85,21 @@ export default function TeacherAssignmentGradingPage() {
       <div>
         <Link
           href="/teacher-dashboard/assignments"
-          className="inline-flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#0F172A] mb-2 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm text-soft hover:text-ink mb-2 transition-colors"
         >
           <BackIcon className="w-4 h-4" />
           {locale === "ar" ? "العودة للواجبات" : "Back to Assignments"}
         </Link>
-        <h1 className="text-2xl font-bold text-[#0F172A]">{assignment.title}</h1>
-        <p className="text-sm text-[#64748B] mt-1">
+        <h1 className="text-2xl font-bold text-ink">{assignment.title}</h1>
+        <p className="text-sm text-soft mt-1">
           {assignment.class?.name} — {submissions.length} {locale === "ar" ? "تسليم" : "submissions"}
         </p>
       </div>
 
       {submissions.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-12 text-center">
-          <FileText className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-[#64748B]">{locale === "ar" ? "لسه محدش سلّم الواجب ده" : "No one has submitted this assignment yet"}</p>
+        <div className="bg-white rounded-2xl border border-line/60 shadow-sm p-12 text-center">
+          <FileText className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-soft">{locale === "ar" ? "لسه محدش سلّم الواجب ده" : "No one has submitted this assignment yet"}</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -111,15 +111,15 @@ export default function TeacherAssignmentGradingPage() {
                 key={s.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-5"
+                className="bg-white rounded-2xl border border-line/60 shadow-sm p-5"
               >
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <p className="text-sm font-semibold text-[#0F172A]">{s.student?.name ?? "—"}</p>
-                    <p className="text-xs text-[#94A3B8]">{s.student?.email ?? ""}</p>
+                    <p className="text-sm font-semibold text-ink">{s.student?.name ?? "—"}</p>
+                    <p className="text-xs text-soft">{s.student?.email ?? ""}</p>
                   </div>
                   {isGraded && (
-                    <span className="flex items-center gap-1 text-xs font-medium text-[#059669]">
+                    <span className="flex items-center gap-1 text-xs font-medium text-primary">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {locale === "ar" ? "تم التصحيح" : "Graded"}
                     </span>
@@ -127,7 +127,7 @@ export default function TeacherAssignmentGradingPage() {
                 </div>
 
                 {s.content && (
-                  <p className="text-sm text-[#334155] bg-[#F8FAFC] rounded-xl p-3 mb-3 whitespace-pre-wrap">{s.content}</p>
+                  <p className="text-sm text-ink bg-mist rounded-xl p-3 mb-3 whitespace-pre-wrap">{s.content}</p>
                 )}
                 {s.fileUrl && (
                   <a
@@ -143,7 +143,7 @@ export default function TeacherAssignmentGradingPage() {
 
                 <div className="grid sm:grid-cols-2 gap-3 mt-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#64748B] mb-1.5">
+                    <label className="block text-xs font-semibold text-soft mb-1.5">
                       {locale === "ar" ? "الدرجة" : "Grade"} {assignment.totalPoints ? `/ ${assignment.totalPoints}` : ""}
                     </label>
                     <Input
@@ -154,7 +154,7 @@ export default function TeacherAssignmentGradingPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "ملاحظات" : "Feedback"}</label>
+                    <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "ملاحظات" : "Feedback"}</label>
                     <Textarea
                       value={draft.feedback}
                       onChange={(e) => setDraft(s.id, { feedback: e.target.value })}
@@ -168,7 +168,7 @@ export default function TeacherAssignmentGradingPage() {
                     size="sm"
                     onClick={() => handleGrade(s)}
                     disabled={saving === s.id}
-                    className="bg-[#059669] hover:bg-[#047857] text-white rounded-xl gap-1.5"
+                    className="bg-primary hover:bg-primary-hover text-white rounded-xl gap-1.5"
                   >
                     {saving === s.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                     {locale === "ar" ? "حفظ الدرجة" : "Save Grade"}

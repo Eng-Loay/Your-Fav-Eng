@@ -9,6 +9,7 @@ import Image from "next/image"
 import { usePlatformBranding } from "@/hooks/use-platform-branding"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { BrandMark } from "@/components/brand/brand-mark"
 import { useI18n } from "@/lib/i18n"
 import { IAGRCP_BRAND } from "@/lib/brand-assets"
 import { useMarketingSurface } from "@/components/providers/MarketingSurfaceProvider"
@@ -62,30 +63,19 @@ export function Footer() {
     return (
       <footer
         dir={dir}
-        className="w-full bg-[#1345D6] px-4 pb-28 pt-10 text-white sm:px-6 lg:px-8 lg:pb-12"
+        className="w-full bg-navy px-4 pb-28 pt-10 text-white sm:px-6 lg:px-8 lg:pb-12"
       >
-        <div className="mx-auto grid max-w-screen-2xl grid-cols-1 gap-8 border-t border-white/20 pt-12 md:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 pt-4 lg:px-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-6">
-            <div className="flex items-center gap-2.5">
-              <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-white p-1.5 ring-1 ring-white/20">
-                <Image
-                  src={branding.logo}
-                  alt={branding.platformName}
-                  fill
-                  className="object-contain p-1"
-                  sizes="40px"
-                />
-              </div>
-              <div className="text-xl font-bold text-white">{branding.platformName}</div>
-            </div>
-            <p className="text-sm leading-relaxed text-white/75">{t("marketing.footerBrandBlurb")}</p>
-            <div className="flex gap-4">
+            <BrandMark onDark />
+            <p className="text-sm leading-relaxed text-white/80">{t("marketing.footerBrandBlurb")}</p>
+            <div className="flex gap-2.5">
               {branding.socialLinkedin && (
                 <a
                   href={branding.socialLinkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-4 w-4" />
@@ -96,7 +86,7 @@ export function Footer() {
                   href={branding.socialFacebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
                   aria-label="Facebook"
                 >
                   <Facebook className="h-4 w-4" />
@@ -104,7 +94,7 @@ export function Footer() {
               )}
               <a
                 href={`mailto:${branding.contactEmail}`}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
                 aria-label="Email"
               >
                 <Mail className="h-4 w-4" />
@@ -114,7 +104,7 @@ export function Footer() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
                   aria-label="WhatsApp"
                 >
                   <WhatsAppGlyph className="h-4 w-4" />
@@ -123,68 +113,51 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <h4 className="mb-6 text-[10px] font-bold uppercase tracking-widest text-white/90">
+            <h4 className="mb-4 text-base font-bold text-white">
               {t("marketing.footerNav")}
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               <li>
-                <Link href="/about" className="text-sm text-white/75 transition-colors hover:text-white">
+                <Link href="/about" className="text-sm text-white/80 transition-colors hover:text-white">
                   {t("nav.aboutUs")}
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="text-sm text-white/75 transition-colors hover:text-white">
+                <Link href="/courses" className="text-sm text-white/80 transition-colors hover:text-white">
                   {t("nav.courses")}
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="mb-6 text-[10px] font-bold uppercase tracking-widest text-white/90">
+            <h4 className="mb-4 text-base font-bold text-white">
               {t("marketing.footerSupport")}
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               <li>
-                <Link href="/contact" className="text-sm text-white/75 transition-colors hover:text-white">
+                <Link href="/contact" className="text-sm text-white/80 transition-colors hover:text-white">
                   {t("marketing.footerIsoCerts")}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-sm text-white/75 transition-colors hover:text-white">
+                <Link href="/contact" className="text-sm text-white/80 transition-colors hover:text-white">
                   {t("marketing.footerGlobalSupport")}
                 </Link>
               </li>
             </ul>
           </div>
           <div>
-            <h4 className="mb-6 text-[10px] font-bold uppercase tracking-widest text-white/90">
+            <h4 className="mb-4 text-base font-bold text-white">
               {t("marketing.footerHq")}
             </h4>
-            <p className="mb-2 text-sm text-white/75">{branding.contactEmail}</p>
-            <p className="mb-6 text-sm text-white/75">{branding.contactPhone}</p>
-            <div className="rounded-lg border border-white/20 bg-white/10 p-4">
-              <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-white/70">
-                {t("marketing.footerStatus")}
-              </p>
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
-                <span className="text-xs font-bold text-white">{t("marketing.footerStatusOk")}</span>
-              </div>
-            </div>
+            <a href={`mailto:${branding.contactEmail}`} className="mb-3 block text-sm text-white/80 transition-colors hover:text-white">{branding.contactEmail}</a>
+            <a href={`tel:${branding.contactPhone}`} dir="ltr" className="block text-sm text-white/80 transition-colors hover:text-white rtl:text-right">{branding.contactPhone}</a>
           </div>
         </div>
-        <div className="mx-auto mt-16 flex max-w-screen-2xl flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 md:flex-row">
+        <div className="mx-auto mt-10 max-w-6xl border-t border-white/15 pt-6 lg:px-8">
           <p className="text-sm text-white/70">
             &copy; {new Date().getFullYear()} {t("marketing.footerCopyright")}
           </p>
-          <div className="flex flex-wrap justify-center gap-8">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mds-on-surface-variant opacity-50">
-              {t("marketing.footerTag1")}
-            </span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-mds-on-surface-variant opacity-50">
-              {t("marketing.footerTag2")}
-            </span>
-          </div>
         </div>
       </footer>
     )
@@ -219,7 +192,7 @@ export function Footer() {
                 className="flex-1 bg-white/10 border-white/15 text-white placeholder:text-white/30 focus-visible:ring-medex-red/30 focus-visible:border-medex-red/40 h-11"
                 dir={dir}
               />
-              <Button className="bg-medex-red text-white shadow-lg shadow-red-500/20 h-11 px-5 shrink-0 hover:bg-medex-red-dark transition-colors font-semibold">
+              <Button className="bg-medex-red text-white shadow-lg shadow-primary/20 h-11 px-5 shrink-0 hover:bg-medex-red-dark transition-colors font-semibold">
                 <Send className="w-4 h-4 mr-2" />
                 {isAr ? "اشترك" : "Subscribe"}
               </Button>
@@ -247,7 +220,7 @@ export function Footer() {
                   <span className="text-lg font-bold tracking-tight text-white font-medex block">
                     {branding.platformName}
                   </span>
-                  <span className="text-[10px] font-medium text-medex-red uppercase tracking-[0.15em]">{isAr ? IAGRCP_BRAND.taglineAr : IAGRCP_BRAND.tagline}</span>
+                  <span className="text-xs font-medium text-medex-red uppercase tracking-[0.15em]">{isAr ? IAGRCP_BRAND.taglineAr : IAGRCP_BRAND.tagline}</span>
                 </div>
               </Link>
               <p className="text-white/40 text-sm leading-relaxed max-w-sm mb-6">

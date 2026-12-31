@@ -27,7 +27,6 @@ export function useDir() {
 
 import { translations } from "./translations"
 import { getApiBase, fetchWithTimeout, isBackendMarkedDown } from "./api"
-import { inter, cairo } from "./fonts"
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en")
@@ -46,19 +45,6 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     if (!mounted) return
     document.documentElement.lang = locale
     document.documentElement.dir = dir
-    // Body had `inter.className` from layout — that forces Inter and blocks Cairo on children.
-    // Swap Next.js font classes so Cairo actually loads and applies for Arabic.
-    const body = document.body
-    body.classList.remove(inter.className, cairo.className)
-    if (locale === "ar") {
-      body.classList.add(cairo.className)
-      document.documentElement.style.fontFamily = ""
-      body.style.fontFamily = ""
-    } else {
-      body.classList.add(inter.className)
-      document.documentElement.style.fontFamily = ""
-      body.style.fontFamily = ""
-    }
   }, [locale, dir, mounted])
 
   const setLocale = useCallback((newLocale: Locale) => {

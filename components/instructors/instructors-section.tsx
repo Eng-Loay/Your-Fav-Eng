@@ -21,7 +21,7 @@ export default function InstructorsSection() {
       avatar: (i.avatar as string) || "/user-avatar.png",
       courses: Number(i.courses ?? 0),
       students: Number(i.students ?? 0),
-      rating: Number(i.rating ?? 4.5),
+      rating: Number(i.rating ?? 0),
     }))
   })()
 
@@ -73,7 +73,7 @@ export default function InstructorsSection() {
                 whileHover={{ y: -8, transition: { duration: 0.3, ease: "easeOut" } }}
                 className="group relative overflow-hidden rounded-2xl border border-gray-200/60 bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:border-medex-red/20 cursor-pointer"
               >
-                <div className="h-20 bg-gradient-to-r from-medex-red/5 to-red-50 relative overflow-hidden">
+                <div className="h-20 bg-gradient-to-r from-medex-red/5 to-tint relative overflow-hidden">
                   <div className="absolute -top-4 -end-4 h-16 w-16 rounded-full bg-medex-red/10" />
                 </div>
 
@@ -124,7 +124,7 @@ export default function InstructorsSection() {
                         <BookOpen className="h-3.5 w-3.5 text-medex-red/50" />
                         <span className="text-base font-bold text-medex-dark">{instructor.courses}</span>
                       </div>
-                      <p className="text-[10px] font-medium text-gray-400">{t("instructors.coursesCount")}</p>
+                      <p className="text-xs font-medium text-gray-400">{t("instructors.coursesCount")}</p>
                     </div>
                     <div className="h-8 w-px bg-gray-200" />
                     <div className="text-center">
@@ -134,7 +134,7 @@ export default function InstructorsSection() {
                           {instructor.students >= 1000 ? `${(instructor.students / 1000).toFixed(1)}K` : instructor.students}
                         </span>
                       </div>
-                      <p className="text-[10px] font-medium text-gray-400">{t("instructors.studentsCount")}</p>
+                      <p className="text-xs font-medium text-gray-400">{t("instructors.studentsCount")}</p>
                     </div>
                   </div>
                 </div>

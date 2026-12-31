@@ -212,10 +212,10 @@ export default function CouponsPage() {
     <m.div variants={fadeUp} initial="initial" animate="animate" className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? "الكوبونات" : "Coupons"}
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-soft">
             {isAr ? "إدارة كوبونات الخصم والطباعة" : "Manage discount coupons and print"}
           </p>
         </div>
@@ -224,7 +224,7 @@ export default function CouponsPage() {
             <RefreshCw className="h-4 w-4" />
             {isAr ? "تحديث" : "Refresh"}
           </Button>
-          <Button size="sm" onClick={() => setShowBulk(true)} className="gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED]">
+          <Button size="sm" onClick={() => setShowBulk(true)} className="gap-2 rounded-xl bg-primary hover:bg-primary-hover">
             <Tag className="h-4 w-4" />
             {isAr ? "إنشاء بالجملة" : "Bulk Create"}
           </Button>
@@ -235,7 +235,7 @@ export default function CouponsPage() {
         </div>
       </div>
 
-      <div className="flex gap-2 rounded-xl bg-[#F1F5F9] p-1">
+      <div className="flex gap-2 rounded-xl bg-tint p-1">
         {[
           { v: "all" as const, ar: "الكل", en: "All" },
           { v: false as const, ar: "غير مستخدم", en: "Unused" },
@@ -245,7 +245,7 @@ export default function CouponsPage() {
             key={String(v)}
             onClick={() => setUsedFilter(v)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-              usedFilter === v ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B] hover:text-[#0F172A]"
+              usedFilter === v ? "bg-white text-ink shadow-sm" : "text-soft hover:text-ink"
             }`}
           >
             {isAr ? ar : en}
@@ -253,19 +253,19 @@ export default function CouponsPage() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-line/60 bg-white shadow-sm">
         {coupons.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-[#64748B]">
+          <div className="flex flex-col items-center justify-center py-16 text-soft">
             <Tag className="mb-4 h-12 w-12 opacity-50" />
             <p className="text-sm font-medium">{isAr ? "لا توجد كوبونات" : "No coupons"}</p>
           </div>
         ) : (
-          <div className="divide-y divide-[#E2E8F0]/60">
+          <div className="divide-y divide-line/60">
             {/* Header with select all */}
-            <div className="flex items-center gap-4 border-b border-[#E2E8F0]/60 bg-[#F8FAFC]/60 px-4 py-3">
+            <div className="flex items-center gap-4 border-b border-line/60 bg-mist/60 px-4 py-3">
               <button
                 onClick={toggleSelectAll}
-                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-[#64748B] hover:bg-white hover:text-[#0F172A] transition-colors"
+                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-soft hover:bg-white hover:text-ink transition-colors"
               >
                 {selectedIds.size === coupons.length ? (
                   <CheckSquare className="h-5 w-5 text-primary" />
@@ -275,7 +275,7 @@ export default function CouponsPage() {
                 {isAr ? "تحديد الكل" : "Select all"}
               </button>
               {selectedIds.size > 0 && (
-                <span className="text-sm text-[#64748B]">
+                <span className="text-sm text-soft">
                   {selectedIds.size} {isAr ? "محدد" : "selected"}
                 </span>
               )}
@@ -288,27 +288,27 @@ export default function CouponsPage() {
                 <div className="flex items-center gap-4">
                   <button
                     onClick={() => toggleSelect(c.id)}
-                    className="shrink-0 rounded p-1 hover:bg-[#F1F5F9] transition-colors"
+                    className="shrink-0 rounded p-1 hover:bg-tint transition-colors"
                   >
                     {selectedIds.has(c.id) ? (
                       <CheckSquare className="h-5 w-5 text-primary" />
                     ) : (
-                      <Square className="h-5 w-5 text-[#94A3B8]" />
+                      <Square className="h-5 w-5 text-soft" />
                     )}
                   </button>
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#8B5CF6]/10">
-                    <Tag className="h-6 w-6 text-[#8B5CF6]" />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                    <Tag className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <p className="font-mono font-bold text-[#0F172A]">{c.code}</p>
-                    <p className="text-sm text-[#64748B]">
+                    <p className="font-mono font-bold text-ink">{c.code}</p>
+                    <p className="text-sm text-soft">
                       {c.discountType === "percent" || c.discountType === "percentage"
                         ? `${c.discount}%`
                         : c.discount}{" "}
                       {c.usedCount}/{c.maxUses ?? "∞"} {isAr ? "استخدام" : "uses"}
                     </p>
                     {c.courseIds?.length ? (
-                      <p className="mt-1 text-xs text-[#94A3B8]">
+                      <p className="mt-1 text-xs text-soft">
                         {isAr ? "دورات: " : "Courses: "}
                         {c.courseIds.map((cc) => (locale === "ar" ? cc.course.titleAr ?? cc.course.title : cc.course.title)).join(", ")}
                       </p>
@@ -379,7 +379,7 @@ export default function CouponsPage() {
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-bold">{isAr ? "كوبون جديد" : "New Coupon"}</h3>
-              <button onClick={() => setShowCreate(false)} className="rounded-lg p-1 hover:bg-[#F1F5F9]">
+              <button onClick={() => setShowCreate(false)} className="rounded-lg p-1 hover:bg-tint">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -408,7 +408,7 @@ export default function CouponsPage() {
                   <select
                     value={form.discountType}
                     onChange={(e) => setForm((p) => ({ ...p, discountType: e.target.value }))}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] px-3 py-2"
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2"
                   >
                     <option value="percent">%</option>
                     <option value="fixed">Fixed</option>
@@ -466,7 +466,7 @@ export default function CouponsPage() {
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-bold">{isAr ? "إنشاء بالجملة" : "Bulk Create"}</h3>
-              <button onClick={() => setShowBulk(false)} className="rounded-lg p-1 hover:bg-[#F1F5F9]">
+              <button onClick={() => setShowBulk(false)} className="rounded-lg p-1 hover:bg-tint">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -495,7 +495,7 @@ export default function CouponsPage() {
                   <select
                     value={bulkForm.discountType}
                     onChange={(e) => setBulkForm((p) => ({ ...p, discountType: e.target.value }))}
-                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] px-3 py-2"
+                    className="mt-1 w-full rounded-xl border border-line px-3 py-2"
                   >
                     <option value="percent">%</option>
                     <option value="fixed">Fixed</option>
@@ -525,7 +525,7 @@ export default function CouponsPage() {
               <Button variant="outline" onClick={() => setShowBulk(false)}>
                 {isAr ? "إلغاء" : "Cancel"}
               </Button>
-              <Button onClick={handleBulkCreate} disabled={bulkSaving} className="gap-2 bg-[#8B5CF6] hover:bg-[#7C3AED]">
+              <Button onClick={handleBulkCreate} disabled={bulkSaving} className="gap-2 bg-primary hover:bg-primary-hover">
                 {bulkSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {isAr ? "إنشاء" : "Create"}
               </Button>
@@ -550,7 +550,7 @@ export default function CouponsPage() {
             {printCoupons.map((c) => (
               <div
                 key={c.id}
-                className="print-coupon-card flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#334155] p-4"
+                className="print-coupon-card flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-ink p-4"
                 style={{ minHeight: "70px" }}
               >
                 <img src="/company-logo.jpeg" alt="" className="mb-2 h-8 w-8 object-contain" />

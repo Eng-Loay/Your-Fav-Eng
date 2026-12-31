@@ -118,44 +118,44 @@ export default function AdminPayoutsPage() {
     return (
       <div dir={dir} className="space-y-6">
         <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3">
-          <button onClick={() => setSelectedPayout(null)} className="flex items-center justify-center w-10 h-10 rounded-xl border border-[#E2E8F0] hover:bg-[#F8FAFC] transition-colors">
-            <ArrowLeft className={`w-5 h-5 text-[#64748B] ${isRTL ? "rotate-180" : ""}`} />
+          <button onClick={() => setSelectedPayout(null)} className="flex items-center justify-center w-10 h-10 rounded-xl border border-line hover:bg-mist transition-colors">
+            <ArrowLeft className={`w-5 h-5 text-soft ${isRTL ? "rotate-180" : ""}`} />
           </button>
           <div>
-            <h1 className="text-xl font-extrabold text-[#0F172A]">{locale === "ar" ? "تفاصيل طلب السحب" : "Withdrawal Request Detail"}</h1>
-            <p className="text-xs text-[#94A3B8]">#{p.id?.slice(0, 8)}</p>
+            <h1 className="text-xl font-extrabold text-ink">{locale === "ar" ? "تفاصيل طلب السحب" : "Withdrawal Request Detail"}</h1>
+            <p className="text-xs text-soft">#{p.id?.slice(0, 8)}</p>
           </div>
         </m.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* User Info */}
-          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-6 shadow-sm">
-            <h3 className="text-base font-bold text-[#0F172A] mb-5">{locale === "ar" ? "بيانات المستخدم" : "User Information"}</h3>
+          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="rounded-2xl border border-line/60 bg-white p-6 shadow-sm">
+            <h3 className="text-base font-bold text-ink mb-5">{locale === "ar" ? "بيانات المستخدم" : "User Information"}</h3>
             <div className="flex items-center gap-4 mb-5">
-              <div className="relative h-14 w-14 overflow-hidden rounded-xl ring-2 ring-[#8B5CF6]/20">
+              <div className="relative h-14 w-14 overflow-hidden rounded-xl ring-2 ring-primary/20">
                 <Image src={resolveImageUrl(user.avatar, "/user-avatar.png")} alt="" fill className="object-cover" />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#0F172A]">{user.name ?? "—"}</p>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#8B5CF6]/10 text-[10px] font-bold text-[#8B5CF6]">
+                <p className="text-sm font-bold text-ink">{user.name ?? "—"}</p>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-primary/10 text-xs font-bold text-primary">
                   {locale === "ar" ? (roleLabels[user.role]?.ar ?? user.role) : (roleLabels[user.role]?.en ?? user.role)}
                 </span>
               </div>
             </div>
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm text-[#64748B]">
-                <Mail className="w-4 h-4 text-[#94A3B8]" />
+              <div className="flex items-center gap-2 text-sm text-soft">
+                <Mail className="w-4 h-4 text-soft" />
                 <span>{user.email ?? "—"}</span>
               </div>
               {user.phone && (
-                <div className="flex items-center gap-2 text-sm text-[#64748B]">
-                  <Phone className="w-4 h-4 text-[#94A3B8]" />
+                <div className="flex items-center gap-2 text-sm text-soft">
+                  <Phone className="w-4 h-4 text-soft" />
                   <span>{user.phone}</span>
                 </div>
               )}
               {(user.city || user.country) && (
-                <div className="flex items-center gap-2 text-sm text-[#64748B]">
-                  <MapPin className="w-4 h-4 text-[#94A3B8]" />
+                <div className="flex items-center gap-2 text-sm text-soft">
+                  <MapPin className="w-4 h-4 text-soft" />
                   <span>{[user.city, user.country].filter(Boolean).join(", ")}</span>
                 </div>
               )}
@@ -163,67 +163,67 @@ export default function AdminPayoutsPage() {
           </m.div>
 
           {/* Payout Details */}
-          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-6 shadow-sm">
-            <h3 className="text-base font-bold text-[#0F172A] mb-5">{locale === "ar" ? "تفاصيل الطلب" : "Request Details"}</h3>
+          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border border-line/60 bg-white p-6 shadow-sm">
+            <h3 className="text-base font-bold text-ink mb-5">{locale === "ar" ? "تفاصيل الطلب" : "Request Details"}</h3>
             <div className="space-y-4">
-              <div className="flex justify-between items-center py-2 border-b border-[#E2E8F0]/40">
-                <span className="text-xs text-[#94A3B8] font-semibold">{locale === "ar" ? "المبلغ المطلوب" : "Amount"}</span>
-                <span className="text-lg font-extrabold text-[#0F172A]">{formatCurrency(p.netAmount ?? p.amount ?? 0)}</span>
+              <div className="flex justify-between items-center py-2 border-b border-line/40">
+                <span className="text-xs text-soft font-semibold">{locale === "ar" ? "المبلغ المطلوب" : "Amount"}</span>
+                <span className="text-lg font-extrabold text-ink">{formatCurrency(p.netAmount ?? p.amount ?? 0)}</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-[#E2E8F0]/40">
-                <span className="text-xs text-[#94A3B8] font-semibold">{locale === "ar" ? "إجمالي الإيرادات" : "Course Revenue"}</span>
-                <span className="text-sm font-bold text-[#64748B]">{formatCurrency(p.courseRevenue ?? 0)}</span>
+              <div className="flex justify-between items-center py-2 border-b border-line/40">
+                <span className="text-xs text-soft font-semibold">{locale === "ar" ? "إجمالي الإيرادات" : "Course Revenue"}</span>
+                <span className="text-sm font-bold text-soft">{formatCurrency(p.courseRevenue ?? 0)}</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-[#E2E8F0]/40">
-                <span className="text-xs text-[#94A3B8] font-semibold">{locale === "ar" ? "رسوم المنصة" : "Platform Fee"}</span>
+              <div className="flex justify-between items-center py-2 border-b border-line/40">
+                <span className="text-xs text-soft font-semibold">{locale === "ar" ? "رسوم المنصة" : "Platform Fee"}</span>
                 <span className="text-sm font-bold text-red-500">{formatCurrency(p.platformFee ?? 0)}</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-[#E2E8F0]/40">
-                <span className="text-xs text-[#94A3B8] font-semibold">{locale === "ar" ? "الحالة" : "Status"}</span>
-                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${sc.color}`}>
+              <div className="flex justify-between items-center py-2 border-b border-line/40">
+                <span className="text-xs text-soft font-semibold">{locale === "ar" ? "الحالة" : "Status"}</span>
+                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold ${sc.color}`}>
                   <sc.icon className="w-3 h-3" />
                   {locale === "ar" ? sc.labelAr : sc.labelEn}
                 </span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-[#E2E8F0]/40">
-                <span className="text-xs text-[#94A3B8] font-semibold">{locale === "ar" ? "تاريخ الطلب" : "Requested"}</span>
-                <span className="text-sm text-[#64748B]">{formatDate(p.requestedAt ?? p.createdAt, locale)}</span>
+              <div className="flex justify-between items-center py-2 border-b border-line/40">
+                <span className="text-xs text-soft font-semibold">{locale === "ar" ? "تاريخ الطلب" : "Requested"}</span>
+                <span className="text-sm text-soft">{formatDate(p.requestedAt ?? p.createdAt, locale)}</span>
               </div>
               {p.processedAt && (
-                <div className="flex justify-between items-center py-2 border-b border-[#E2E8F0]/40">
-                  <span className="text-xs text-[#94A3B8] font-semibold">{locale === "ar" ? "تاريخ المعالجة" : "Processed"}</span>
-                  <span className="text-sm text-[#64748B]">{formatDate(p.processedAt, locale)}</span>
+                <div className="flex justify-between items-center py-2 border-b border-line/40">
+                  <span className="text-xs text-soft font-semibold">{locale === "ar" ? "تاريخ المعالجة" : "Processed"}</span>
+                  <span className="text-sm text-soft">{formatDate(p.processedAt, locale)}</span>
                 </div>
               )}
             </div>
           </m.div>
 
           {/* Transfer Info */}
-          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-6 shadow-sm lg:col-span-2">
-            <h3 className="text-base font-bold text-[#0F172A] mb-5">{locale === "ar" ? "بيانات التحويل" : "Transfer Information"}</h3>
+          <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="rounded-2xl border border-line/60 bg-white p-6 shadow-sm lg:col-span-2">
+            <h3 className="text-base font-bold text-ink mb-5">{locale === "ar" ? "بيانات التحويل" : "Transfer Information"}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]/60 p-4">
+              <div className="rounded-xl bg-mist border border-line/60 p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <CreditCard className="w-4 h-4 text-[#8B5CF6]" />
-                  <span className="text-xs font-semibold text-[#64748B]">{locale === "ar" ? "وسيلة التحويل" : "Transfer Method"}</span>
+                  <CreditCard className="w-4 h-4 text-primary" />
+                  <span className="text-xs font-semibold text-soft">{locale === "ar" ? "وسيلة التحويل" : "Transfer Method"}</span>
                 </div>
-                <p className="text-sm font-bold text-[#0F172A]">
+                <p className="text-sm font-bold text-ink">
                   {locale === "ar" ? (methodLabels[method]?.ar ?? method) : (methodLabels[method]?.en ?? method)}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]/60 p-4">
+              <div className="rounded-xl bg-mist border border-line/60 p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <Phone className="w-4 h-4 text-[#8B5CF6]" />
-                  <span className="text-xs font-semibold text-[#64748B]">{locale === "ar" ? "رقم / حساب التحويل" : "Account / Number"}</span>
+                  <Phone className="w-4 h-4 text-primary" />
+                  <span className="text-xs font-semibold text-soft">{locale === "ar" ? "رقم / حساب التحويل" : "Account / Number"}</span>
                 </div>
-                <p className="text-sm font-bold text-[#0F172A]">{p.payoutEmail ?? "—"}</p>
+                <p className="text-sm font-bold text-ink">{p.payoutEmail ?? "—"}</p>
               </div>
-              <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]/60 p-4">
+              <div className="rounded-xl bg-mist border border-line/60 p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <DollarSign className="w-4 h-4 text-[#8B5CF6]" />
-                  <span className="text-xs font-semibold text-[#64748B]">{locale === "ar" ? "نسبة المدرب" : "Revenue Share"}</span>
+                  <DollarSign className="w-4 h-4 text-primary" />
+                  <span className="text-xs font-semibold text-soft">{locale === "ar" ? "نسبة المدرب" : "Revenue Share"}</span>
                 </div>
-                <p className="text-sm font-bold text-[#0F172A]">{p.revenueShare ?? 70}%</p>
+                <p className="text-sm font-bold text-ink">{p.revenueShare ?? 70}%</p>
               </div>
             </div>
 
@@ -265,18 +265,18 @@ export default function AdminPayoutsPage() {
                 className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl"
                 onClick={(e) => e.stopPropagation()}
               >
-                <h3 className="text-lg font-bold text-[#0F172A] mb-4">{locale === "ar" ? "رفض طلب السحب" : "Reject Withdrawal"}</h3>
+                <h3 className="text-lg font-bold text-ink mb-4">{locale === "ar" ? "رفض طلب السحب" : "Reject Withdrawal"}</h3>
                 <div className="mb-4">
-                  <label className="block text-xs font-semibold text-[#64748B] mb-2">{locale === "ar" ? "سبب الرفض (اختياري)" : "Rejection reason (optional)"}</label>
+                  <label className="block text-xs font-semibold text-soft mb-2">{locale === "ar" ? "سبب الرفض (اختياري)" : "Rejection reason (optional)"}</label>
                   <textarea
                     value={rejectNotes}
                     onChange={e => setRejectNotes(e.target.value)}
                     rows={3}
-                    className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#8B5CF6]/40 resize-none"
+                    className="w-full border border-line rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/40 resize-none"
                   />
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setShowRejectModal(false)} className="flex-1 rounded-xl border border-[#E2E8F0] px-4 py-3 text-sm font-semibold text-[#64748B] hover:bg-[#F8FAFC] transition-colors">
+                  <button onClick={() => setShowRejectModal(false)} className="flex-1 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-soft hover:bg-mist transition-colors">
                     {locale === "ar" ? "إلغاء" : "Cancel"}
                   </button>
                   <button onClick={handleReject} disabled={actionLoading} className="flex-1 rounded-xl bg-red-500 text-white px-4 py-3 text-sm font-bold hover:bg-red-600 transition-colors disabled:opacity-50">
@@ -294,8 +294,8 @@ export default function AdminPayoutsPage() {
   return (
     <div dir={dir} className="space-y-6">
       <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-extrabold text-[#0F172A]">{locale === "ar" ? "طلبات سحب الأموال" : "Withdrawal Requests"}</h1>
-        <p className="text-sm text-[#94A3B8] mt-1">{locale === "ar" ? "إدارة طلبات سحب أموال المدربين والمدرسين" : "Manage instructor and teacher withdrawal requests"}</p>
+        <h1 className="text-2xl font-extrabold text-ink">{locale === "ar" ? "طلبات سحب الأموال" : "Withdrawal Requests"}</h1>
+        <p className="text-sm text-soft mt-1">{locale === "ar" ? "إدارة طلبات سحب أموال المدربين والمدرسين" : "Manage instructor and teacher withdrawal requests"}</p>
       </m.div>
 
       {/* Filters */}
@@ -306,8 +306,8 @@ export default function AdminPayoutsPage() {
             onClick={() => setStatusFilter(f.key)}
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
               statusFilter === f.key
-                ? "bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/25"
-                : "bg-white border border-[#E2E8F0] text-[#64748B] hover:border-[#8B5CF6]/30"
+                ? "bg-primary text-white shadow-md shadow-primary/25"
+                : "bg-white border border-line text-soft hover:border-primary/30"
             }`}
           >
             {locale === "ar" ? f.labelAr : f.labelEn}
@@ -316,23 +316,23 @@ export default function AdminPayoutsPage() {
       </m.div>
 
       {/* Table */}
-      <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm overflow-hidden">
+      <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border border-line/60 bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           {payouts.length === 0 ? (
             <div className="text-center py-16">
-              <Wallet className="w-14 h-14 text-[#E2E8F0] mx-auto mb-3" />
-              <p className="text-sm text-[#94A3B8]">{locale === "ar" ? "لا توجد طلبات سحب" : "No withdrawal requests"}</p>
+              <Wallet className="w-14 h-14 text-soft mx-auto mb-3" />
+              <p className="text-sm text-soft">{locale === "ar" ? "لا توجد طلبات سحب" : "No withdrawal requests"}</p>
             </div>
           ) : (
             <table className="w-full">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0]/60">
-                  <th className="text-start px-5 py-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">{locale === "ar" ? "المستخدم" : "User"}</th>
-                  <th className="text-start px-5 py-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">{locale === "ar" ? "الدور" : "Role"}</th>
-                  <th className="text-start px-5 py-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">{locale === "ar" ? "المبلغ" : "Amount"}</th>
-                  <th className="text-start px-5 py-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden md:table-cell">{locale === "ar" ? "الوسيلة" : "Method"}</th>
-                  <th className="text-start px-5 py-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden sm:table-cell">{locale === "ar" ? "التاريخ" : "Date"}</th>
-                  <th className="text-start px-5 py-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">{locale === "ar" ? "الحالة" : "Status"}</th>
+                <tr className="bg-mist border-b border-line/60">
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "المستخدم" : "User"}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "الدور" : "Role"}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "المبلغ" : "Amount"}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-soft uppercase tracking-wider hidden md:table-cell">{locale === "ar" ? "الوسيلة" : "Method"}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-soft uppercase tracking-wider hidden sm:table-cell">{locale === "ar" ? "التاريخ" : "Date"}</th>
+                  <th className="text-start px-5 py-3 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "الحالة" : "Status"}</th>
                 </tr>
               </thead>
               <tbody>
@@ -346,31 +346,31 @@ export default function AdminPayoutsPage() {
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.02 * i }}
                       onClick={() => openDetail(p.id)}
-                      className="border-b border-[#E2E8F0]/40 hover:bg-[#F8FAFC] cursor-pointer transition-colors"
+                      className="border-b border-line/40 hover:bg-mist cursor-pointer transition-colors"
                     >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="relative h-9 w-9 overflow-hidden rounded-lg ring-1 ring-[#E2E8F0]">
+                          <div className="relative h-9 w-9 overflow-hidden rounded-lg ring-1 ring-line">
                             <Image src={resolveImageUrl(p.user?.avatar, "/user-avatar.png")} alt="" fill className="object-cover" />
                           </div>
                           <div>
-                            <p className="text-sm font-bold text-[#0F172A]">{p.user?.name ?? "—"}</p>
-                            <p className="text-[10px] text-[#94A3B8]">{p.user?.email ?? ""}</p>
+                            <p className="text-sm font-bold text-ink">{p.user?.name ?? "—"}</p>
+                            <p className="text-xs text-soft">{p.user?.email ?? ""}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="px-2 py-0.5 rounded-md bg-[#8B5CF6]/10 text-[10px] font-bold text-[#8B5CF6]">
+                        <span className="px-2 py-0.5 rounded-md bg-primary/10 text-xs font-bold text-primary">
                           {locale === "ar" ? (roleLabels[p.user?.role]?.ar ?? p.user?.role ?? "—") : (roleLabels[p.user?.role]?.en ?? p.user?.role ?? "—")}
                         </span>
                       </td>
-                      <td className="px-5 py-4 text-sm font-bold text-[#0F172A]">{formatCurrency(p.netAmount ?? p.amount ?? 0)}</td>
-                      <td className="px-5 py-4 text-sm text-[#64748B] hidden md:table-cell">
+                      <td className="px-5 py-4 text-sm font-bold text-ink">{formatCurrency(p.netAmount ?? p.amount ?? 0)}</td>
+                      <td className="px-5 py-4 text-sm text-soft hidden md:table-cell">
                         {locale === "ar" ? (methodLabels[method]?.ar ?? method) : (methodLabels[method]?.en ?? method)}
                       </td>
-                      <td className="px-5 py-4 text-sm text-[#64748B] hidden sm:table-cell">{formatDate(p.requestedAt ?? p.createdAt, locale)}</td>
+                      <td className="px-5 py-4 text-sm text-soft hidden sm:table-cell">{formatDate(p.requestedAt ?? p.createdAt, locale)}</td>
                       <td className="px-5 py-4">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${sc.color}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold ${sc.color}`}>
                           <sc.icon className="w-3 h-3" />
                           {locale === "ar" ? sc.labelAr : sc.labelEn}
                         </span>
@@ -384,12 +384,12 @@ export default function AdminPayoutsPage() {
         </div>
 
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2 p-4 border-t border-[#E2E8F0]/60">
-            <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] disabled:opacity-40 hover:bg-[#F8FAFC] transition-colors">
+          <div className="flex items-center justify-center gap-2 p-4 border-t border-line/60">
+            <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1.5 rounded-lg border border-line text-xs font-semibold text-soft disabled:opacity-40 hover:bg-mist transition-colors">
               {locale === "ar" ? "السابق" : "Previous"}
             </button>
-            <span className="text-xs text-[#94A3B8]">{page} / {totalPages}</span>
-            <button disabled={page >= totalPages} onClick={() => setPage(p => p + 1)} className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#64748B] disabled:opacity-40 hover:bg-[#F8FAFC] transition-colors">
+            <span className="text-xs text-soft">{page} / {totalPages}</span>
+            <button disabled={page >= totalPages} onClick={() => setPage(p => p + 1)} className="px-3 py-1.5 rounded-lg border border-line text-xs font-semibold text-soft disabled:opacity-40 hover:bg-mist transition-colors">
               {locale === "ar" ? "التالي" : "Next"}
             </button>
           </div>

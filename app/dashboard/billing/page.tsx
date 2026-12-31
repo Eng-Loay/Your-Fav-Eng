@@ -34,7 +34,7 @@ export default function BillingPage() {
   const summaryCards = [
     { label: locale === "ar" ? "إجمالي الإنفاق" : "Total Spent", value: formatCurrency(totalSpent), icon: TrendingUp, color: "from-blue-500 to-blue-600" },
     { label: locale === "ar" ? "عدد الطلبات" : "Total Orders", value: String(totalOrders), icon: CreditCard, color: "from-green-500 to-green-600" },
-    { label: locale === "ar" ? "آخر عملية شراء" : "Last Purchase", value: lastDate, icon: Calendar, color: "from-purple-500 to-purple-600" },
+    { label: locale === "ar" ? "آخر عملية شراء" : "Last Purchase", value: lastDate, icon: Calendar, color: "from-primary to-primary" },
   ]
 
   const transactions = useMemo(() => {
@@ -98,8 +98,8 @@ export default function BillingPage() {
         <div className="divide-y divide-border">
           {transactions.length === 0 ? (
             <div className="p-12 text-center">
-              <FileText className="mx-auto mb-3 h-12 w-12 text-[#94A3B8]" />
-              <p className="text-sm text-[#64748B]">{locale === "ar" ? "لا توجد معاملات حتى الآن" : "No transactions yet"}</p>
+              <FileText className="mx-auto mb-3 h-12 w-12 text-soft" />
+              <p className="text-sm text-soft">{locale === "ar" ? "لا توجد معاملات حتى الآن" : "No transactions yet"}</p>
             </div>
           ) : (
           transactions.map((tx, i) => (

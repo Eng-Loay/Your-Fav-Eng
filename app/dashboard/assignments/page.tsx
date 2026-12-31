@@ -98,8 +98,8 @@ export default function StudentAssignmentsPage() {
   return (
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الواجبات" : "Assignments"}</h2>
-        <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "عرض وتسليم الواجبات" : "View and submit your assignments"}</p>
+        <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الواجبات" : "Assignments"}</h2>
+        <p className="text-sm text-soft mt-1">{locale === "ar" ? "عرض وتسليم الواجبات" : "View and submit your assignments"}</p>
       </m.div>
 
       {filtering && (
@@ -113,9 +113,9 @@ export default function StudentAssignmentsPage() {
       )}
 
       {list.length === 0 ? (
-        <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 p-12 text-center">
-          <FileText className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-[#64748B]">{locale === "ar" ? "لا توجد واجبات حالياً" : "No assignments at the moment"}</p>
+        <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-white rounded-2xl border border-line/60 p-12 text-center">
+          <FileText className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-soft">{locale === "ar" ? "لا توجد واجبات حالياً" : "No assignments at the moment"}</p>
         </m.div>
       ) : (
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
@@ -127,17 +127,17 @@ export default function StudentAssignmentsPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}
-                className="bg-white rounded-2xl border border-[#E2E8F0]/60 p-5"
+                className="bg-white rounded-2xl border border-line/60 p-5"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-xl shrink-0 ${a.type === "course" ? "bg-[#8B5CF6]/10" : "bg-[#059669]/10"}`}>
-                      {a.type === "course" ? <BookOpen className="w-6 h-6 text-[#8B5CF6]" /> : <GraduationCap className="w-6 h-6 text-[#059669]" />}
+                    <div className={`flex h-12 w-12 items-center justify-center rounded-xl shrink-0 ${a.type === "course" ? "bg-primary/10" : "bg-[#059669]/10"}`}>
+                      {a.type === "course" ? <BookOpen className="w-6 h-6 text-primary" /> : <GraduationCap className="w-6 h-6 text-[#059669]" />}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[#0F172A]">{locale === "ar" && a.titleAr ? a.titleAr : a.title}</h3>
-                      <p className="text-sm text-[#64748B] mt-0.5">{locale === "ar" && a.contextAr ? a.contextAr : a.context}</p>
-                      <div className="flex items-center gap-4 mt-2 text-xs text-[#94A3B8]">
+                      <h3 className="font-semibold text-ink">{locale === "ar" && a.titleAr ? a.titleAr : a.title}</h3>
+                      <p className="text-sm text-soft mt-0.5">{locale === "ar" && a.contextAr ? a.contextAr : a.context}</p>
+                      <div className="flex items-center gap-4 mt-2 text-xs text-soft">
                         <span className="flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
                           {a.dueDate ? new Date(a.dueDate).toLocaleDateString(locale === "ar" ? "ar-SA" : "en-US") : "—"}
@@ -154,7 +154,7 @@ export default function StudentAssignmentsPage() {
                         <span className="text-sm font-bold">{submitted.grade}/{a.totalPoints}</span>
                       )}
                       {submitted.autoGraded && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#059669]/10 text-[#059669]">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#059669]/10 text-[#059669]">
                           {locale === "ar" ? "تصحيح تلقائي" : "Auto-graded"}
                         </span>
                       )}
@@ -162,10 +162,10 @@ export default function StudentAssignmentsPage() {
                   ) : null}
                 </div>
                 {!submitted && a.type === "course" && a.gradingType === "AUTO" ? (
-                  <div className="mt-4 pt-4 border-t border-[#E2E8F0]/60 space-y-4">
+                  <div className="mt-4 pt-4 border-t border-line/60 space-y-4">
                     {(a.questions ?? []).map((q: any, qi: number) => (
                       <div key={q.id} className="space-y-2">
-                        <p className="text-sm font-semibold text-[#0F172A]">
+                        <p className="text-sm font-semibold text-ink">
                           {qi + 1}. {q.question}
                         </p>
                         <div className="space-y-1.5">
@@ -179,7 +179,7 @@ export default function StudentAssignmentsPage() {
                               <label
                                 key={opt.id}
                                 className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-sm cursor-pointer transition-colors ${
-                                  checked ? "border-primary bg-primary/5" : "border-[#E2E8F0] hover:bg-slate-50"
+                                  checked ? "border-primary bg-primary/5" : "border-line hover:bg-slate-50"
                                 }`}
                               >
                                 <input
@@ -214,12 +214,12 @@ export default function StudentAssignmentsPage() {
                     </Button>
                   </div>
                 ) : !submitted ? (
-                  <div className="mt-4 pt-4 border-t border-[#E2E8F0]/60">
+                  <div className="mt-4 pt-4 border-t border-line/60">
                     <textarea
                       value={submitContent[a.id] ?? ""}
                       onChange={(e) => setSubmitContent((prev) => ({ ...prev, [a.id]: e.target.value }))}
                       rows={3}
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-line text-sm"
                       placeholder={locale === "ar" ? "اكتب إجابتك هنا..." : "Write your answer here..."}
                     />
                     <Button
@@ -245,7 +245,7 @@ export default function StudentAssignmentsPage() {
                   }
                   const toArr = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : [])
                   return (
-                    <details className="mt-4 pt-4 border-t border-[#E2E8F0]/60 group">
+                    <details className="mt-4 pt-4 border-t border-line/60 group">
                       <summary className="cursor-pointer text-sm font-semibold text-primary select-none">
                         {locale === "ar" ? "مراجعة إجاباتك والإجابات الصحيحة" : "Review your answers and the correct answers"}
                       </summary>
@@ -256,7 +256,7 @@ export default function StudentAssignmentsPage() {
                           const gotIt = picked.length === correctIds.length && picked.every((id) => correctIds.includes(id))
                           return (
                             <div key={q.id} className="space-y-2">
-                              <p className="text-sm font-semibold text-[#0F172A]">
+                              <p className="text-sm font-semibold text-ink">
                                 {qi + 1}. {q.question}{" "}
                                 <span className={gotIt ? "text-emerald-600" : "text-red-500"}>
                                   {gotIt ? "✓" : "✗"}
@@ -269,11 +269,11 @@ export default function StudentAssignmentsPage() {
                                     ? "border-emerald-400 bg-emerald-50 text-emerald-800"
                                     : isPicked
                                       ? "border-red-300 bg-red-50 text-red-700"
-                                      : "border-[#E2E8F0] text-[#64748B]"
+                                      : "border-line text-soft"
                                   return (
                                     <div key={opt.id} className={`flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border text-sm ${cls}`}>
                                       <span>{opt.text}</span>
-                                      <span className="text-[11px] font-semibold shrink-0">
+                                      <span className="text-xs font-semibold shrink-0">
                                         {opt.isCorrect && (locale === "ar" ? "الإجابة الصحيحة" : "Correct")}
                                         {isPicked && !opt.isCorrect && (locale === "ar" ? "إجابتك" : "Your answer")}
                                         {isPicked && opt.isCorrect && (locale === "ar" ? " • إجابتك" : " • Your answer")}

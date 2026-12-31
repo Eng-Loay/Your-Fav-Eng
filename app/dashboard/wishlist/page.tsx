@@ -39,7 +39,7 @@ export default function WishlistPage() {
           titleEn: (c.titleEn as string) ?? (c.title as string) ?? "",
           instructorAr: toStringOrName(c.instructorAr) || toStringOrName(c.instructor) || "",
           instructorEn: toStringOrName(c.instructorEn) || toStringOrName(c.instructor) || "",
-          rating: Number(c.averageRating ?? c.rating ?? 4.5),
+          rating: Number(c.averageRating ?? c.rating ?? 0),
           students: Number(c.totalStudents ?? c.students ?? 0),
           price: Number(c.discountPrice ?? c.price ?? 0),
         }
@@ -60,7 +60,7 @@ export default function WishlistPage() {
           <h3 className="text-lg font-semibold text-muted-foreground mb-2">{t("dashboard.emptyWishlist")}</h3>
           <p className="text-sm text-muted-foreground mb-6">{t("dashboard.addToWishlist")}</p>
           <Link href="/courses">
-            <Button className="bg-gradient-to-r from-primary to-primary/90 text-white">
+            <Button className="bg-primary text-white">
               {locale === "ar" ? "تصفح الدورات" : "Browse Courses"}
             </Button>
           </Link>
@@ -102,10 +102,10 @@ export default function WishlistPage() {
                   </p>
 
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="flex items-center gap-1">
+                    {course.rating > 0 && <div className="flex items-center gap-1">
                       <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                       <span className="text-sm font-medium">{course.rating}</span>
-                    </div>
+                    </div>}
                     <span className="text-xs text-muted-foreground">
                       ({course.students.toLocaleString()} {locale === "ar" ? "طالب" : "students"})
                     </span>

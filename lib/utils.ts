@@ -121,3 +121,13 @@ export function safeStr(val: unknown, fallback = ""): string {
   }
   return fallback
 }
+
+/** "42 درسًا" / "4 دروس" / "42 lessons": Arabic changes the noun with the number. */
+export function lessonsLabel(count: number, locale: string): string {
+  if (locale !== "ar") return `${count} ${count === 1 ? "lesson" : "lessons"}`
+  if (count === 1) return "درس واحد"
+  if (count === 2) return "درسان"
+  const rest = count % 100
+  if (rest >= 3 && rest <= 10) return `${count} دروس`
+  return `${count} ${rest >= 11 ? "درسًا" : "درس"}`
+}

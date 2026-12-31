@@ -42,10 +42,10 @@ export default function ComprehensiveExamsPage() {
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div>
-          <h2 className="text-2xl font-extrabold text-[#0F172A]">
+          <h2 className="text-2xl font-extrabold text-ink">
             {t("dashboard.comprehensiveExams")}
           </h2>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {isAr ? `لديك ${list.length} امتحان شامل متاح` : `${list.length} comprehensive exam(s) available`}
           </p>
         </div>
@@ -60,10 +60,10 @@ export default function ComprehensiveExamsPage() {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center"
+          className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center"
         >
-          <FileQuestion className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-sm font-medium text-[#64748B]">
+          <FileQuestion className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-sm font-medium text-soft">
             {isAr ? "لا توجد امتحانات شاملة متاحة حالياً. سجّل في دورة لرؤية الامتحانات." : "No comprehensive exams available. Enroll in a course to see exams."}
           </p>
         </m.div>
@@ -81,11 +81,11 @@ export default function ComprehensiveExamsPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm hover:shadow-md transition-shadow"
+                className="rounded-2xl border border-line bg-white p-5 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6]/10">
-                    <FileQuestion className="h-5 w-5 text-[#8B5CF6]" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                    <FileQuestion className="h-5 w-5 text-primary" />
                   </div>
                   {result && (
                     <span className={`flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${result.passed ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
@@ -94,9 +94,9 @@ export default function ComprehensiveExamsPage() {
                     </span>
                   )}
                 </div>
-                <h3 className="font-bold text-[#0F172A] mb-1">{safeStr(examTitle)}</h3>
-                <p className="text-xs text-[#64748B] mb-3">{safeStr(courseTitle)}</p>
-                <div className="flex flex-wrap gap-2 text-xs text-[#94A3B8] mb-4">
+                <h3 className="font-bold text-ink mb-1">{safeStr(examTitle)}</h3>
+                <p className="text-xs text-soft mb-3">{safeStr(courseTitle)}</p>
+                <div className="flex flex-wrap gap-2 text-xs text-soft mb-4">
                   <span className="flex items-center gap-1">
                     <Clock className="h-3 w-3" />
                     {exam.duration ?? 60} {isAr ? "دقيقة" : "min"}
@@ -116,7 +116,7 @@ export default function ComprehensiveExamsPage() {
                     className={`w-full flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all ${
                       canRetake
                         ? "bg-primary text-white hover:bg-primary-hover"
-                        : "bg-[#F1F5F9] text-[#94A3B8] cursor-not-allowed"
+                        : "bg-tint text-soft cursor-not-allowed"
                     }`}
                   >
                     {canRetake ? (isAr ? "أداء الامتحان" : "Take Exam") : (isAr ? "انتهت المحاولات" : "No attempts left")}

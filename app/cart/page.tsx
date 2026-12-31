@@ -56,7 +56,7 @@ function mapApiCourseToItem(c: Record<string, unknown>): CourseItem {
     instructorAr: toStringOrName(c.instructorAr) || toStringOrName(c.instructor) || "",
     instructorEn: toStringOrName(c.instructorEn) || toStringOrName(c.instructor) || "",
     instructorAvatar: (c.instructorAvatar as string) || "/user-avatar.png",
-    rating: Number(c.rating ?? 4.5),
+    rating: Number(c.rating ?? 0),
     students: Number(c.students ?? c.enrollmentCount ?? 0),
     price: Number(c.price ?? 0),
     originalPrice: Number(c.originalPrice ?? c.price ?? 0),
@@ -285,10 +285,10 @@ export default function CartPage() {
                             </p>
                             {!(item as { isProduct?: boolean }).isProduct && (
                               <div className="mt-3 flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-gray-400">
-                                <span className="flex items-center gap-1">
+                                {item.rating > 0 && <span className="flex items-center gap-1">
                                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                                   <span className="font-semibold text-medex-dark">{item.rating}</span>
-                                </span>
+                                </span>}
                                 <span className="flex items-center gap-1">
                                   <Users className="h-3.5 w-3.5" />
                                   {item.students.toLocaleString()}

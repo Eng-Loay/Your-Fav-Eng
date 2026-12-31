@@ -14,29 +14,29 @@ const timeSlots = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00"
 
 const scheduleDataFallback: Record<string, { time: string; endTime: string; classEn: string; classAr: string; room: string; color: string }[]> = {
   Sunday: [
-    { time: "08:00", endTime: "09:30", classEn: "Math - Grade 10A", classAr: "رياضيات - العاشر أ", room: "201", color: "bg-[#059669]" },
-    { time: "12:00", endTime: "13:30", classEn: "Calculus - Grade 12", classAr: "تفاضل - الثاني عشر", room: "102", color: "bg-[#8B5CF6]" },
+    { time: "08:00", endTime: "09:30", classEn: "Math - Grade 10A", classAr: "رياضيات - العاشر أ", room: "201", color: "bg-primary" },
+    { time: "12:00", endTime: "13:30", classEn: "Calculus - Grade 12", classAr: "تفاضل - الثاني عشر", room: "102", color: "bg-primary" },
   ],
   Monday: [
     { time: "10:00", endTime: "11:30", classEn: "Math - Grade 11B", classAr: "رياضيات - الحادي عشر ب", room: "305", color: "bg-primary" },
     { time: "14:00", endTime: "15:00", classEn: "Statistics - Grade 11A", classAr: "إحصاء - الحادي عشر أ", room: "204", color: "bg-[#F59E0B]" },
   ],
   Tuesday: [
-    { time: "08:00", endTime: "09:30", classEn: "Math - Grade 10A", classAr: "رياضيات - العاشر أ", room: "201", color: "bg-[#059669]" },
-    { time: "12:00", endTime: "13:30", classEn: "Calculus - Grade 12", classAr: "تفاضل - الثاني عشر", room: "102", color: "bg-[#8B5CF6]" },
+    { time: "08:00", endTime: "09:30", classEn: "Math - Grade 10A", classAr: "رياضيات - العاشر أ", room: "201", color: "bg-primary" },
+    { time: "12:00", endTime: "13:30", classEn: "Calculus - Grade 12", classAr: "تفاضل - الثاني عشر", room: "102", color: "bg-primary" },
   ],
   Wednesday: [
     { time: "10:00", endTime: "11:30", classEn: "Math - Grade 11B", classAr: "رياضيات - الحادي عشر ب", room: "305", color: "bg-primary" },
     { time: "14:00", endTime: "15:00", classEn: "Statistics - Grade 11A", classAr: "إحصاء - الحادي عشر أ", room: "204", color: "bg-[#F59E0B]" },
   ],
   Thursday: [
-    { time: "08:00", endTime: "09:30", classEn: "Math - Grade 10A", classAr: "رياضيات - العاشر أ", room: "201", color: "bg-[#059669]" },
+    { time: "08:00", endTime: "09:30", classEn: "Math - Grade 10A", classAr: "رياضيات - العاشر أ", room: "201", color: "bg-primary" },
     { time: "14:00", endTime: "15:00", classEn: "Statistics - Grade 11A", classAr: "إحصاء - الحادي عشر أ", room: "204", color: "bg-[#F59E0B]" },
   ],
 }
 
 const todayIndex = new Date().getDay()
-const colors = ["bg-[#059669]", "bg-[#8B5CF6]", "bg-primary", "bg-[#F59E0B]"]
+const colors = ["bg-primary", "bg-primary", "bg-primary", "bg-[#F59E0B]"]
 
 export default function TeacherSchedulePage() {
   const { locale, dir } = useI18n()
@@ -67,15 +67,15 @@ export default function TeacherSchedulePage() {
   return (
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الجدول الأسبوعي" : "Weekly Schedule"}</h2>
-        <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "عرض جدولك الأسبوعي" : "View your weekly class schedule"}</p>
+        <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الجدول الأسبوعي" : "Weekly Schedule"}</h2>
+        <p className="text-sm text-soft mt-1">{locale === "ar" ? "عرض جدولك الأسبوعي" : "View your weekly class schedule"}</p>
       </m.div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <div className="min-w-[700px]">
-            <div className="grid grid-cols-6 border-b border-[#E2E8F0]/60">
-              <div className="p-4 text-xs font-semibold text-[#64748B] uppercase tracking-wider">
+            <div className="grid grid-cols-6 border-b border-line/60">
+              <div className="p-4 text-xs font-semibold text-soft uppercase tracking-wider">
                 {locale === "ar" ? "الوقت" : "Time"}
               </div>
               {daysEn.map((day, i) => {
@@ -84,12 +84,12 @@ export default function TeacherSchedulePage() {
                   <div
                     key={day}
                     className={`p-4 text-center text-xs font-semibold uppercase tracking-wider ${
-                      isToday ? "bg-[#059669]/5 text-[#059669]" : "text-[#64748B]"
+                      isToday ? "bg-primary/5 text-primary" : "text-soft"
                     }`}
                   >
                     {days[i]}
                     {isToday && (
-                      <Badge variant="secondary" className="ms-2 text-[8px] bg-[#059669]/10 text-[#059669] border-0">
+                      <Badge variant="secondary" className="ms-2 text-xs bg-primary/10 text-primary border-0">
                         {locale === "ar" ? "اليوم" : "Today"}
                       </Badge>
                     )}
@@ -99,15 +99,15 @@ export default function TeacherSchedulePage() {
             </div>
 
             {timeSlots.map((slot) => (
-              <div key={slot} className="grid grid-cols-6 border-b border-[#E2E8F0]/30 min-h-[72px]">
+              <div key={slot} className="grid grid-cols-6 border-b border-line/30 min-h-[72px]">
                 <div className="p-3 flex items-start">
-                  <span className="text-xs font-mono text-[#94A3B8]">{slot}</span>
+                  <span className="text-xs font-mono text-soft">{slot}</span>
                 </div>
                 {daysEn.map((day, dayIdx) => {
                   const classItem = scheduleData[day]?.find((c) => c.time === slot || c.time?.startsWith(slot))
                   const isToday = dayIdx === (todayIndex === 0 ? 0 : todayIndex === 6 ? 4 : todayIndex - 1)
                   return (
-                    <div key={day} className={`p-2 ${isToday ? "bg-[#059669]/[0.02]" : ""}`}>
+                    <div key={day} className={`p-2 ${isToday ? "bg-primary/[0.02]" : ""}`}>
                       {classItem && (
                         <m.div
                           initial={{ opacity: 0, scale: 0.9 }}
@@ -117,11 +117,11 @@ export default function TeacherSchedulePage() {
                           <p className="text-xs font-bold leading-tight">{locale === "ar" ? classItem.classAr : classItem.classEn}</p>
                           <div className="flex items-center gap-1 mt-1.5">
                             <Clock className="w-2.5 h-2.5 opacity-80" />
-                            <span className="text-[10px] opacity-80">{classItem.time} - {classItem.endTime}</span>
+                            <span className="text-xs opacity-80">{classItem.time} - {classItem.endTime}</span>
                           </div>
                           <div className="flex items-center gap-1 mt-0.5">
                             <MapPin className="w-2.5 h-2.5 opacity-80" />
-                            <span className="text-[10px] opacity-80">{locale === "ar" ? "قاعة" : "Room"} {classItem.room}</span>
+                            <span className="text-xs opacity-80">{locale === "ar" ? "قاعة" : "Room"} {classItem.room}</span>
                           </div>
                         </m.div>
                       )}

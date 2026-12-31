@@ -345,12 +345,12 @@ export default function MessagesPage() {
   return (
     <m.div variants={fadeUp} initial="initial" animate="animate" className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "الرسائل" : "Messages"}</h1>
-        <p className="text-sm text-[#64748B] mt-1">{isAr ? "التواصل مع المستخدمين وإدارة تذاكر الدعم" : "Communicate with users and manage support tickets"}</p>
+        <h1 className="text-2xl font-bold text-ink">{isAr ? "الرسائل" : "Messages"}</h1>
+        <p className="text-sm text-soft mt-1">{isAr ? "التواصل مع المستخدمين وإدارة تذاكر الدعم" : "Communicate with users and manage support tickets"}</p>
       </div>
 
       <div className="flex flex-wrap gap-2 items-center">
-        <div className="flex gap-1 bg-[#F1F5F9] rounded-xl p-1 w-fit">
+        <div className="flex gap-1 bg-tint rounded-xl p-1 w-fit">
           {[
             { key: "individual", label: isAr ? "فردي" : "Individual" },
             { key: "group", label: isAr ? "إنشاء مجموعة" : "Create Group" },
@@ -358,7 +358,7 @@ export default function MessagesPage() {
             { key: "teachers", label: isAr ? "المعلمين" : "Teachers" },
             { key: "everyone", label: isAr ? "الجميع" : "Everyone" },
           ].map(tab => (
-            <button key={tab.key} onClick={() => setSendTo(tab.key)} className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${sendTo === tab.key ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B]"}`}>
+            <button key={tab.key} onClick={() => setSendTo(tab.key)} className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${sendTo === tab.key ? "bg-white text-ink shadow-sm" : "text-soft"}`}>
               {tab.label}
             </button>
           ))}
@@ -374,7 +374,7 @@ export default function MessagesPage() {
             </button>
             <button
               onClick={() => setSendTo("group")}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#8B5CF6] text-white text-xs font-semibold hover:bg-[#7C3AED] transition-colors"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-hover transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               {isAr ? "إنشاء مجموعة" : "Create Group"}
@@ -387,54 +387,54 @@ export default function MessagesPage() {
         <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6"
+          className="bg-white rounded-2xl border border-line/60 shadow-sm p-6"
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#8B5CF6]/10 text-[#8B5CF6]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Users className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-base font-semibold text-[#0F172A]">{isAr ? "إنشاء مجموعة جديدة" : "Create New Group"}</p>
-              <p className="text-xs text-[#94A3B8]">{isAr ? "اختر الطلاب وأضفهم للمجموعة" : "Select students and add them to the group"}</p>
+              <p className="text-base font-semibold text-ink">{isAr ? "إنشاء مجموعة جديدة" : "Create New Group"}</p>
+              <p className="text-xs text-soft">{isAr ? "اختر الطلاب وأضفهم للمجموعة" : "Select students and add them to the group"}</p>
             </div>
           </div>
           <div className="space-y-4 max-w-xl">
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "اسم المجموعة" : "Group Name"}</label>
+              <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "اسم المجموعة" : "Group Name"}</label>
               <input
                 type="text"
                 value={groupName}
                 onChange={(e) => setGroupName(e.target.value)}
                 placeholder={isAr ? "مثال: مجموعة الميكانيكا" : "e.g. Mechanics Group"}
-                className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#8B5CF6] text-[#0F172A] placeholder:text-[#94A3B8]"
+                className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary text-ink placeholder:text-soft"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "اختر الطلاب" : "Select Students"}</label>
+              <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "اختر الطلاب" : "Select Students"}</label>
               <div className="flex items-center gap-2 mb-2">
                 <div className="flex-1 relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-soft" />
                   <input
                     type="text"
                     value={groupStudentSearch}
                     onChange={(e) => setGroupStudentSearch(e.target.value)}
                     placeholder={isAr ? "بحث عن طالب..." : "Search students..."}
-                    className="w-full border border-[#E2E8F0]/60 rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:border-[#8B5CF6] text-[#0F172A] placeholder:text-[#94A3B8]"
+                    className="w-full border border-line/60 rounded-xl pl-9 pr-3 py-2 text-sm outline-none focus:border-primary text-ink placeholder:text-soft"
                   />
                 </div>
               </div>
-              <div className="max-h-64 overflow-y-auto border border-[#E2E8F0]/60 rounded-xl p-2 space-y-1">
+              <div className="max-h-64 overflow-y-auto border border-line/60 rounded-xl p-2 space-y-1">
                 {loadingStudents ? (
                   <div className="flex items-center justify-center py-8">
                     <Loader2 className="w-6 h-6 animate-spin text-primary" />
                   </div>
                 ) : studentsList.length === 0 ? (
-                  <p className="text-sm text-[#94A3B8] p-4 text-center">{isAr ? "لا يوجد طلاب" : "No students found"}</p>
+                  <p className="text-sm text-soft p-4 text-center">{isAr ? "لا يوجد طلاب" : "No students found"}</p>
                 ) : (
                   studentsList.map((s: any) => (
                     <label
                       key={s.id}
-                      className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F8FAFC] cursor-pointer"
+                      className="flex items-center gap-3 p-2 rounded-lg hover:bg-mist cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -442,27 +442,27 @@ export default function MessagesPage() {
                         onChange={() => toggleGroupStudent(s.id)}
                         className="rounded"
                       />
-                      <div className="h-8 w-8 rounded-full overflow-hidden bg-[#E2E8F0] shrink-0 flex items-center justify-center">
+                      <div className="h-8 w-8 rounded-full overflow-hidden bg-line shrink-0 flex items-center justify-center">
                         {s.avatar ? (
                           <Image src={resolveImageUrl(s.avatar, "/user-avatar.png")} alt="" width={32} height={32} className="object-cover" />
                         ) : (
-                          <span className="text-[#94A3B8] font-bold text-sm">{safeStr(s.name)[0] || "?"}</span>
+                          <span className="text-soft font-bold text-sm">{safeStr(s.name)[0] || "?"}</span>
                         )}
                       </div>
-                      <span className="text-sm font-medium text-[#0F172A]">{safeStr(s.name)}</span>
-                      {s.email && <span className="text-xs text-[#94A3B8] truncate max-w-[120px]">{s.email}</span>}
+                      <span className="text-sm font-medium text-ink">{safeStr(s.name)}</span>
+                      {s.email && <span className="text-xs text-soft truncate max-w-[120px]">{s.email}</span>}
                     </label>
                   ))
                 )}
               </div>
               {selectedGroupStudents.length > 0 && (
-                <p className="text-xs text-[#64748B] mt-1">{isAr ? `${selectedGroupStudents.length} طالب محدد` : `${selectedGroupStudents.length} student(s) selected`}</p>
+                <p className="text-xs text-soft mt-1">{isAr ? `${selectedGroupStudents.length} طالب محدد` : `${selectedGroupStudents.length} student(s) selected`}</p>
               )}
             </div>
             <button
               onClick={handleCreateGroup}
               disabled={creatingGroup || !groupName.trim() || selectedGroupStudents.length === 0}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#8B5CF6] text-white text-sm font-semibold hover:bg-[#7C3AED] transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors disabled:opacity-50"
             >
               {creatingGroup ? <Loader2 className="w-4 h-4 animate-spin" /> : <Users className="w-4 h-4" />}
               {isAr ? "إنشاء المجموعة" : "Create Group"}
@@ -473,17 +473,17 @@ export default function MessagesPage() {
         <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm"
+          className="bg-white rounded-2xl border border-line/60 shadow-sm"
         >
-          <div className="p-4 border-b border-[#E2E8F0]/60 flex items-center gap-3">
+          <div className="p-4 border-b border-line/60 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <Megaphone className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#0F172A]">
+              <p className="text-sm font-semibold text-ink">
                 {isAr ? `رسالة جماعية - ${broadcastLabels[sendTo]?.ar}` : `Broadcast - ${broadcastLabels[sendTo]?.en}`}
               </p>
-              <p className="text-[10px] text-[#94A3B8]">
+              <p className="text-xs text-soft">
                 {isAr ? "سيتم إرسال الرسالة إلى جميع المستخدمين المحددين" : "Message will be sent to all selected users"}
               </p>
             </div>
@@ -491,23 +491,23 @@ export default function MessagesPage() {
 
           <div className="p-5 space-y-4">
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "العنوان (اختياري)" : "Subject (optional)"}</label>
+              <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "العنوان (اختياري)" : "Subject (optional)"}</label>
               <input
                 type="text"
                 value={broadcastTitle}
                 onChange={(e) => setBroadcastTitle(e.target.value)}
                 placeholder={isAr ? "عنوان الرسالة..." : "Message subject..."}
-                className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary text-[#0F172A] placeholder:text-[#94A3B8]"
+                className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary text-ink placeholder:text-soft"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الرسالة" : "Message"}</label>
+              <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الرسالة" : "Message"}</label>
               <textarea
                 value={broadcastMessage}
                 onChange={(e) => setBroadcastMessage(e.target.value)}
                 rows={5}
                 placeholder={isAr ? "اكتب رسالتك هنا..." : "Write your message here..."}
-                className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none text-[#0F172A] placeholder:text-[#94A3B8]"
+                className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none text-ink placeholder:text-soft"
               />
             </div>
             <div className="flex justify-end">
@@ -523,18 +523,18 @@ export default function MessagesPage() {
           </div>
         </m.div>
       ) : (
-        <div className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden" style={{ height: "calc(100vh - 320px)", minHeight: "500px" }}>
+        <div className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden" style={{ height: "calc(100vh - 320px)", minHeight: "500px" }}>
           <div className="flex h-full">
-            <div className="w-[300px] border-e border-[#E2E8F0]/60 flex flex-col shrink-0 hidden sm:flex">
-              <div className="p-3 border-b border-[#E2E8F0]/60">
-                <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2">
-                  <Search className="w-3.5 h-3.5 text-[#94A3B8]" />
+            <div className="w-[300px] border-e border-line/60 flex flex-col shrink-0 hidden sm:flex">
+              <div className="p-3 border-b border-line/60">
+                <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2">
+                  <Search className="w-3.5 h-3.5 text-soft" />
                   <input
                     type="text"
                     value={searchConv}
                     onChange={(e) => setSearchConv(e.target.value)}
                     placeholder={isAr ? "بحث..." : "Search..."}
-                    className="bg-transparent text-xs outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]"
+                    className="bg-transparent text-xs outline-none w-full text-ink placeholder:text-soft"
                   />
                 </div>
               </div>
@@ -544,8 +544,8 @@ export default function MessagesPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 mb-3">
                       <MessageSquare className="w-6 h-6 text-primary" />
                     </div>
-                    <p className="text-xs font-semibold text-[#0F172A] mb-0.5">{isAr ? "لا توجد محادثات" : "No conversations"}</p>
-                    <p className="text-[10px] text-[#94A3B8] text-center">{isAr ? "لا توجد محادثات تطابق بحثك" : "No conversations match your search"}</p>
+                    <p className="text-xs font-semibold text-ink mb-0.5">{isAr ? "لا توجد محادثات" : "No conversations"}</p>
+                    <p className="text-xs text-soft text-center">{isAr ? "لا توجد محادثات تطابق بحثك" : "No conversations match your search"}</p>
                   </div>
                 ) : (
                   filteredConvs.map((conv) => (
@@ -553,7 +553,7 @@ export default function MessagesPage() {
                       key={conv.id}
                       onClick={() => setSelectedConv(conv.id)}
                       className={`w-full flex items-center gap-3 p-3 transition-colors text-start ${
-                        selectedConv === conv.id ? "bg-primary/5 border-e-2 border-primary" : "hover:bg-[#F8FAFC]"
+                        selectedConv === conv.id ? "bg-primary/5 border-e-2 border-primary" : "hover:bg-mist"
                       }`}
                     >
                       <div className="relative shrink-0">
@@ -564,19 +564,19 @@ export default function MessagesPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-xs font-semibold text-[#0F172A] truncate">{conv.name}</span>
-                          <span className="text-[10px] text-[#94A3B8] shrink-0">{conv.time || ""}</span>
+                          <span className="text-xs font-semibold text-ink truncate">{conv.name}</span>
+                          <span className="text-xs text-soft shrink-0">{conv.time || ""}</span>
                         </div>
                         <div className="flex items-center gap-1 mt-0.5 flex-wrap">
-                          <span className="text-[#94A3B8] shrink-0" title={isAr ? roleLabels[conv.participantType || conv.role || ""]?.ar : roleLabels[conv.participantType || conv.role || ""]?.en}>
+                          <span className="text-soft shrink-0" title={isAr ? roleLabels[conv.participantType || conv.role || ""]?.ar : roleLabels[conv.participantType || conv.role || ""]?.en}>
                             {roleIcons[conv.participantType || conv.role || "student"]}
                           </span>
                           {conv.participantType === "PARENT" && conv.children && conv.children.length > 0 && (
-                            <span className="text-[10px] text-[#64748B] truncate max-w-[120px]">
+                            <span className="text-xs text-soft truncate max-w-[120px]">
                               ({isAr ? "ابن: " : "child: "}{conv.children.join(", ")})
                             </span>
                           )}
-                          <p className="text-[11px] text-[#94A3B8] truncate flex-1 min-w-0">{isAr ? (conv.lastMessageAr || conv.lastMessage) : conv.lastMessage}</p>
+                          <p className="text-xs text-soft truncate flex-1 min-w-0">{isAr ? (conv.lastMessageAr || conv.lastMessage) : conv.lastMessage}</p>
                         </div>
                       </div>
                       {(conv.unread || 0) > 0 && (
@@ -591,21 +591,21 @@ export default function MessagesPage() {
             </div>
 
             <div className="flex-1 flex flex-col">
-              <div className="p-3 border-b border-[#E2E8F0]/60 flex items-center gap-3">
+              <div className="p-3 border-b border-line/60 flex items-center gap-3">
                 <div className="relative h-9 w-9 overflow-hidden rounded-full shrink-0">
                   <Image src={resolveImageUrl(conversations.find(c => c.id === selectedConv)?.avatar, "/user-avatar.png")} alt="" fill className="object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#0F172A] truncate">
+                  <p className="text-sm font-semibold text-ink truncate">
                     {conversations.find(c => c.id === selectedConv)?.name || (isAr ? "اختر محادثة" : "Select a conversation")}
                   </p>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] text-[#64748B] font-medium">
+                    <span className="text-xs text-soft font-medium">
                       {roleLabels[conversations.find(c => c.id === selectedConv)?.participantType || ""]?.[isAr ? "ar" : "en"] ?? ""}
                     </span>
                     {conversations.find(c => c.id === selectedConv)?.participantType === "PARENT" &&
                       (conversations.find(c => c.id === selectedConv)?.children?.length ?? 0) > 0 && (
-                      <span className="text-[10px] text-primary">
+                      <span className="text-xs text-primary">
                         {isAr ? "ابن: " : "child: "}{conversations.find(c => c.id === selectedConv)?.children?.join(", ")}
                       </span>
                     )}
@@ -623,8 +623,8 @@ export default function MessagesPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 mb-3">
                       <MessageSquare className="w-6 h-6 text-primary" />
                     </div>
-                    <p className="text-sm font-semibold text-[#0F172A] mb-0.5">{isAr ? "لا توجد رسائل" : "No messages yet"}</p>
-                    <p className="text-xs text-[#94A3B8]">{isAr ? "ابدأ المحادثة بإرسال رسالة" : "Start the conversation by sending a message"}</p>
+                    <p className="text-sm font-semibold text-ink mb-0.5">{isAr ? "لا توجد رسائل" : "No messages yet"}</p>
+                    <p className="text-xs text-soft">{isAr ? "ابدأ المحادثة بإرسال رسالة" : "Start the conversation by sending a message"}</p>
                   </div>
                 ) : (
                   messages.map((msg) => (
@@ -637,19 +637,19 @@ export default function MessagesPage() {
                       <div className={`max-w-[70%] rounded-2xl px-4 py-2.5 ${
                         msg.isAdmin
                           ? "bg-primary text-white rounded-ee-md"
-                          : "bg-[#F1F5F9] text-[#0F172A] rounded-es-md"
+                          : "bg-tint text-ink rounded-es-md"
                       }`}>
                         <p className="text-sm">{isAr ? (msg.contentAr || msg.content) : msg.content}</p>
-                        <p className={`text-[10px] mt-1 ${msg.isAdmin ? "text-white/60" : "text-[#94A3B8]"}`}>{msg.time}</p>
+                        <p className={`text-xs mt-1 ${msg.isAdmin ? "text-white/60" : "text-soft"}`}>{msg.time}</p>
                       </div>
                     </m.div>
                   ))
                 )}
               </div>
 
-              <div className="p-3 border-t border-[#E2E8F0]/60">
+              <div className="p-3 border-t border-line/60">
                 <div className="flex items-center gap-2">
-                  <button className="flex items-center justify-center w-9 h-9 rounded-xl hover:bg-[#F1F5F9] text-[#94A3B8] transition-colors">
+                  <button className="flex items-center justify-center w-9 h-9 rounded-xl hover:bg-tint text-soft transition-colors">
                     <Paperclip className="w-4 h-4" />
                   </button>
                   <input
@@ -657,7 +657,7 @@ export default function MessagesPage() {
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
                     placeholder={isAr ? "اكتب رسالة..." : "Type a message..."}
-                    className="flex-1 bg-[#F1F5F9] rounded-xl px-4 py-2.5 text-sm outline-none text-[#0F172A] placeholder:text-[#94A3B8]"
+                    className="flex-1 bg-tint rounded-xl px-4 py-2.5 text-sm outline-none text-ink placeholder:text-soft"
                     onKeyDown={(e) => { if (e.key === "Enter" && !sending) handleSendMessage() }}
                   />
                   <button
@@ -681,25 +681,25 @@ export default function MessagesPage() {
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "بحث عن مستخدم" : "Search user"}</label>
+              <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "بحث عن مستخدم" : "Search user"}</label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-soft" />
                 <input
                   type="text"
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder={isAr ? "الاسم أو البريد..." : "Name or email..."}
-                  className="w-full border border-[#E2E8F0]/60 rounded-xl pl-9 pr-3 py-2.5 text-sm outline-none focus:border-primary text-[#0F172A] placeholder:text-[#94A3B8]"
+                  className="w-full border border-line/60 rounded-xl pl-9 pr-3 py-2.5 text-sm outline-none focus:border-primary text-ink placeholder:text-soft"
                 />
               </div>
             </div>
-            <div className="max-h-64 overflow-y-auto border border-[#E2E8F0]/60 rounded-xl p-2 space-y-1">
+            <div className="max-h-64 overflow-y-auto border border-line/60 rounded-xl p-2 space-y-1">
               {loadingUsers ? (
                 <div className="flex items-center justify-center py-8">
                   <Loader2 className="w-6 h-6 animate-spin text-primary" />
                 </div>
               ) : usersList.length === 0 ? (
-                <p className="text-sm text-[#94A3B8] p-4 text-center">{isAr ? "لا يوجد مستخدمين" : "No users found"}</p>
+                <p className="text-sm text-soft p-4 text-center">{isAr ? "لا يوجد مستخدمين" : "No users found"}</p>
               ) : (
                 usersList.map((u: any) => (
                   <button
@@ -707,20 +707,20 @@ export default function MessagesPage() {
                     type="button"
                     onClick={() => handleStartConversation(u.id)}
                     disabled={creatingConv || u.id === user?.id}
-                    className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#F8FAFC] text-start transition-colors disabled:opacity-50"
+                    className="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-mist text-start transition-colors disabled:opacity-50"
                   >
-                    <div className="h-9 w-9 rounded-full overflow-hidden bg-[#E2E8F0] shrink-0 flex items-center justify-center">
+                    <div className="h-9 w-9 rounded-full overflow-hidden bg-line shrink-0 flex items-center justify-center">
                       {u.avatar ? (
                         <Image src={resolveImageUrl(u.avatar, "/user-avatar.png")} alt="" width={36} height={36} className="object-cover" />
                       ) : (
-                        <span className="text-[#94A3B8] font-bold text-sm">{safeStr(u.name)[0] || "?"}</span>
+                        <span className="text-soft font-bold text-sm">{safeStr(u.name)[0] || "?"}</span>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#0F172A] truncate">{safeStr(u.name)}</p>
-                      <p className="text-xs text-[#94A3B8] truncate">{u.email ?? ""}</p>
+                      <p className="text-sm font-medium text-ink truncate">{safeStr(u.name)}</p>
+                      <p className="text-xs text-soft truncate">{u.email ?? ""}</p>
                       {u.role && (
-                        <span className="text-[10px] text-[#64748B]">{roleLabels[u.role]?.[isAr ? "ar" : "en"] ?? u.role}</span>
+                        <span className="text-xs text-soft">{roleLabels[u.role]?.[isAr ? "ar" : "en"] ?? u.role}</span>
                       )}
                     </div>
                   </button>

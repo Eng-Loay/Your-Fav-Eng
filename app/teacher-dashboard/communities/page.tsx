@@ -172,14 +172,14 @@ export default function TeacherCommunitiesPage() {
     <div dir={dir} className="space-y-6">
       <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="text-2xl font-extrabold text-ink">
             {locale === "ar" ? "الكوميونتي" : "Communities"}
           </h1>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {locale === "ar" ? "أنشئ مجموعات واختر الطلاب للدردشة الجماعية" : "Create groups and select students for group chat"}
           </p>
         </div>
-        <Button onClick={() => setShowCreate(true)} className="gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED]">
+        <Button onClick={() => setShowCreate(true)} className="gap-2 rounded-xl bg-primary hover:bg-primary-hover">
           <Plus className="w-4 h-4" />
           {locale === "ar" ? "مجموعة جديدة" : "New Community"}
         </Button>
@@ -189,13 +189,13 @@ export default function TeacherCommunitiesPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm overflow-hidden"
+        className="rounded-2xl border border-line/60 bg-white shadow-sm overflow-hidden"
         style={{ height: "calc(100vh - 320px)", minHeight: 450 }}
       >
         <div className="flex h-full">
-          <div className="w-full md:w-[340px] border-e border-[#E2E8F0]/60 flex flex-col">
-            <div className="p-4 border-b border-[#E2E8F0]/60">
-              <h3 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+          <div className="w-full md:w-[340px] border-e border-line/60 flex flex-col">
+            <div className="p-4 border-b border-line/60">
+              <h3 className="text-sm font-bold text-ink flex items-center gap-2">
                 <Users className="w-4 h-4" />
                 {locale === "ar" ? "المجموعات" : "Groups"}
               </h3>
@@ -206,20 +206,20 @@ export default function TeacherCommunitiesPage() {
                   key={c.id}
                   onClick={() => setSelectedCommunity(c)}
                   className={`w-full flex items-center gap-3 p-4 text-start transition-colors ${
-                    selectedCommunity?.id === c.id ? "bg-[#8B5CF6]/5 border-e-2 border-[#8B5CF6]" : "hover:bg-[#F8FAFC]"
+                    selectedCommunity?.id === c.id ? "bg-primary/5 border-e-2 border-primary" : "hover:bg-mist"
                   }`}
                 >
-                  <div className="h-11 w-11 rounded-xl bg-[#8B5CF6]/20 flex items-center justify-center shrink-0">
-                    <Users className="w-5 h-5 text-[#8B5CF6]" />
+                  <div className="h-11 w-11 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
+                    <Users className="w-5 h-5 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-[#0F172A] truncate">{c.title || "Group"}</p>
-                    <p className="text-xs text-[#94A3B8]">{c.members?.length ?? 0} {locale === "ar" ? "أعضاء" : "members"}</p>
+                    <p className="text-sm font-bold text-ink truncate">{c.title || "Group"}</p>
+                    <p className="text-xs text-soft">{c.members?.length ?? 0} {locale === "ar" ? "أعضاء" : "members"}</p>
                   </div>
                 </button>
               ))}
               {communities.length === 0 && (
-                <div className="p-8 text-center text-[#94A3B8] text-sm">
+                <div className="p-8 text-center text-soft text-sm">
                   {locale === "ar" ? "لا توجد مجموعات. أنشئ مجموعة جديدة." : "No communities yet. Create a new one."}
                 </div>
               )}
@@ -228,19 +228,19 @@ export default function TeacherCommunitiesPage() {
 
           <div className="flex-1 flex flex-col">
             {!selectedCommunity ? (
-              <div className="flex-1 flex items-center justify-center text-[#94A3B8] p-8">
+              <div className="flex-1 flex items-center justify-center text-soft p-8">
                 <MessageSquare className="w-16 h-16 mb-4 opacity-30" />
                 <p className="text-sm">{locale === "ar" ? "اختر مجموعة أو أنشئ واحدة" : "Select or create a community"}</p>
               </div>
             ) : (
               <>
-                <div className="flex items-center gap-3 p-4 border-b border-[#E2E8F0]/60">
-                  <div className="h-10 w-10 rounded-xl bg-[#8B5CF6]/20 flex items-center justify-center shrink-0">
-                    <Users className="w-5 h-5 text-[#8B5CF6]" />
+                <div className="flex items-center gap-3 p-4 border-b border-line/60">
+                  <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
+                    <Users className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-[#0F172A]">{selectedCommunity.title || "Group"}</p>
-                    <p className="text-xs text-[#94A3B8]">{selectedCommunity.members?.length ?? 0} {locale === "ar" ? "أعضاء" : "members"}</p>
+                    <p className="text-sm font-bold text-ink">{selectedCommunity.title || "Group"}</p>
+                    <p className="text-xs text-soft">{selectedCommunity.members?.length ?? 0} {locale === "ar" ? "أعضاء" : "members"}</p>
                   </div>
                 </div>
 
@@ -256,12 +256,12 @@ export default function TeacherCommunitiesPage() {
                       <div
                         className={`max-w-[75%] rounded-2xl px-4 py-3 ${
                           msg.sender === "me"
-                            ? "bg-[#8B5CF6] text-white rounded-ee-md"
-                            : "bg-[#F1F5F9] text-[#0F172A] rounded-es-md"
+                            ? "bg-primary text-white rounded-ee-md"
+                            : "bg-tint text-ink rounded-es-md"
                         }`}
                       >
                         {msg.sender !== "me" && (
-                          <p className="text-xs font-semibold text-[#8B5CF6] mb-1">{msg.senderName}</p>
+                          <p className="text-xs font-semibold text-primary mb-1">{msg.senderName}</p>
                         )}
                         {msg.attachmentType === "image" && msg.attachmentUrl && (
                           <a href={msg.attachmentUrl} target="_blank" rel="noopener noreferrer" className="block mb-2">
@@ -272,7 +272,7 @@ export default function TeacherCommunitiesPage() {
                           <audio controls className="mb-2 max-w-full" src={msg.attachmentUrl} />
                         )}
                         <p className="text-sm leading-relaxed">{locale === "ar" ? msg.textAr : msg.textEn}</p>
-                        <span className={`text-[10px] block mt-1 ${msg.sender === "me" ? "text-white/60" : "text-[#94A3B8]"}`}>
+                        <span className={`text-xs block mt-1 ${msg.sender === "me" ? "text-white/60" : "text-soft"}`}>
                           {msg.time ? new Date(msg.time).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) : ""}
                         </span>
                       </div>
@@ -280,7 +280,7 @@ export default function TeacherCommunitiesPage() {
                   ))}
                 </div>
 
-                <div className="p-4 border-t border-[#E2E8F0]/60">
+                <div className="p-4 border-t border-line/60">
                   <div className="flex items-center gap-2">
                     <input
                       ref={fileInputRef}
@@ -292,9 +292,9 @@ export default function TeacherCommunitiesPage() {
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploading}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-[#F1F5F9] transition-colors shrink-0"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-tint transition-colors shrink-0"
                     >
-                      <Paperclip className="w-4 h-4 text-[#94A3B8]" />
+                      <Paperclip className="w-4 h-4 text-soft" />
                     </button>
                     {recording ? (
                       <button
@@ -306,25 +306,25 @@ export default function TeacherCommunitiesPage() {
                     ) : (
                       <button
                         onClick={startRecording}
-                        className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-[#F1F5F9] transition-colors shrink-0"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-tint transition-colors shrink-0"
                       >
-                        <Mic className="w-4 h-4 text-[#94A3B8]" />
+                        <Mic className="w-4 h-4 text-soft" />
                       </button>
                     )}
-                    <div className="flex-1 flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-4 py-2.5">
+                    <div className="flex-1 flex items-center gap-2 bg-tint rounded-xl px-4 py-2.5">
                       <input
                         type="text"
                         placeholder={locale === "ar" ? "اكتب رسالة..." : "Type a message..."}
                         value={messageInput}
                         onChange={(e) => setMessageInput(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSend()}
-                        className="bg-transparent text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none flex-1"
+                        className="bg-transparent text-sm text-ink placeholder:text-soft outline-none flex-1"
                       />
                     </div>
                     <Button
                       onClick={() => handleSend()}
                       disabled={uploading}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6] text-white shrink-0 p-0"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shrink-0 p-0"
                     >
                       <Send className="w-4 h-4" />
                     </Button>
@@ -343,24 +343,24 @@ export default function TeacherCommunitiesPage() {
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{locale === "ar" ? "اسم المجموعة" : "Group Name"}</label>
+              <label className="text-sm font-medium text-ink block mb-1.5">{locale === "ar" ? "اسم المجموعة" : "Group Name"}</label>
               <input
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder={locale === "ar" ? "مثال: مجموعة الميكانيكا" : "e.g. Mechanics Group"}
-                className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#8B5CF6]"
+                className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{locale === "ar" ? "اختر الطلاب" : "Select Students"}</label>
-              <div className="max-h-48 overflow-y-auto space-y-2 border border-[#E2E8F0]/60 rounded-xl p-2">
+              <label className="text-sm font-medium text-ink block mb-1.5">{locale === "ar" ? "اختر الطلاب" : "Select Students"}</label>
+              <div className="max-h-48 overflow-y-auto space-y-2 border border-line/60 rounded-xl p-2">
                 {students.length === 0 ? (
-                  <p className="text-sm text-[#94A3B8] p-2">{locale === "ar" ? "لا يوجد طلاب مسجلين" : "No enrolled students"}</p>
+                  <p className="text-sm text-soft p-2">{locale === "ar" ? "لا يوجد طلاب مسجلين" : "No enrolled students"}</p>
                 ) : (
                   students.map((s: any) => (
                     <label
                       key={s.id}
-                      className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F1F5F9] cursor-pointer"
+                      className="flex items-center gap-3 p-2 rounded-lg hover:bg-tint cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -368,22 +368,22 @@ export default function TeacherCommunitiesPage() {
                         onChange={() => toggleStudent(s.id)}
                         className="rounded"
                       />
-                      <div className="h-8 w-8 rounded-full overflow-hidden bg-[#E2E8F0] shrink-0">
+                      <div className="h-8 w-8 rounded-full overflow-hidden bg-line shrink-0">
                         {s.avatar ? (
                           <img src={resolveImageUrl(s.avatar)} alt="" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[#94A3B8] font-bold text-sm">
+                          <div className="w-full h-full flex items-center justify-center text-soft font-bold text-sm">
                             {safeStr(s.name)[0]}
                           </div>
                         )}
                       </div>
-                      <span className="text-sm font-medium text-[#0F172A]">{safeStr(s.name)}</span>
+                      <span className="text-sm font-medium text-ink">{safeStr(s.name)}</span>
                     </label>
                   ))
                 )}
               </div>
             </div>
-            <Button onClick={handleCreateCommunity} className="w-full rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED]">
+            <Button onClick={handleCreateCommunity} className="w-full rounded-xl bg-primary hover:bg-primary-hover">
               {locale === "ar" ? "إنشاء المجموعة" : "Create Community"}
             </Button>
           </div>

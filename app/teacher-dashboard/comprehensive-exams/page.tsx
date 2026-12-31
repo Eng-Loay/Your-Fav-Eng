@@ -99,37 +99,37 @@ export default function TeacherComprehensiveExamsPage() {
     finally { setDeletingId(null) }
   }
 
-  if (loading) return <div className="flex items-center justify-center min-h-[400px]"><Loader2 className="w-8 h-8 animate-spin text-[#7C3AED]" /></div>
+  if (loading) return <div className="flex items-center justify-center min-h-[400px]"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "امتحانات شاملة" : "Comprehensive Exams"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "امتحانات للطلاب المسجلين في دوراتك" : "Exams for students enrolled in your courses"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "امتحانات شاملة" : "Comprehensive Exams"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "امتحانات للطلاب المسجلين في دوراتك" : "Exams for students enrolled in your courses"}</p>
         </div>
-        <Button onClick={() => setShowCreate(true)} className="gap-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9]">
+        <Button onClick={() => setShowCreate(true)} className="gap-2 rounded-xl bg-primary hover:bg-primary-hover">
           <Plus className="w-4 h-4" /> {isAr ? "إنشاء امتحان" : "Create Exam"}
         </Button>
       </div>
 
-      <div className="flex gap-1 bg-[#F1F5F9] rounded-xl p-1 w-fit">
-        <button onClick={() => setActiveTab("exams")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "exams" ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B]"}`}>{isAr ? "الامتحانات" : "Exams"}</button>
-        <button onClick={() => setActiveTab("results")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "results" ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B]"}`}>{isAr ? "نتائج الطلاب" : "Student Results"}</button>
+      <div className="flex gap-1 bg-tint rounded-xl p-1 w-fit">
+        <button onClick={() => setActiveTab("exams")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "exams" ? "bg-white text-ink shadow-sm" : "text-soft"}`}>{isAr ? "الامتحانات" : "Exams"}</button>
+        <button onClick={() => setActiveTab("results")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "results" ? "bg-white text-ink shadow-sm" : "text-soft"}`}>{isAr ? "نتائج الطلاب" : "Student Results"}</button>
       </div>
 
       {activeTab === "exams" && (
         exams.length === 0 ? (
-          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center">
-            <FileText className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-            <p className="text-sm font-medium text-[#64748B]">{isAr ? "لا توجد امتحانات شاملة" : "No comprehensive exams yet"}</p>
-            <Button onClick={() => setShowCreate(true)} className="mt-4 gap-2 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9]"><Plus className="w-4 h-4" /> {isAr ? "إنشاء امتحان" : "Create Exam"}</Button>
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center">
+            <FileText className="w-12 h-12 text-soft mx-auto mb-4" />
+            <p className="text-sm font-medium text-soft">{isAr ? "لا توجد امتحانات شاملة" : "No comprehensive exams yet"}</p>
+            <Button onClick={() => setShowCreate(true)} className="mt-4 gap-2 rounded-xl bg-primary hover:bg-primary-hover"><Plus className="w-4 h-4" /> {isAr ? "إنشاء امتحان" : "Create Exam"}</Button>
           </m.div>
         ) : (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+          <div className="bg-white rounded-2xl border border-line overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="text-[11px] text-[#94A3B8] uppercase border-b border-[#E2E8F0]">
+                <tr className="text-xs text-soft uppercase border-b border-line">
                   <th className="text-start px-5 py-3 font-semibold">{isAr ? "الامتحان" : "Exam"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "الدورة" : "Course"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "الأسئلة" : "Questions"}</th>
@@ -139,17 +139,17 @@ export default function TeacherComprehensiveExamsPage() {
               </thead>
               <tbody>
                 {exams.map((exam) => (
-                  <tr key={exam.id} className="border-t border-[#E2E8F0] hover:bg-[#F8FAFC] transition-colors">
-                    <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{isAr ? (exam.titleAr || exam.title) : exam.title}</td>
-                    <td className="px-3 py-3 text-sm text-[#64748B]">{exam.courseTitle ?? exam.course?.titleAr ?? exam.course?.title ?? ""}</td>
+                  <tr key={exam.id} className="border-t border-line hover:bg-mist transition-colors">
+                    <td className="px-5 py-3 text-sm font-medium text-ink">{isAr ? (exam.titleAr || exam.title) : exam.title}</td>
+                    <td className="px-3 py-3 text-sm text-soft">{exam.courseTitle ?? exam.course?.titleAr ?? exam.course?.title ?? ""}</td>
                     <td className="px-3 py-3 text-sm">{exam.questionsCount ?? exam.questions ?? 0}</td>
                     <td className="px-3 py-3 text-sm">{exam.participantsCount ?? exam.participants ?? 0}</td>
                     <td className="px-3 py-3">
                       <div className="flex items-center gap-1">
-                        <Link href={`/teacher-dashboard/comprehensive-exams/${exam.id}/questions`} className="p-1.5 rounded-lg hover:bg-[#7C3AED]/10 text-[#7C3AED]" title={isAr ? "إضافة أسئلة" : "Add questions"}>
+                        <Link href={`/teacher-dashboard/comprehensive-exams/${exam.id}/questions`} className="p-1.5 rounded-lg hover:bg-primary/10 text-primary" title={isAr ? "إضافة أسئلة" : "Add questions"}>
                           <ListPlus className="w-3.5 h-3.5" />
                         </Link>
-                        <button onClick={() => openEditExam(exam)} className="p-1.5 rounded-lg hover:bg-[#64748B]/10 text-[#64748B]"><Settings className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => openEditExam(exam)} className="p-1.5 rounded-lg hover:bg-soft/10 text-soft"><Settings className="w-3.5 h-3.5" /></button>
                         <button onClick={() => handleDelete(exam.id)} disabled={deletingId === exam.id} className="p-1.5 rounded-lg hover:bg-red-50 text-red-500 disabled:opacity-50">
                           {deletingId === exam.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                         </button>
@@ -165,17 +165,17 @@ export default function TeacherComprehensiveExamsPage() {
 
       {activeTab === "results" && (
         resultsLoading ? (
-          <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-[#7C3AED]" /></div>
+          <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-primary" /></div>
         ) : results.length === 0 ? (
-          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center">
-            <BarChart2 className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-            <p className="text-sm font-medium text-[#64748B]">{isAr ? "لا توجد نتائج بعد" : "No results yet"}</p>
+          <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center">
+            <BarChart2 className="w-12 h-12 text-soft mx-auto mb-4" />
+            <p className="text-sm font-medium text-soft">{isAr ? "لا توجد نتائج بعد" : "No results yet"}</p>
           </m.div>
         ) : (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+          <div className="bg-white rounded-2xl border border-line overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr className="text-[11px] text-[#94A3B8] uppercase border-b border-[#E2E8F0]">
+                <tr className="text-xs text-soft uppercase border-b border-line">
                   <th className="text-start px-5 py-3 font-semibold">{isAr ? "الطالب" : "Student"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "الامتحان" : "Exam"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "الدرجة" : "Score"}</th>
@@ -185,13 +185,13 @@ export default function TeacherComprehensiveExamsPage() {
               </thead>
               <tbody>
                 {results.map((r) => (
-                  <tr key={r.id} className="border-t border-[#E2E8F0] hover:bg-[#F8FAFC] transition-colors">
-                    <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{r.student?.name ?? "—"}</td>
-                    <td className="px-3 py-3 text-sm text-[#64748B]">{r.comprehensiveExam?.titleAr ?? r.comprehensiveExam?.title ?? "—"}</td>
+                  <tr key={r.id} className="border-t border-line hover:bg-mist transition-colors">
+                    <td className="px-5 py-3 text-sm font-medium text-ink">{r.student?.name ?? "—"}</td>
+                    <td className="px-3 py-3 text-sm text-soft">{r.comprehensiveExam?.titleAr ?? r.comprehensiveExam?.title ?? "—"}</td>
                     <td className="px-3 py-3 text-sm font-bold">{r.score?.toFixed(0)}%</td>
                     <td className="px-3 py-3 text-sm">{r.attempts}</td>
                     <td className="px-3 py-3">
-                      <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${r.passed ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                      <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${r.passed ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
                         {r.passed ? (isAr ? "ناجح" : "Passed") : (isAr ? "راسب" : "Failed")}
                       </span>
                     </td>
@@ -273,11 +273,11 @@ export default function TeacherComprehensiveExamsPage() {
             <div className="flex gap-3 mt-6 justify-end">
               <Button variant="outline" onClick={() => { setShowCreate(false); setEditingExam(null) }} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               {editingExam ? (
-                <Button onClick={handleUpdateExam} disabled={saving} className="rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9]">
+                <Button onClick={handleUpdateExam} disabled={saving} className="rounded-xl bg-primary hover:bg-primary-hover">
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : isAr ? "حفظ التغييرات" : "Save"}
                 </Button>
               ) : (
-                <Button onClick={handleCreate} disabled={saving} className="rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9]">
+                <Button onClick={handleCreate} disabled={saving} className="rounded-xl bg-primary hover:bg-primary-hover">
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : isAr ? "إنشاء" : "Create"}
                 </Button>
               )}

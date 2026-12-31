@@ -75,17 +75,17 @@ export default function TeacherReviewsPage() {
     Array.from({ length: 5 }).map((_, i) => (
       <Star
         key={i}
-        className={`w-4 h-4 ${i < rating ? "text-amber-400 fill-amber-400" : "text-[#E2E8F0]"}`}
+        className={`w-4 h-4 ${i < rating ? "text-amber-400 fill-amber-400" : "text-soft"}`}
       />
     ))
 
   return (
     <div dir={dir} className="space-y-6">
       <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-extrabold text-[#0F172A]">
+        <h1 className="text-2xl font-extrabold text-ink">
           {locale === "ar" ? "التقييمات" : "Reviews"}
         </h1>
-        <p className="text-sm text-[#94A3B8] mt-1">
+        <p className="text-sm text-soft mt-1">
           {locale === "ar" ? "آراء طلابك حول دوراتك" : "What your students say about your courses"}
         </p>
       </m.div>
@@ -95,20 +95,20 @@ export default function TeacherReviewsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-6 shadow-sm text-center"
+          className="rounded-2xl border border-line/60 bg-white p-6 shadow-sm text-center"
         >
           <m.p
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.3, type: "spring" }}
-            className="text-6xl font-extrabold text-[#0F172A] mb-2"
+            className="text-6xl font-extrabold text-ink mb-2"
           >
             {summary?.average ?? 0}
           </m.p>
           <div className="flex items-center justify-center gap-1 mb-2">
             {renderStars(5)}
           </div>
-          <p className="text-sm text-[#94A3B8]">
+          <p className="text-sm text-soft">
             {locale === "ar" ? `${totalReviews} تقييم` : `${totalReviews} reviews`}
           </p>
           <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-3 py-2">
@@ -123,9 +123,9 @@ export default function TeacherReviewsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="lg:col-span-2 rounded-2xl border border-[#E2E8F0]/60 bg-white p-6 shadow-sm"
+          className="lg:col-span-2 rounded-2xl border border-line/60 bg-white p-6 shadow-sm"
         >
-          <h3 className="text-sm font-bold text-[#0F172A] mb-4">
+          <h3 className="text-sm font-bold text-ink mb-4">
             {locale === "ar" ? "توزيع التقييمات" : "Rating Distribution"}
           </h3>
           <div className="space-y-3">
@@ -138,10 +138,10 @@ export default function TeacherReviewsPage() {
                 className="flex items-center gap-3"
               >
                 <div className="flex items-center gap-1 w-16 shrink-0">
-                  <span className="text-sm font-bold text-[#0F172A]">{r.stars}</span>
+                  <span className="text-sm font-bold text-ink">{r.stars}</span>
                   <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
                 </div>
-                <div className="flex-1 h-3 rounded-full bg-[#F1F5F9] overflow-hidden">
+                <div className="flex-1 h-3 rounded-full bg-tint overflow-hidden">
                   <m.div
                     initial={{ width: 0 }}
                     animate={{ width: `${r.percentage}%` }}
@@ -149,7 +149,7 @@ export default function TeacherReviewsPage() {
                     className="h-full rounded-full bg-gradient-to-r from-amber-400 to-amber-500"
                   />
                 </div>
-                <span className="text-xs font-medium text-[#94A3B8] w-12 text-end">{r.count}</span>
+                <span className="text-xs font-medium text-soft w-12 text-end">{r.count}</span>
               </m.div>
             ))}
           </div>
@@ -162,10 +162,10 @@ export default function TeacherReviewsPage() {
         transition={{ delay: 0.2 }}
       >
         <div className="flex items-center gap-2.5 mb-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#8B5CF6]/10">
-            <MessageSquare className="w-4 h-4 text-[#8B5CF6]" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
+            <MessageSquare className="w-4 h-4 text-primary" />
           </div>
-          <h3 className="text-lg font-bold text-[#0F172A]">
+          <h3 className="text-lg font-bold text-ink">
             {locale === "ar" ? "التقييمات الأخيرة" : "Recent Reviews"}
           </h3>
         </div>
@@ -176,7 +176,7 @@ export default function TeacherReviewsPage() {
               key={review.id}
               variants={fadeUp}
               whileHover={{ y: -2, transition: { duration: 0.2 } }}
-              className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-5 shadow-sm hover:shadow-md transition-all"
+              className="rounded-2xl border border-line/60 bg-white p-5 shadow-sm hover:shadow-md transition-all"
             >
               <div className="flex items-start gap-4">
                 <div className="relative h-11 w-11 overflow-hidden rounded-xl shrink-0">
@@ -184,32 +184,32 @@ export default function TeacherReviewsPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="text-sm font-bold text-[#0F172A]">
+                    <p className="text-sm font-bold text-ink">
                       {locale === "ar" ? review.nameAr : review.nameEn}
                     </p>
-                    <span className="text-xs text-[#94A3B8]">
+                    <span className="text-xs text-soft">
                       {locale === "ar" ? review.timeAr : review.timeEn}
                     </span>
                   </div>
-                  <p className="text-xs text-[#8B5CF6] font-medium mb-2">
+                  <p className="text-xs text-primary font-medium mb-2">
                     {locale === "ar" ? review.courseAr : review.courseEn}
                   </p>
                   <div className="flex items-center gap-1 mb-3">
                     {renderStars(review.rating)}
                   </div>
-                  <p className="text-sm text-[#64748B] leading-relaxed">
+                  <p className="text-sm text-soft leading-relaxed">
                     {locale === "ar" ? review.commentAr : review.commentEn}
                   </p>
-                  <div className="flex items-center gap-4 mt-3 pt-3 border-t border-[#E2E8F0]/60">
-                    <button className="flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#8B5CF6] transition-colors">
+                  <div className="flex items-center gap-4 mt-3 pt-3 border-t border-line/60">
+                    <button className="flex items-center gap-1.5 text-xs text-soft hover:text-primary transition-colors">
                       <ThumbsUp className="w-3.5 h-3.5" />
                       {locale === "ar" ? "مفيد" : "Helpful"}
                     </button>
-                    <button className="flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#8B5CF6] transition-colors">
+                    <button className="flex items-center gap-1.5 text-xs text-soft hover:text-primary transition-colors">
                       <MessageSquare className="w-3.5 h-3.5" />
                       {locale === "ar" ? "رد" : "Reply"}
                     </button>
-                    <button className="flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-red-400 transition-colors">
+                    <button className="flex items-center gap-1.5 text-xs text-soft hover:text-red-400 transition-colors">
                       <Flag className="w-3.5 h-3.5" />
                       {locale === "ar" ? "إبلاغ" : "Report"}
                     </button>

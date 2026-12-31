@@ -372,7 +372,7 @@ export default function NewCoursePage() {
                       >
                         {level.label}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{level.desc}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{level.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -417,7 +417,7 @@ export default function NewCoursePage() {
                               form.instructorId === inst.id ? "bg-primary/10 border-s-4 border-primary" : ""
                             }`}
                           >
-                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-primary shrink-0">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-primary/10 text-primary shrink-0">
                               {inst.avatar ? (
                                 <img src={resolveImageUrl(inst.avatar)} alt="" className="w-9 h-9 rounded-full object-cover" />
                               ) : (
@@ -426,7 +426,7 @@ export default function NewCoursePage() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="text-sm font-medium text-slate-900 truncate">{inst.name}</p>
-                              <p className="text-[11px] text-slate-400 truncate">
+                              <p className="text-xs text-slate-400 truncate">
                                 {inst.email} · {inst.role === "TEACHER" ? "معلم" : "مدرب"}
                               </p>
                             </div>
@@ -589,7 +589,7 @@ export default function NewCoursePage() {
                       }`}
                     >
                       <p className="text-sm font-bold text-slate-900">{s.label}</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{s.desc}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{s.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -629,7 +629,7 @@ export default function NewCoursePage() {
                   >
                     <div>
                       <p className="text-sm font-medium text-slate-800">{item.label}</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{item.desc}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
                     </div>
                     <Switch
                       checked={item.checked}
@@ -688,7 +688,7 @@ export default function NewCoursePage() {
                   >
                     {step.title}
                   </p>
-                  <p className="text-[10px] text-slate-400">خطوة {step.id}</p>
+                  <p className="text-xs text-slate-400">خطوة {step.id}</p>
                 </div>
               </div>
               {idx < STEPS.length - 1 && (

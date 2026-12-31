@@ -72,12 +72,12 @@ export default function ParentAttendancePage() {
     return (
       <div className="space-y-6">
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الحضور" : "Attendance"}</h2>
-          <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "متابعة حضور وغياب أبنائك" : "Track your children's attendance"}</p>
+          <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الحضور" : "Attendance"}</h2>
+          <p className="text-sm text-soft mt-1">{locale === "ar" ? "متابعة حضور وغياب أبنائك" : "Track your children's attendance"}</p>
         </m.div>
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-12 text-center">
-          <Calendar className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-[#64748B]">{locale === "ar" ? "لم تربط أي أبناء بعد. اربط أبناءك من صفحة أبنائي لعرض الحضور." : "No children linked yet. Link your children from the Children page to view attendance."}</p>
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-12 text-center">
+          <Calendar className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-soft">{locale === "ar" ? "لم تربط أي أبناء بعد. اربط أبناءك من صفحة أبنائي لعرض الحضور." : "No children linked yet. Link your children from the Children page to view attendance."}</p>
         </m.div>
       </div>
     )
@@ -87,65 +87,65 @@ export default function ParentAttendancePage() {
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الحضور" : "Attendance"}</h2>
-          <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "متابعة حضور وغياب أبنائك" : "Track your children's attendance"}</p>
+          <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الحضور" : "Attendance"}</h2>
+          <p className="text-sm text-soft mt-1">{locale === "ar" ? "متابعة حضور وغياب أبنائك" : "Track your children's attendance"}</p>
         </div>
         <div className="relative">
           <select
             value={selectedChild}
             onChange={(e) => setSelectedChild(Number(e.target.value))}
-            className="appearance-none px-4 pe-10 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899] cursor-pointer"
+            className="appearance-none px-4 pe-10 py-2.5 rounded-xl border border-line bg-white text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary cursor-pointer"
           >
             {children.map((child, i) => (
               <option key={child.id} value={i}>{locale === "ar" ? child.nameAr : child.nameEn}</option>
             ))}
           </select>
-          <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8] pointer-events-none" />
+          <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-soft pointer-events-none" />
         </div>
       </m.div>
 
       <div className="grid sm:grid-cols-4 gap-4">
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm text-center"
+          className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm text-center"
         >
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EC4899]/10 mb-2">
-            <Calendar className="w-5 h-5 text-[#EC4899]" />
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 mb-2">
+            <Calendar className="w-5 h-5 text-primary" />
           </div>
-          <p className="text-2xl font-bold text-[#EC4899]">{attendanceRate}%</p>
-          <p className="text-xs text-[#64748B]">{locale === "ar" ? "نسبة الحضور" : "Attendance Rate"}</p>
+          <p className="text-2xl font-bold text-primary">{attendanceRate}%</p>
+          <p className="text-xs text-soft">{locale === "ar" ? "نسبة الحضور" : "Attendance Rate"}</p>
         </m.div>
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-          className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm text-center"
+          className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm text-center"
         >
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#059669]/10 mb-2">
             <CheckCircle2 className="w-5 h-5 text-[#059669]" />
           </div>
           <p className="text-2xl font-bold text-[#059669]">{presentDays}</p>
-          <p className="text-xs text-[#64748B]">{locale === "ar" ? "أيام الحضور" : "Present Days"}</p>
+          <p className="text-xs text-soft">{locale === "ar" ? "أيام الحضور" : "Present Days"}</p>
         </m.div>
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-          className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm text-center"
+          className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm text-center"
         >
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 mb-2">
             <XCircle className="w-5 h-5 text-red-500" />
           </div>
           <p className="text-2xl font-bold text-red-500">{absentDays}</p>
-          <p className="text-xs text-[#64748B]">{locale === "ar" ? "أيام الغياب" : "Absent Days"}</p>
+          <p className="text-xs text-soft">{locale === "ar" ? "أيام الغياب" : "Absent Days"}</p>
         </m.div>
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
-          className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm text-center"
+          className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm text-center"
         >
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F59E0B]/10 mb-2">
             <Clock className="w-5 h-5 text-[#F59E0B]" />
           </div>
           <p className="text-2xl font-bold text-[#F59E0B]">{lateDays}</p>
-          <p className="text-xs text-[#64748B]">{locale === "ar" ? "أيام التأخر" : "Late Days"}</p>
+          <p className="text-xs text-soft">{locale === "ar" ? "أيام التأخر" : "Late Days"}</p>
         </m.div>
       </div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="font-bold text-[#0F172A]">{monthLabel}</h3>
+          <h3 className="font-bold text-ink">{monthLabel}</h3>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -154,9 +154,9 @@ export default function ParentAttendancePage() {
                 d.setMonth(d.getMonth() - 1)
                 setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`)
               }}
-              className="p-1.5 rounded-lg hover:bg-[#F1F5F9] transition-colors"
+              className="p-1.5 rounded-lg hover:bg-tint transition-colors"
             >
-              {isRTL ? <ChevronRight className="w-4 h-4 text-[#64748B]" /> : <ChevronLeft className="w-4 h-4 text-[#64748B]" />}
+              {isRTL ? <ChevronRight className="w-4 h-4 text-soft" /> : <ChevronLeft className="w-4 h-4 text-soft" />}
             </button>
             <button
               type="button"
@@ -165,16 +165,16 @@ export default function ParentAttendancePage() {
                 d.setMonth(d.getMonth() + 1)
                 setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`)
               }}
-              className="p-1.5 rounded-lg hover:bg-[#F1F5F9] transition-colors"
+              className="p-1.5 rounded-lg hover:bg-tint transition-colors"
             >
-              {isRTL ? <ChevronLeft className="w-4 h-4 text-[#64748B]" /> : <ChevronRight className="w-4 h-4 text-[#64748B]" />}
+              {isRTL ? <ChevronLeft className="w-4 h-4 text-soft" /> : <ChevronRight className="w-4 h-4 text-soft" />}
             </button>
           </div>
         </div>
 
         <div className="grid grid-cols-7 gap-2 mb-2">
           {weekdays.map((day) => (
-            <div key={day} className="text-center text-xs font-semibold text-[#64748B] py-2">{day}</div>
+            <div key={day} className="text-center text-xs font-semibold text-soft py-2">{day}</div>
           ))}
         </div>
         <div className="grid grid-cols-7 gap-2">
@@ -191,14 +191,14 @@ export default function ParentAttendancePage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.01 * i }}
                 className={`relative aspect-square flex flex-col items-center justify-center rounded-xl text-sm transition-all ${
-                  isToday ? "ring-2 ring-[#EC4899]" : ""
+                  isToday ? "ring-2 ring-primary" : ""
                 } ${
                   config
                     ? `${config.bgColor}/10 hover:${config.bgColor}/20`
-                    : day > 9 ? "bg-[#F8FAFC]" : "bg-[#F8FAFC]"
+                    : day > 9 ? "bg-mist" : "bg-mist"
                 }`}
               >
-                <span className={`font-semibold ${config ? config.color : "text-[#94A3B8]"}`}>{day}</span>
+                <span className={`font-semibold ${config ? config.color : "text-soft"}`}>{day}</span>
                 {config && (
                   <div className={`mt-0.5 h-1.5 w-1.5 rounded-full ${config.bgColor}`} />
                 )}
@@ -207,11 +207,11 @@ export default function ParentAttendancePage() {
           })}
         </div>
 
-        <div className="flex items-center justify-center gap-6 mt-6 pt-4 border-t border-[#E2E8F0]/60">
+        <div className="flex items-center justify-center gap-6 mt-6 pt-4 border-t border-line/60">
           {Object.entries(statusConfig).map(([key, config]) => (
             <div key={key} className="flex items-center gap-2">
               <div className={`h-3 w-3 rounded-full ${config.bgColor}`} />
-              <span className="text-xs text-[#64748B]">{locale === "ar" ? config.labelAr : config.labelEn}</span>
+              <span className="text-xs text-soft">{locale === "ar" ? config.labelAr : config.labelEn}</span>
             </div>
           ))}
         </div>

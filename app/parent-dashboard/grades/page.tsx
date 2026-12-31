@@ -74,7 +74,7 @@ export default function ParentGradesPage() {
         bySubject[key].sum += g.score
         bySubject[key].count += 1
       })
-      const colors = ["from-[#059669] to-[#10B981]", "from-primary to-primary/90", "from-[#F59E0B] to-[#FBBF24]", "from-[#8B5CF6] to-[#A78BFA]", "from-[#EC4899] to-[#F472B6]"]
+      const colors = ["from-[#059669] to-[#10B981]", "from-primary to-primary/90", "from-[#F59E0B] to-[#FBBF24]", "from-primary to-primary", "from-primary to-primary"]
       return Object.entries(bySubject).slice(0, 5).map(([subj, v], i) => ({
         subjectEn: subj,
         subjectAr: subj,
@@ -93,24 +93,24 @@ export default function ParentGradesPage() {
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الدرجات" : "Grades"}</h2>
-          <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "عرض درجات أبنائك" : "View your children's grades"}</p>
+          <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الدرجات" : "Grades"}</h2>
+          <p className="text-sm text-soft mt-1">{locale === "ar" ? "عرض درجات أبنائك" : "View your children's grades"}</p>
         </div>
         <div className="relative">
           <select
             value={selectedChild}
             onChange={(e) => setSelectedChild(Number(e.target.value))}
-            className="appearance-none px-4 pe-10 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899] cursor-pointer"
+            className="appearance-none px-4 pe-10 py-2.5 rounded-xl border border-line bg-white text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary cursor-pointer"
           >
             {children.map((child, i) => (
               <option key={child.id} value={i}>{locale === "ar" ? child.nameAr : child.nameEn}</option>
             ))}
           </select>
-          <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8] pointer-events-none" />
+          <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-soft pointer-events-none" />
         </div>
       </m.div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-gradient-to-r from-[#EC4899] to-[#F472B6] rounded-2xl p-6 text-white">
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-primary rounded-2xl p-6 text-white">
         <div className="flex items-center gap-3 mb-2">
           <BarChart3 className="w-6 h-6" />
           <h3 className="font-bold text-lg">{locale === "ar" ? "المعدل العام" : "Overall Average"}</h3>
@@ -123,8 +123,8 @@ export default function ParentGradesPage() {
         </div>
       </m.div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-        <h3 className="font-bold text-[#0F172A] mb-4">{locale === "ar" ? "متوسط المواد" : "Subject Averages"}</h3>
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+        <h3 className="font-bold text-ink mb-4">{locale === "ar" ? "متوسط المواد" : "Subject Averages"}</h3>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {subjectAverages.map((subject, i) => (
             <m.div
@@ -132,31 +132,31 @@ export default function ParentGradesPage() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 + i * 0.05 }}
-              className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]/60 text-center"
+              className="p-3 rounded-xl bg-mist border border-line/60 text-center"
             >
               <div className={`inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${subject.color} mb-2`}>
                 <span className="text-xs font-bold text-white">{subject.avg}</span>
               </div>
-              <p className="text-xs font-semibold text-[#0F172A]">{locale === "ar" ? subject.subjectAr : subject.subjectEn}</p>
+              <p className="text-xs font-semibold text-ink">{locale === "ar" ? subject.subjectAr : subject.subjectEn}</p>
             </m.div>
           ))}
         </div>
       </m.div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
-        <div className="p-5 border-b border-[#E2E8F0]/60">
-          <h3 className="font-bold text-[#0F172A]">{locale === "ar" ? "سجل الدرجات" : "Grade History"}</h3>
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
+        <div className="p-5 border-b border-line/60">
+          <h3 className="font-bold text-ink">{locale === "ar" ? "سجل الدرجات" : "Grade History"}</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-[#E2E8F0]/60">
-                <th className="text-start px-5 py-4 text-xs font-semibold text-[#64748B] uppercase tracking-wider">{locale === "ar" ? "المادة" : "Subject"}</th>
-                <th className="text-start px-5 py-4 text-xs font-semibold text-[#64748B] uppercase tracking-wider hidden sm:table-cell">{locale === "ar" ? "الواجب" : "Assignment"}</th>
-                <th className="text-start px-5 py-4 text-xs font-semibold text-[#64748B] uppercase tracking-wider">{locale === "ar" ? "الدرجة" : "Score"}</th>
-                <th className="text-start px-5 py-4 text-xs font-semibold text-[#64748B] uppercase tracking-wider">{locale === "ar" ? "التقدير" : "Grade"}</th>
-                <th className="text-start px-5 py-4 text-xs font-semibold text-[#64748B] uppercase tracking-wider hidden md:table-cell">{locale === "ar" ? "التاريخ" : "Date"}</th>
-                <th className="text-start px-5 py-4 text-xs font-semibold text-[#64748B] uppercase tracking-wider hidden lg:table-cell">{locale === "ar" ? "الاتجاه" : "Trend"}</th>
+              <tr className="border-b border-line/60">
+                <th className="text-start px-5 py-4 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "المادة" : "Subject"}</th>
+                <th className="text-start px-5 py-4 text-xs font-semibold text-soft uppercase tracking-wider hidden sm:table-cell">{locale === "ar" ? "الواجب" : "Assignment"}</th>
+                <th className="text-start px-5 py-4 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "الدرجة" : "Score"}</th>
+                <th className="text-start px-5 py-4 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "التقدير" : "Grade"}</th>
+                <th className="text-start px-5 py-4 text-xs font-semibold text-soft uppercase tracking-wider hidden md:table-cell">{locale === "ar" ? "التاريخ" : "Date"}</th>
+                <th className="text-start px-5 py-4 text-xs font-semibold text-soft uppercase tracking-wider hidden lg:table-cell">{locale === "ar" ? "الاتجاه" : "Trend"}</th>
               </tr>
             </thead>
             <tbody>
@@ -166,13 +166,13 @@ export default function ParentGradesPage() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 * i }}
-                  className="border-b border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors"
+                  className="border-b border-line/40 hover:bg-mist transition-colors"
                 >
                   <td className="px-5 py-4">
-                    <span className="text-sm font-semibold text-[#0F172A]">{locale === "ar" ? grade.courseAr : grade.courseEn}</span>
+                    <span className="text-sm font-semibold text-ink">{locale === "ar" ? grade.courseAr : grade.courseEn}</span>
                   </td>
                   <td className="px-5 py-4 hidden sm:table-cell">
-                    <span className="text-sm text-[#64748B]">{locale === "ar" ? grade.assignmentAr : grade.assignmentEn}</span>
+                    <span className="text-sm text-soft">{locale === "ar" ? grade.assignmentAr : grade.assignmentEn}</span>
                   </td>
                   <td className="px-5 py-4">
                     <span className={`text-sm font-bold ${grade.score >= 90 ? "text-[#059669]" : grade.score >= 80 ? "text-primary" : "text-[#F59E0B]"}`}>
@@ -180,17 +180,17 @@ export default function ParentGradesPage() {
                     </span>
                   </td>
                   <td className="px-5 py-4">
-                    <Badge variant="secondary" className={`text-[10px] border-0 ${grade.score >= 90 ? "bg-[#059669]/10 text-[#059669]" : grade.score >= 80 ? "bg-primary/10 text-primary" : "bg-[#F59E0B]/10 text-[#F59E0B]"}`}>
+                    <Badge variant="secondary" className={`text-xs border-0 ${grade.score >= 90 ? "bg-[#059669]/10 text-[#059669]" : grade.score >= 80 ? "bg-primary/10 text-primary" : "bg-[#F59E0B]/10 text-[#F59E0B]"}`}>
                       {locale === "ar" ? grade.gradeAr : grade.gradeEn}
                     </Badge>
                   </td>
                   <td className="px-5 py-4 hidden md:table-cell">
-                    <span className="text-sm text-[#64748B]">{locale === "ar" ? grade.dateAr : grade.dateEn}</span>
+                    <span className="text-sm text-soft">{locale === "ar" ? grade.dateAr : grade.dateEn}</span>
                   </td>
                   <td className="px-5 py-4 hidden lg:table-cell">
                     {grade.trend === "up" && <TrendingUp className="w-4 h-4 text-[#059669]" />}
                     {grade.trend === "down" && <TrendingDown className="w-4 h-4 text-red-500" />}
-                    {grade.trend === "stable" && <Minus className="w-4 h-4 text-[#94A3B8]" />}
+                    {grade.trend === "stable" && <Minus className="w-4 h-4 text-soft" />}
                   </td>
                 </m.tr>
               ))}

@@ -447,38 +447,38 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
   return (
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp}>
-        <h1 className="text-2xl font-bold text-[#0F172A]">{labels.title}</h1>
-        <p className="text-sm text-[#64748B] mt-1">{labels.subtitle}</p>
+        <h1 className="text-2xl font-bold text-ink">{labels.title}</h1>
+        <p className="text-sm text-soft mt-1">{labels.subtitle}</p>
       </m.div>
 
       <m.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
+        <div className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary mb-3"><Award className="w-5 h-5" /></div>
-          <p className="text-2xl font-bold text-[#0F172A]">{issuedList.length}</p>
-          <p className="text-xs text-[#94A3B8]">{labels.issued}</p>
+          <p className="text-2xl font-bold text-ink">{issuedList.length}</p>
+          <p className="text-xs text-soft">{labels.issued}</p>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
+        <div className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#059669]/10 text-[#059669] mb-3"><CheckCircle className="w-5 h-5" /></div>
-          <p className="text-2xl font-bold text-[#0F172A]">{issuedList.filter((r) => r.verified).length}</p>
-          <p className="text-xs text-[#94A3B8]">{labels.verified}</p>
+          <p className="text-2xl font-bold text-ink">{issuedList.filter((r) => r.verified).length}</p>
+          <p className="text-xs text-soft">{labels.verified}</p>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#8B5CF6]/10 text-[#8B5CF6] mb-3"><FileText className="w-5 h-5" /></div>
-          <p className="text-2xl font-bold text-[#0F172A]">{templatesList.length}</p>
-          <p className="text-xs text-[#94A3B8]">{isAr ? "القوالب المتاحة" : "Available Templates"}</p>
+        <div className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary mb-3"><FileText className="w-5 h-5" /></div>
+          <p className="text-2xl font-bold text-ink">{templatesList.length}</p>
+          <p className="text-xs text-soft">{isAr ? "القوالب المتاحة" : "Available Templates"}</p>
         </div>
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-5">
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm p-5">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-bold text-[#0F172A]">{labels.templates}</h3>
+          <h3 className="text-sm font-bold text-ink">{labels.templates}</h3>
           <Button onClick={openCreateTemplate} size="sm" className="gap-1.5 rounded-xl bg-primary">
             <Plus className="w-4 h-4" /> {isAr ? "إنشاء قالب" : "Create Template"}
           </Button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {templatesList.map((t: TemplateRow) => (
-            <div key={t.id} className={`relative rounded-xl border-2 p-4 transition-all ${t.isDefault ? "border-primary shadow-md" : "border-[#E2E8F0]/60 hover:border-primary/30"}`}>
+            <div key={t.id} className={`relative rounded-xl border-2 p-4 transition-all ${t.isDefault ? "border-primary shadow-md" : "border-line/60 hover:border-primary/30"}`}>
               <div className="h-24 rounded-lg flex items-center justify-center mb-3 overflow-hidden bg-slate-100 cursor-pointer" onClick={() => void openEditTemplate(t)}>
                 {t.imageUrl ? (
                   <img src={t.imageUrl} alt="" className="w-full h-full object-cover" />
@@ -486,7 +486,7 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
                   <Award className="w-10 h-10 text-slate-400" />
                 )}
               </div>
-              <p className="text-sm font-semibold text-[#0F172A]">{isAr ? (t.nameAr || t.name) : t.name}</p>
+              <p className="text-sm font-semibold text-ink">{isAr ? (t.nameAr || t.name) : t.name}</p>
               <div className="flex gap-2 mt-2">
                 <Button variant="outline" size="sm" className="flex-1 rounded-lg gap-1" onClick={() => void openEditTemplate(t)}>
                   <Edit className="w-3 h-3" /> {isAr ? "تعديل" : "Edit"}
@@ -496,7 +496,7 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
                 </Button>
               </div>
               {t.isDefault && (
-                <span className="absolute top-2 end-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                <span className="absolute top-2 end-2 bg-primary text-white text-xs font-bold px-2 py-0.5 rounded-md">
                   {isAr ? "افتراضي" : "Default"}
                 </span>
               )}
@@ -505,17 +505,17 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
         </div>
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-5">
-        <h3 className="text-sm font-bold text-[#0F172A] mb-3">{labels.verifyTitle}</h3>
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm p-5">
+        <h3 className="text-sm font-bold text-ink mb-3">{labels.verifyTitle}</h3>
         <div className="flex gap-3">
-          <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2 flex-1 max-w-md">
-            <Hash className="w-4 h-4 text-[#94A3B8]" />
+          <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2 flex-1 max-w-md">
+            <Hash className="w-4 h-4 text-soft" />
             <input
               type="text"
               value={verifyId}
               onChange={(e) => { setVerifyId(e.target.value); setVerifyResult(null) }}
               placeholder={labels.verifyPlaceholder}
-              className="bg-transparent text-sm outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]"
+              className="bg-transparent text-sm outline-none w-full text-ink placeholder:text-soft"
             />
           </div>
           <Button onClick={handleVerify} disabled={verifying || !verifyId} className="rounded-xl bg-primary hover:bg-primary-hover text-white gap-2">
@@ -534,27 +534,27 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
         )}
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-        <div className="p-4 border-b border-[#E2E8F0]/60">
-          <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2 max-w-md">
-            <Search className="w-4 h-4 text-[#94A3B8]" />
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm">
+        <div className="p-4 border-b border-line/60">
+          <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2 max-w-md">
+            <Search className="w-4 h-4 text-soft" />
             <input
               type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1) }}
               placeholder={labels.searchPlaceholder}
-              className="bg-transparent text-sm outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]"
+              className="bg-transparent text-sm outline-none w-full text-ink placeholder:text-soft"
             />
           </div>
         </div>
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1F5F9] mb-4">
-              <Award className="w-7 h-7 text-[#94A3B8]" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-tint mb-4">
+              <Award className="w-7 h-7 text-soft" />
             </div>
-            <p className="text-sm font-semibold text-[#0F172A] mb-1">{labels.emptyTitle}</p>
-            <p className="text-xs text-[#94A3B8] text-center max-w-xs">
+            <p className="text-sm font-semibold text-ink mb-1">{labels.emptyTitle}</p>
+            <p className="text-xs text-soft text-center max-w-xs">
               {search ? labels.emptySearch : labels.emptyDefault}
             </p>
           </div>
@@ -563,7 +563,7 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[700px]">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                  <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                     <th className="text-start px-5 py-3 font-semibold">{labels.colId}</th>
                     <th className="text-start px-3 py-3 font-semibold">{labels.colPerson}</th>
                     <th className="text-start px-3 py-3 font-semibold">{labels.colContext}</th>
@@ -575,21 +575,21 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
                 </thead>
                 <tbody>
                   {paginated.map((row) => (
-                    <tr key={row.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
+                    <tr key={row.id} className="border-t border-line/40 hover:bg-mist transition-colors">
                       <td className="px-5 py-3 text-sm font-mono font-medium text-primary">{row.refNo}</td>
-                      <td className="px-3 py-3 text-sm font-medium text-[#0F172A]">{row.person}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{row.context}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{row.secondary}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{row.issuedDate}</td>
+                      <td className="px-3 py-3 text-sm font-medium text-ink">{row.person}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{row.context}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{row.secondary}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{row.issuedDate}</td>
                       <td className="px-3 py-3">
-                        <span className="inline-flex px-2.5 py-1 rounded-lg text-[11px] font-bold bg-primary/10 text-primary">{row.badge}</span>
+                        <span className="inline-flex px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/10 text-primary">{row.badge}</span>
                       </td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => setViewRow(row)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9] text-[#64748B] transition-colors">
+                          <button onClick={() => setViewRow(row)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint text-soft transition-colors">
                             <Eye className="w-4 h-4" />
                           </button>
-                          <button onClick={() => handleDownload(row)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9] text-[#64748B] transition-colors">
+                          <button onClick={() => handleDownload(row)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint text-soft transition-colors">
                             <Download className="w-4 h-4" />
                           </button>
                         </div>
@@ -601,18 +601,18 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
             </div>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-between px-5 py-3 border-t border-[#E2E8F0]/40">
-                <p className="text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between px-5 py-3 border-t border-line/40">
+                <p className="text-xs text-soft">
                   {isAr
                     ? `عرض ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, filtered.length)} من ${filtered.length}`
                     : `Showing ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, filtered.length)} of ${filtered.length}`}
                 </p>
                 <div className="flex items-center gap-2">
-                  <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 text-[#64748B] hover:bg-[#F1F5F9] transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                  <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 text-soft hover:bg-tint transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="text-xs font-medium text-[#0F172A] min-w-[60px] text-center">{currentPage} / {totalPages}</span>
-                  <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 text-[#64748B] hover:bg-[#F1F5F9] transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                  <span className="text-xs font-medium text-ink min-w-[60px] text-center">{currentPage} / {totalPages}</span>
+                  <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 text-soft hover:bg-tint transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -625,12 +625,12 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
       <AnimatePresence>
         {showTemplateModal && (
           <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 overflow-y-auto" onClick={() => setShowTemplateModal(false)}>
-            <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#E2E8F0]/60 my-8">
-              <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60 sticky top-0 bg-white z-10">
-                <h3 className="text-lg font-bold text-[#0F172A]">
+            <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-line/60 my-8">
+              <div className="flex items-center justify-between p-5 border-b border-line/60 sticky top-0 bg-white z-10">
+                <h3 className="text-lg font-bold text-ink">
                   {editingTemplate ? (isAr ? "تعديل القالب" : "Edit Template") : labels.createTemplate}
                 </h3>
-                <button onClick={() => setShowTemplateModal(false)} className="p-2 rounded-lg hover:bg-[#F1F5F9]"><X className="w-5 h-5" /></button>
+                <button onClick={() => setShowTemplateModal(false)} className="p-2 rounded-lg hover:bg-tint"><X className="w-5 h-5" /></button>
               </div>
               <div className="p-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -654,7 +654,7 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
                   shortcodes={isMembership ? MEMBERSHIP_SHORTCODES : undefined}
                 />
               </div>
-              <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end sticky bottom-0 bg-white z-10 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+              <div className="p-5 border-t border-line/60 flex gap-3 justify-end sticky bottom-0 bg-white z-10 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
                 <Button variant="outline" onClick={() => setShowTemplateModal(false)} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
                 <Button onClick={handleSaveTemplate} disabled={templateSaving} className="rounded-xl bg-primary gap-2">
                   {templateSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
@@ -669,39 +669,39 @@ export function AdminCertificatesHub({ variant }: { variant: HubVariant }) {
       <AnimatePresence>
         {viewRow && (
           <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={() => setViewRow(null)}>
-            <m.div initial={{ opacity: 0, scale: 0.95, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 10 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl w-full max-w-md border border-[#E2E8F0]/60">
-              <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-                <h3 className="text-sm font-bold text-[#0F172A]">{labels.detailsTitle}</h3>
-                <button onClick={() => setViewRow(null)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9] text-[#64748B] transition-colors"><X className="w-4 h-4" /></button>
+            <m.div initial={{ opacity: 0, scale: 0.95, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 10 }} onClick={(e) => e.stopPropagation()} className="bg-white rounded-2xl shadow-xl w-full max-w-md border border-line/60">
+              <div className="flex items-center justify-between p-5 border-b border-line/60">
+                <h3 className="text-sm font-bold text-ink">{labels.detailsTitle}</h3>
+                <button onClick={() => setViewRow(null)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint text-soft transition-colors"><X className="w-4 h-4" /></button>
               </div>
               <div className="p-5 space-y-4">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><Award className="w-5 h-5" /></div>
                   <div>
-                    <p className="text-sm font-bold text-[#0F172A]">{viewRow.person}</p>
-                    <p className="text-xs text-[#94A3B8] font-mono">{viewRow.refNo}</p>
+                    <p className="text-sm font-bold text-ink">{viewRow.person}</p>
+                    <p className="text-xs text-soft font-mono">{viewRow.refNo}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#F8FAFC] rounded-xl p-3">
-                    <p className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold mb-1">{labels.detailContext}</p>
-                    <p className="text-sm font-medium text-[#0F172A]">{viewRow.context}</p>
+                  <div className="bg-mist rounded-xl p-3">
+                    <p className="text-xs uppercase tracking-wider text-soft font-semibold mb-1">{labels.detailContext}</p>
+                    <p className="text-sm font-medium text-ink">{viewRow.context}</p>
                   </div>
-                  <div className="bg-[#F8FAFC] rounded-xl p-3">
-                    <p className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold mb-1">{labels.detailSecondary}</p>
-                    <p className="text-sm font-medium text-[#0F172A]">{viewRow.secondary}</p>
+                  <div className="bg-mist rounded-xl p-3">
+                    <p className="text-xs uppercase tracking-wider text-soft font-semibold mb-1">{labels.detailSecondary}</p>
+                    <p className="text-sm font-medium text-ink">{viewRow.secondary}</p>
                   </div>
-                  <div className="bg-[#F8FAFC] rounded-xl p-3">
-                    <p className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold mb-1">{isAr ? "تاريخ الإصدار" : "Issued Date"}</p>
-                    <p className="text-sm font-medium text-[#0F172A]">{viewRow.issuedDate}</p>
+                  <div className="bg-mist rounded-xl p-3">
+                    <p className="text-xs uppercase tracking-wider text-soft font-semibold mb-1">{isAr ? "تاريخ الإصدار" : "Issued Date"}</p>
+                    <p className="text-sm font-medium text-ink">{viewRow.issuedDate}</p>
                   </div>
-                  <div className="bg-[#F8FAFC] rounded-xl p-3">
-                    <p className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold mb-1">{labels.detailBadge}</p>
-                    <span className="inline-flex px-2.5 py-1 rounded-lg text-[11px] font-bold bg-primary/10 text-primary">{viewRow.badge}</span>
+                  <div className="bg-mist rounded-xl p-3">
+                    <p className="text-xs uppercase tracking-wider text-soft font-semibold mb-1">{labels.detailBadge}</p>
+                    <span className="inline-flex px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/10 text-primary">{viewRow.badge}</span>
                   </div>
                 </div>
-                <div className="bg-[#F8FAFC] rounded-xl p-3">
-                  <p className="text-[10px] uppercase tracking-wider text-[#94A3B8] font-semibold mb-1">{isAr ? "الحالة" : "Status"}</p>
+                <div className="bg-mist rounded-xl p-3">
+                  <p className="text-xs uppercase tracking-wider text-soft font-semibold mb-1">{isAr ? "الحالة" : "Status"}</p>
                   <span className={`inline-flex items-center gap-1 text-sm font-semibold ${viewRow.verified ? "text-green-600" : "text-amber-500"}`}>
                     <CheckCircle className="w-3.5 h-3.5" />
                     {viewRow.verified ? (isAr ? "موثقة" : "Verified") : (isAr ? "غير موثقة" : "Not Verified")}

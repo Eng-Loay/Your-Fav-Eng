@@ -26,7 +26,7 @@ export default function AdminAssignmentSubmissionsPage() {
         {loading ? (
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         ) : (
-          <p className="text-[#64748B]">{locale === "ar" ? "الواجب غير موجود" : "Assignment not found"}</p>
+          <p className="text-soft">{locale === "ar" ? "الواجب غير موجود" : "Assignment not found"}</p>
         )}
       </div>
     )
@@ -35,12 +35,12 @@ export default function AdminAssignmentSubmissionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/assignments" className="mb-2 inline-flex items-center gap-1.5 text-sm text-[#64748B] transition-colors hover:text-[#0F172A]">
+        <Link href="/admin/assignments" className="mb-2 inline-flex items-center gap-1.5 text-sm text-soft transition-colors hover:text-ink">
           <BackIcon className="h-4 w-4" />
           {locale === "ar" ? "العودة للواجبات" : "Back to Assignments"}
         </Link>
-        <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" && assignment.titleAr ? assignment.titleAr : assignment.title}</h2>
-        <p className="mt-1 text-sm text-[#64748B]">{locale === "ar" && assignment.course?.titleAr ? assignment.course.titleAr : assignment.course?.title}</p>
+        <h2 className="text-2xl font-bold text-ink">{locale === "ar" && assignment.titleAr ? assignment.titleAr : assignment.title}</h2>
+        <p className="mt-1 text-sm text-soft">{locale === "ar" && assignment.course?.titleAr ? assignment.course.titleAr : assignment.course?.title}</p>
       </div>
       <SubmissionsView assignment={assignment} />
     </div>

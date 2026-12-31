@@ -15,11 +15,11 @@ export default function SectionLeaderboardPage() {
   const BackIcon = isRTL ? ArrowRight : ArrowLeft
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] px-4 py-8">
+    <div className="min-h-screen bg-mist px-4 py-8">
       <div className="mx-auto max-w-md">
         <Link
           href={`/learning/${courseId}`}
-          className="mb-4 inline-flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#0F172A]"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm text-soft hover:text-ink"
         >
           <BackIcon className="h-3.5 w-3.5" />
           {locale === "ar" ? "رجوع للدرس" : "Back to lesson"}

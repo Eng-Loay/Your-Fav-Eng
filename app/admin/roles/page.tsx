@@ -308,10 +308,10 @@ export default function RolesPage() {
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp} className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? "الأدوار والصلاحيات" : "Roles & Permissions"}
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-soft">
             {isAr ? "إدارة أدوار المستخدمين وصلاحياتهم" : "Manage user roles and their permissions"}
           </p>
         </div>
@@ -328,9 +328,9 @@ export default function RolesPage() {
           variants={fadeUp}
           className="flex flex-col items-center justify-center py-20 text-center"
         >
-          <Shield className="mb-3 h-12 w-12 text-[#E2E8F0]" />
-          <p className="text-sm font-semibold text-[#94A3B8]">{isAr ? "لا توجد أدوار" : "No roles found"}</p>
-          <p className="mt-1 text-xs text-[#C0C9D4]">
+          <Shield className="mb-3 h-12 w-12 text-soft" />
+          <p className="text-sm font-semibold text-soft">{isAr ? "لا توجد أدوار" : "No roles found"}</p>
+          <p className="mt-1 text-xs text-soft">
             {isAr ? "أنشئ دور جديد للبدء" : "Create a new role to get started"}
           </p>
         </m.div>
@@ -349,7 +349,7 @@ export default function RolesPage() {
                 className={`cursor-pointer rounded-2xl border-2 bg-white p-4 shadow-sm transition-all ${
                   selectedRole === role.id
                     ? "border-primary shadow-md"
-                    : "border-[#E2E8F0]/60 hover:border-primary/30"
+                    : "border-line/60 hover:border-primary/30"
                 }`}
               >
                 <div className="mb-3 flex items-center justify-between">
@@ -363,7 +363,7 @@ export default function RolesPage() {
                   <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
                     <button
                       onClick={() => openEditModal(role)}
-                      className="rounded-md p-1 text-[#94A3B8] hover:bg-[#F1F5F9]"
+                      className="rounded-md p-1 text-soft hover:bg-tint"
                     >
                       <Edit className="h-3 w-3" />
                     </button>
@@ -375,15 +375,15 @@ export default function RolesPage() {
                     </button>
                   </div>
                 </div>
-                <p className="text-sm font-bold text-[#0F172A]">
+                <p className="text-sm font-bold text-ink">
                   {isAr ? (role.nameAr || role.name) : role.name}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#94A3B8]">
+                <p className="mt-0.5 text-xs text-soft">
                   {isAr ? (role.descriptionAr || role.description) : role.description}
                 </p>
                 <div className="mt-2 flex items-center gap-1">
-                  <Users className="h-3 w-3 text-[#94A3B8]" />
-                  <span className="text-[11px] font-semibold text-[#64748B]">
+                  <Users className="h-3 w-3 text-soft" />
+                  <span className="text-xs font-semibold text-soft">
                     {role.users ?? 0} {isAr ? "مستخدم" : "users"}
                   </span>
                 </div>
@@ -393,20 +393,20 @@ export default function RolesPage() {
 
           <m.div
             variants={fadeUp}
-            className="overflow-hidden rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm"
+            className="overflow-hidden rounded-2xl border border-line/60 bg-white shadow-sm"
           >
-            <div className="border-b border-[#E2E8F0]/60 p-4">
-              <h3 className="text-sm font-bold text-[#0F172A]">
+            <div className="border-b border-line/60 p-4">
+              <h3 className="text-sm font-bold text-ink">
                 {isAr ? "مصفوفة الصلاحيات" : "Permissions Matrix"}
               </h3>
-              <p className="mt-0.5 text-xs text-[#94A3B8]">
+              <p className="mt-0.5 text-xs text-soft">
                 {isAr ? "انقر على الأيقونة لتبديل الصلاحية" : "Click an icon to toggle permission"}
               </p>
             </div>
             <div className="overflow-x-auto">
               <table className="min-w-[700px] w-full">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0]/40 text-[11px uppercase tracking-wider text-[#94A3B8]">
+                  <tr className="border-b border-line/40 text-[11px uppercase tracking-wider text-soft">
                     <th className="w-[250px] px-5 py-3 text-start font-semibold">
                       {isAr ? "الصلاحية" : "Permission"}
                     </th>
@@ -424,12 +424,12 @@ export default function RolesPage() {
                   {permissions.map((perm) => (
                     <tr
                       key={perm.key}
-                      className="border-t border-[#E2E8F0]/40 transition-colors hover:bg-[#F8FAFC]"
+                      className="border-t border-line/40 transition-colors hover:bg-mist"
                     >
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-2">
-                          <perm.icon className="h-4 w-4 text-[#94A3B8]" />
-                          <span className="text-sm text-[#0F172A]">
+                          <perm.icon className="h-4 w-4 text-soft" />
+                          <span className="text-sm text-ink">
                             {isAr ? perm.labelAr : perm.label}
                           </span>
                         </div>
@@ -443,13 +443,13 @@ export default function RolesPage() {
                               className={`inline-flex h-7 w-7 items-center justify-center rounded-lg transition-colors ${
                                 hasPermission
                                   ? "bg-green-100 hover:bg-green-200"
-                                  : "bg-[#F1F5F9] hover:bg-[#E2E8F0]"
+                                  : "bg-tint hover:bg-line"
                               }`}
                             >
                               {hasPermission ? (
                                 <Check className="h-3.5 w-3.5 text-green-600" />
                               ) : (
-                                <X className="h-3.5 w-3.5 text-[#CBD5E1]" />
+                                <X className="h-3.5 w-3.5 text-soft" />
                               )}
                             </button>
                           </td>
@@ -472,8 +472,8 @@ export default function RolesPage() {
             animate={{ opacity: 1, scale: 1 }}
             className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-xl"
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between rounded-t-2xl border-b border-[#E2E8F0]/60 bg-white p-5">
-              <h3 className="text-lg font-bold text-[#0F172A]">
+            <div className="sticky top-0 z-10 flex items-center justify-between rounded-t-2xl border-b border-line/60 bg-white p-5">
+              <h3 className="text-lg font-bold text-ink">
                 {showEdit
                   ? isAr
                     ? "تعديل الدور"
@@ -484,21 +484,21 @@ export default function RolesPage() {
               </h3>
               <button
                 onClick={closeModal}
-                className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[#F1F5F9]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-tint"
               >
-                <X className="h-4 w-4 text-[#64748B]" />
+                <X className="h-4 w-4 text-soft" />
               </button>
             </div>
             <div className="space-y-4 p-5">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[#0F172A]">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   {isAr ? "اسم الدور" : "Role Name"} *
                 </label>
                 <input
                   value={newRoleName}
                   onChange={(e) => setNewRoleName(e.target.value)}
                   className={`w-full rounded-xl border px-3 py-2.5 text-sm outline-none transition-colors ${
-                    formErrors.name ? "border-red-400" : "border-[#E2E8F0]/60 focus:border-primary"
+                    formErrors.name ? "border-red-400" : "border-line/60 focus:border-primary"
                   }`}
                 />
                 {formErrors.name && (
@@ -506,17 +506,17 @@ export default function RolesPage() {
                 )}
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[#0F172A]">
+                <label className="mb-1.5 block text-sm font-medium text-ink">
                   {isAr ? "الوصف" : "Description"}
                 </label>
                 <input
                   value={newRoleDescription}
                   onChange={(e) => setNewRoleDescription(e.target.value)}
-                  className="w-full rounded-xl border border-[#E2E8F0]/60 px-3 py-2.5 text-sm outline-none focus:border-primary"
+                  className="w-full rounded-xl border border-line/60 px-3 py-2.5 text-sm outline-none focus:border-primary"
                 />
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-[#0F172A]">
+                <label className="mb-2 block text-sm font-medium text-ink">
                   {isAr ? "الصلاحيات" : "Permissions"}
                 </label>
                 <div className="max-h-[280px] space-y-2 overflow-y-auto">
@@ -527,12 +527,12 @@ export default function RolesPage() {
                       className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 transition-colors ${
                         selectedPermissions.includes(perm.key)
                           ? "border-primary/30 bg-primary/5"
-                          : "border-[#E2E8F0]/60 hover:border-primary/20"
+                          : "border-line/60 hover:border-primary/20"
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <perm.icon className="h-4 w-4 text-[#94A3B8]" />
-                        <span className="text-sm text-[#0F172A]">
+                        <perm.icon className="h-4 w-4 text-soft" />
+                        <span className="text-sm text-ink">
                           {isAr ? perm.labelAr : perm.label}
                         </span>
                       </div>
@@ -540,7 +540,7 @@ export default function RolesPage() {
                         className={`flex h-5 w-5 items-center justify-center rounded ${
                           selectedPermissions.includes(perm.key)
                             ? "bg-primary text-white"
-                            : "border border-[#E2E8F0]"
+                            : "border border-line"
                         }`}
                       >
                         {selectedPermissions.includes(perm.key) && (
@@ -552,7 +552,7 @@ export default function RolesPage() {
                 </div>
               </div>
             </div>
-            <div className="flex justify-end gap-3 border-t border-[#E2E8F0]/60 p-5">
+            <div className="flex justify-end gap-3 border-t border-line/60 p-5">
               <Button variant="outline" onClick={closeModal} className="rounded-xl">
                 {isAr ? "إلغاء" : "Cancel"}
               </Button>
@@ -587,10 +587,10 @@ export default function RolesPage() {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
               <AlertTriangle className="h-6 w-6 text-red-600" />
             </div>
-            <h3 className="mb-2 text-lg font-bold text-[#0F172A]">
+            <h3 className="mb-2 text-lg font-bold text-ink">
               {isAr ? "تأكيد الحذف" : "Confirm Delete"}
             </h3>
-            <p className="mb-6 text-sm text-[#64748B]">
+            <p className="mb-6 text-sm text-soft">
               {isAr
                 ? "هل أنت متأكد من حذف هذا الدور؟ لا يمكن التراجع."
                 : "Are you sure you want to delete this role? This cannot be undone."}

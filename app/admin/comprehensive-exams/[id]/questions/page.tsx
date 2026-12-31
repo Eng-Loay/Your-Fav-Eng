@@ -130,14 +130,14 @@ export default function ComprehensiveExamQuestionsPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <Link href="/admin/comprehensive-exams" className="inline-flex items-center gap-2 text-sm text-[#64748B] hover:text-primary">
+      <Link href="/admin/comprehensive-exams" className="inline-flex items-center gap-2 text-sm text-soft hover:text-primary">
         <ChevronLeft className="w-4 h-4" /> {isAr ? "العودة" : "Back"}
       </Link>
 
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{exam.titleAr || exam.title}</h1>
-          <p className="text-sm text-[#64748B]">{questions.length} {isAr ? "أسئلة" : "questions"}</p>
+          <h1 className="text-2xl font-bold text-ink">{exam.titleAr || exam.title}</h1>
+          <p className="text-sm text-soft">{questions.length} {isAr ? "أسئلة" : "questions"}</p>
         </div>
         <Button onClick={() => setShowAddModal(true)} className="gap-2 rounded-xl bg-primary">
           <Plus className="w-4 h-4" /> {isAr ? "إضافة سؤال" : "Add Question"}
@@ -145,9 +145,9 @@ export default function ComprehensiveExamQuestionsPage() {
       </div>
 
       {questions.length === 0 ? (
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center">
-          <ListChecks className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-sm font-medium text-[#64748B]">{isAr ? "لا توجد أسئلة" : "No questions yet"}</p>
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center">
+          <ListChecks className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-sm font-medium text-soft">{isAr ? "لا توجد أسئلة" : "No questions yet"}</p>
           <Button onClick={() => setShowAddModal(true)} className="mt-4 gap-2 rounded-xl">
             <Plus className="w-4 h-4" /> {isAr ? "إضافة سؤال" : "Add Question"}
           </Button>
@@ -157,19 +157,19 @@ export default function ComprehensiveExamQuestionsPage() {
           {questions.map((q, idx) => {
             const opts = parseOpts(q.options)
             return (
-              <m.div key={q.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+              <m.div key={q.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-line bg-white p-5">
                 <div className="flex justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <GripVertical className="w-4 h-4 text-[#94A3B8]" />
+                      <GripVertical className="w-4 h-4 text-soft" />
                       <span className="text-xs font-semibold text-primary">{isAr ? `سؤال ${idx + 1}` : `Q${idx + 1}`}</span>
                     </div>
-                    <p className="text-sm font-medium text-[#0F172A]">{q.questionAr || q.question}</p>
+                    <p className="text-sm font-medium text-ink">{q.questionAr || q.question}</p>
                     {opts.length > 0 && (
                       <ul className="mt-2 space-y-1">
                         {opts.map((o) => (
-                          <li key={String(o.id)} className="flex items-center gap-2 text-sm text-[#64748B]">
-                            {String(o.id) === q.correctAnswer ? <CheckCircle className="w-3.5 h-3.5 text-green-500" /> : <Circle className="w-3.5 h-3.5 text-[#CBD5E1]" />}
+                          <li key={String(o.id)} className="flex items-center gap-2 text-sm text-soft">
+                            {String(o.id) === q.correctAnswer ? <CheckCircle className="w-3.5 h-3.5 text-green-500" /> : <Circle className="w-3.5 h-3.5 text-soft" />}
                             {o.textAr || o.text || "—"}
                           </li>
                         ))}
@@ -216,7 +216,7 @@ export default function ComprehensiveExamQuestionsPage() {
                         }))
                       }
                       className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 text-xs font-medium transition-all ${
-                        newQuestion.type === t.value ? "border-primary bg-primary/10 text-primary" : "border-[#E2E8F0] hover:border-[#94A3B8]"
+                        newQuestion.type === t.value ? "border-primary bg-primary/10 text-primary" : "border-line hover:border-soft"
                       }`}
                     >
                       <t.icon className="w-3.5 h-3.5" />

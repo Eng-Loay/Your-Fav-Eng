@@ -146,10 +146,10 @@ export default function InstructorProfilePage() {
       <div dir={dir} className="min-h-screen bg-black">
         {/* Hero */}
         <div className="relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-black via-[#0a0a0a] to-black" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black via-navy to-black" />
           <div className="absolute inset-0">
             <div className="absolute -top-32 start-[-10%] h-[500px] w-[500px] rounded-full bg-white/[0.03] blur-[120px]" />
-            <div className="absolute bottom-0 end-[-5%] h-[400px] w-[400px] rounded-full bg-indigo-500/[0.04] blur-[100px]" />
+            <div className="absolute bottom-0 end-[-5%] h-[400px] w-[400px] rounded-full bg-primary/[0.04] blur-[100px]" />
           </div>
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
 
@@ -301,7 +301,7 @@ export default function InstructorProfilePage() {
                             </div>
                             {course.level && (
                               <div className="absolute top-3 start-3">
-                                <span className="bg-black/70 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                                <span className="bg-black/70 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-lg">
                                   {course.level === "beginner" ? (isAr ? "مبتدئ" : "Beginner") :
                                    course.level === "intermediate" ? (isAr ? "متوسط" : "Intermediate") :
                                    course.level === "advanced" ? (isAr ? "متقدم" : "Advanced") : course.level}
@@ -311,7 +311,7 @@ export default function InstructorProfilePage() {
                           </div>
                           <div className="p-5">
                             {course.category && (
-                              <span className="text-[10px] font-semibold text-white/70 bg-white/10 px-2.5 py-0.5 rounded-md">
+                              <span className="text-xs font-semibold text-white/70 bg-white/10 px-2.5 py-0.5 rounded-md">
                                 {course.category}
                               </span>
                             )}

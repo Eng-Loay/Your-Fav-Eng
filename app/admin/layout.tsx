@@ -42,12 +42,12 @@ import {
   Heart,
   UserCheck,
 } from "lucide-react"
+import { BrandMark } from "@/components/brand/brand-mark"
 import { useI18n } from "@/lib/i18n"
 import { useStore } from "@/lib/store"
 import { safeStr, getDashboardPath } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { IAGRCP_BRAND } from "@/lib/brand-assets"
 import "./admin-theme.css"
 
 type NavGroup = {
@@ -213,8 +213,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!hydrated || !isLoggedIn || !user || user.role !== "admin") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAF8F8]">
-        <div className="animate-pulse text-[#1345D6]/60">...</div>
+      <div className="min-h-screen flex items-center justify-center bg-mist">
+        <div className="animate-pulse text-primary/60">...</div>
       </div>
     )
   }
@@ -254,31 +254,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     .filter((g) => g.items.length > 0)
 
   const SidebarNav = () => (
-    <div className="flex flex-col h-full bg-gradient-to-b from-[#081A4D] via-[#0B2F8C] to-[#1345D6]">
+    <div className="flex flex-col h-full bg-navy">
       <div className="p-5 pb-4 border-b border-white/10">
-        <Link href="/admin" className="flex items-center gap-3">
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 ring-1 ring-white/20">
-            <Image
-              src={IAGRCP_BRAND.logo.primary}
-              alt="Eng. Loay Essam"
-              width={32}
-              height={32}
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <div className="min-w-0">
-            <span className="font-bold text-base text-white block leading-tight">
-              Eng. Loay Essam
-            </span>
-            <span className="text-[9px] text-white/55 font-medium leading-snug line-clamp-2">
-              {locale === "ar"
-                ? "Your Fav Engineer"
-                : "Your Fav Engineer"}
-            </span>
-            <span className="text-[10px] text-white/40 font-medium mt-0.5 block">
-              {locale === "ar" ? "لوحة الإدارة" : "Admin Panel"}
-            </span>
-          </div>
+        <Link href="/admin" className="block rounded-lg">
+          <BrandMark onDark />
+          <span className="mt-1 block ps-[50px] text-xs font-medium text-white/75">
+            {locale === "ar" ? "لوحة الإدارة" : "Admin Panel"}
+          </span>
         </Link>
       </div>
 
@@ -286,7 +268,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         {filteredNavGroups.map((group, gi) => (
           <div key={group.titleKey}>
             {group.items.length > 1 && (
-              <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-white/35">
+              <p className="px-3 mb-2 text-xs font-semibold text-white/65">
                 {locale === "ar" ? labels[group.titleKey]?.ar : labels[group.titleKey]?.en}
               </p>
             )}
@@ -304,14 +286,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <Link
                       href={item.path}
                       onClick={() => setMobileOpen(false)}
-                      className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-200 ${
+                      className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                         active
-                          ? "bg-white text-[#0B2F8C] shadow-lg shadow-black/20"
+                          ? "bg-white text-primary-hover shadow-lg shadow-black/20"
                           : "text-white/70 hover:bg-white/10 hover:text-white"
                       }`}
                     >
                       <div className={`flex h-8 w-8 items-center justify-center rounded-lg transition-all shrink-0 ${
-                        active ? "bg-[#1345D6]/15" : "bg-white/10 group-hover:bg-white/15"
+                        active ? "bg-primary/15" : "bg-white/10 group-hover:bg-white/15"
                       }`}>
                         <item.icon className="w-4 h-4" />
                       </div>
@@ -319,7 +301,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       {active && (
                         <m.div
                           layoutId="admin-active"
-                          className="ms-auto h-1.5 w-1.5 rounded-full bg-[#1345D6] shrink-0"
+                          className="ms-auto h-1.5 w-1.5 rounded-full bg-primary shrink-0"
                         />
                       )}
                     </Link>
@@ -334,9 +316,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="p-3 border-t border-white/10">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium text-red-400 hover:bg-red-500/10 transition-all"
+          className="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white/85 hover:bg-white/10 transition-all"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/10">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg">
             <LogOut className="w-4 h-4" />
           </div>
           {locale === "ar" ? "تسجيل الخروج" : "Logout"}
@@ -346,7 +328,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   )
 
   return (
-    <div dir={dir} className="admin-theme min-h-screen bg-[#FAF8F8]">
+    <div dir={dir} className="admin-theme min-h-screen bg-mist">
       <aside className="hidden lg:fixed lg:inset-y-0 lg:start-0 lg:flex lg:w-[270px] lg:flex-col z-40 overflow-hidden">
         <SidebarNav />
       </aside>
@@ -363,16 +345,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl hover:bg-primary/5 transition-colors"
+                className="lg:hidden flex items-center justify-center w-11 h-11 rounded-xl hover:bg-primary/5 transition-colors"
               >
-                <Menu className="w-5 h-5 text-[#0B2F8C]" />
+                <Menu className="w-5 h-5 text-primary-hover" />
               </button>
               <div className="admin-search hidden sm:flex items-center gap-2 rounded-xl px-3 py-2 w-[280px] transition-shadow">
-                <Search className="w-4 h-4 text-primary/50" />
+                <Search className="w-4 h-4 text-soft" />
                 <input
                   type="text"
                   placeholder={locale === "ar" ? "بحث..." : "Search..."}
-                  className="bg-transparent text-sm text-[#1A1A1A] placeholder:text-primary/40 outline-none w-full"
+                  className="bg-transparent text-sm text-ink placeholder:text-soft outline-none w-full"
                 />
               </div>
             </div>
@@ -385,12 +367,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 className="gap-1.5 rounded-xl text-primary/70 hover:text-primary hover:bg-primary/5 h-9"
               >
                 <Globe className="w-4 h-4" />
-                <span className="text-xs font-semibold">{locale === "ar" ? "EN" : "عر"}</span>
+                <span className="text-xs font-semibold">{locale === "ar" ? "English" : "العربية"}</span>
               </Button>
 
               <button className="relative flex items-center justify-center w-9 h-9 rounded-xl border border-primary/15 text-primary/60 hover:text-primary hover:border-primary/30 transition-all">
                 <Bell className="w-4 h-4" />
-                <span className="absolute -top-1 -end-1 h-4 w-4 rounded-full bg-primary text-[10px] font-bold text-white flex items-center justify-center">3</span>
               </button>
 
               <div className="relative">
@@ -401,10 +382,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   <div className="relative h-7 w-7 overflow-hidden rounded-lg">
                     <Image src={user?.avatar || "/user-avatar.png"} alt="" fill sizes="28px" className="object-cover" />
                   </div>
-                  <span className="hidden sm:block text-xs font-semibold text-[#0F172A] max-w-[80px] truncate">
+                  <span className="hidden sm:block text-xs font-semibold text-ink max-w-[80px] truncate">
                     {safeStr(user?.name, "Admin")}
                   </span>
-                  <ChevronDown className="w-3 h-3 text-[#94A3B8]" />
+                  <ChevronDown className="w-3 h-3 text-soft" />
                 </button>
                 <AnimatePresence>
                   {profileOpen && (
@@ -412,7 +393,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 8 }}
-                      className="absolute end-0 top-full mt-2 w-48 bg-white rounded-xl shadow-lg border border-[#E2E8F0]/60 py-1 z-50"
+                      className="absolute end-0 top-full mt-2 w-48 bg-white rounded-xl shadow-lg border border-line/60 py-1 z-50"
                     >
                       <button
                         onClick={handleLogout}

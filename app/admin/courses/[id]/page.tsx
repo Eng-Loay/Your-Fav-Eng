@@ -158,8 +158,8 @@ export default function CourseAnalyticsPage() {
             label: "معدل الإتمام",
             value: `${stats.completionRate}%`,
             icon: Award,
-            color: "text-violet-600",
-            bg: "bg-violet-50",
+            color: "text-primary",
+            bg: "bg-primary/5",
           },
           {
             label: "عدد الدروس",
@@ -204,7 +204,7 @@ export default function CourseAnalyticsPage() {
                     transition={{ delay: idx * 0.1, duration: 0.5 }}
                     className="h-full bg-gradient-to-l from-primary to-primary/80 rounded-full flex items-center justify-end px-2"
                   >
-                    <span className="text-[10px] font-bold text-white">${item.revenue}</span>
+                    <span className="text-xs font-bold text-white">${item.revenue}</span>
                   </m.div>
                 </div>
               </div>
@@ -226,14 +226,14 @@ export default function CourseAnalyticsPage() {
               const heightPct = (item.students / maxStudents) * 100
               return (
                 <div key={idx} className="flex-1 flex flex-col items-center gap-1.5">
-                  <span className="text-[10px] font-bold text-slate-600">{item.students}</span>
+                  <span className="text-xs font-bold text-slate-600">{item.students}</span>
                   <m.div
                     initial={{ height: 0 }}
                     animate={{ height: `${heightPct}%` }}
                     transition={{ delay: idx * 0.1, duration: 0.5 }}
-                    className="w-full bg-gradient-to-t from-violet-500 to-violet-400 rounded-t-lg min-h-[8px]"
+                    className="w-full bg-primary rounded-t-lg min-h-[8px]"
                   />
-                  <span className="text-[10px] text-slate-400">{(item.monthAr || item.month).slice(0, 3)}</span>
+                  <span className="text-xs text-slate-400">{(item.monthAr || item.month).slice(0, 3)}</span>
                 </div>
               )
             })}
@@ -266,7 +266,7 @@ export default function CourseAnalyticsPage() {
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <Users className="w-4 h-4 text-primary" />
             الطلاب المسجلين
-            <Badge variant="secondary" className="text-[10px]">
+            <Badge variant="secondary" className="text-xs">
               {stats.students}
             </Badge>
           </h3>
@@ -284,7 +284,7 @@ export default function CourseAnalyticsPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="text-[11px] text-slate-400 uppercase tracking-wider border-b border-slate-100">
+              <tr className="text-xs text-slate-400 uppercase tracking-wider border-b border-slate-100">
                 <th className="text-start px-5 py-3 font-semibold">الطالب</th>
                 <th className="text-start px-3 py-3 font-semibold">البريد</th>
                 <th className="text-start px-3 py-3 font-semibold">التقدم</th>
@@ -299,7 +299,7 @@ export default function CourseAnalyticsPage() {
                 >
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-violet-500 flex items-center justify-center text-white text-xs font-bold">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-primary flex items-center justify-center text-white text-xs font-bold">
                         {student.name.charAt(0)}
                       </div>
                       <span className="text-sm font-medium text-slate-900">{student.name}</span>

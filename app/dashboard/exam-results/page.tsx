@@ -51,10 +51,10 @@ export default function ExamResultsPage() {
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div>
-          <h2 className="text-2xl font-extrabold text-[#0F172A]">
+          <h2 className="text-2xl font-extrabold text-ink">
             {t("dashboard.examResults")}
           </h2>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {isAr ? `نتائج ${list.length} امتحان` : `${list.length} exam result(s)`}
           </p>
         </div>
@@ -97,7 +97,7 @@ export default function ExamResultsPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className={`text-2xl font-bold mb-2 ${passed ? "text-emerald-700" : "text-[#0F172A]"}`}
+              className={`text-2xl font-bold mb-2 ${passed ? "text-emerald-700" : "text-ink"}`}
             >
               {passed
                 ? (isAr ? "مبروك! نجحت في الامتحان 🎉" : "Congratulations! You passed! 🎉")
@@ -115,7 +115,7 @@ export default function ExamResultsPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-sm text-[#64748B] mb-4"
+              className="text-sm text-soft mb-4"
             >
               {passed
                 ? (isAr ? "لقد حصلت على الشهادة بنجاح." : "You've earned your certificate.")
@@ -129,7 +129,7 @@ export default function ExamResultsPage() {
               >
                 <Link
                   href="/dashboard/certificates"
-                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3 bg-gradient-to-r from-primary to-primary/90 text-white font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105"
+                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3 bg-primary text-white font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105"
                 >
                   <Award className="w-5 h-5" />
                   {isAr ? "مشاهدة الشهادة" : "View Certificate"}
@@ -144,10 +144,10 @@ export default function ExamResultsPage() {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center"
+          className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center"
         >
-          <ClipboardList className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-sm font-medium text-[#64748B]">
+          <ClipboardList className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-sm font-medium text-soft">
             {isAr ? "لا توجد نتائج امتحانات بعد. أدِ امتحاناً شاملاً أولاً." : "No exam results yet. Take a comprehensive exam first."}
           </p>
           <Link href="/dashboard/comprehensive-exams">
@@ -169,13 +169,13 @@ export default function ExamResultsPage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm hover:shadow-md transition-shadow"
+                className="rounded-2xl border border-line bg-white p-5 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-bold text-[#0F172A]">{safeStr(examTitle)}</h3>
-                    <p className="text-xs text-[#64748B] mt-0.5">{safeStr(courseTitle)}</p>
-                    <p className="text-xs text-[#94A3B8] mt-1">{date}</p>
+                    <h3 className="font-bold text-ink">{safeStr(examTitle)}</h3>
+                    <p className="text-xs text-soft mt-0.5">{safeStr(courseTitle)}</p>
+                    <p className="text-xs text-soft mt-1">{date}</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <span className={`flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${r.passed ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
@@ -184,7 +184,7 @@ export default function ExamResultsPage() {
                     </span>
                     <span className="text-lg font-bold text-primary">{r.score?.toFixed(0)}%</span>
                     {r.attempts > 1 && (
-                      <span className="text-xs text-[#94A3B8]">({r.attempts} {isAr ? "محاولات" : "attempts"})</span>
+                      <span className="text-xs text-soft">({r.attempts} {isAr ? "محاولات" : "attempts"})</span>
                     )}
                   </div>
                 </div>

@@ -48,10 +48,10 @@ function Countdown({ target, locale = "ar" }: { target: Date; locale?: string })
     <div className="flex items-center gap-1.5">
       {[diff.d, diff.h, diff.m, diff.s].map((v, i) => (
         <div key={i} className="flex flex-col items-center min-w-[2.5rem]">
-          <span className="text-lg font-bold tabular-nums text-[#0F172A] bg-[#F1F5F9] rounded-lg px-2 py-1">
+          <span className="text-lg font-bold tabular-nums text-ink bg-tint rounded-lg px-2 py-1">
             {String(v).padStart(2, "0")}
           </span>
-          <span className="text-[10px] text-[#94A3B8] uppercase">
+          <span className="text-xs text-soft uppercase">
             {labels[i]}
           </span>
         </div>
@@ -90,10 +90,10 @@ export default function LiveSessionsPage() {
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div>
-          <h2 className="text-2xl font-extrabold text-[#0F172A]">
+          <h2 className="text-2xl font-extrabold text-ink">
             {locale === "ar" ? "الحصص اللايف" : "Live Sessions"}
           </h2>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {locale === "ar"
               ? `${sessions.length} حصة مباشرة قادمة`
               : `${sessions.length} upcoming live sessions`}
@@ -104,19 +104,19 @@ export default function LiveSessionsPage() {
       {loading ? (
         <div className="flex flex-col items-center justify-center py-20">
           <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-[#94A3B8] mt-3">{locale === "ar" ? "جاري التحميل..." : "Loading..."}</p>
+          <p className="text-sm text-soft mt-3">{locale === "ar" ? "جاري التحميل..." : "Loading..."}</p>
         </div>
       ) : sessions.length === 0 ? (
         <m.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center justify-center rounded-2xl border border-[#E2E8F0] bg-white py-20"
+          className="flex flex-col items-center justify-center rounded-2xl border border-line bg-white py-20"
         >
-          <Video className="h-14 w-14 text-[#E2E8F0] mb-4" />
-          <p className="text-base font-medium text-[#64748B]">
+          <Video className="h-14 w-14 text-soft mb-4" />
+          <p className="text-base font-medium text-soft">
             {locale === "ar" ? "لا توجد حصص لايف قادمة" : "No upcoming live sessions"}
           </p>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {locale === "ar"
               ? "سجل في دورات تحتوي على حصص مباشرة لرؤيتها هنا"
               : "Enroll in courses with live sessions to see them here"}
@@ -141,7 +141,7 @@ export default function LiveSessionsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 }}
-                  className="group overflow-hidden rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm hover:shadow-xl hover:border-[#F59E0B]/30 transition-all"
+                  className="group overflow-hidden rounded-2xl border border-line/60 bg-white shadow-sm hover:shadow-xl hover:border-[#F59E0B]/30 transition-all"
                 >
                   <div className="flex flex-col sm:flex-row">
                     <div className="relative w-full sm:w-40 h-32 sm:h-auto shrink-0 bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center">
@@ -153,26 +153,26 @@ export default function LiveSessionsPage() {
                     </div>
                     <div className="flex-1 p-5 space-y-4">
                       <div>
-                        <h3 className="font-bold text-[#0F172A] line-clamp-2">{s.title}</h3>
-                        <p className="text-sm text-[#64748B] mt-0.5">
+                        <h3 className="font-bold text-ink line-clamp-2">{s.title}</h3>
+                        <p className="text-sm text-soft mt-0.5">
                           {courseTitle}
                         </p>
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-[#64748B]">
+                      <div className="flex items-center gap-2 text-sm text-soft">
                         <Calendar className="w-4 h-4" />
                         {target.toLocaleString(locale === "ar" ? "ar-SA" : "en-US", {
                           dateStyle: "medium",
                           timeStyle: "short",
                         })}
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0]">
+                      <div className="flex items-center justify-between pt-2 border-t border-line">
                         <Countdown target={target} locale={locale} />
                         <button
                           onClick={() => handleJoinClick(s)}
                           className={`rounded-xl gap-2 inline-flex items-center justify-center px-4 py-2 text-sm font-semibold transition-all ${
                             canJoin
                               ? "bg-primary hover:bg-primary-hover text-white cursor-pointer"
-                              : "bg-[#F1F5F9] text-[#94A3B8] cursor-pointer hover:bg-[#E2E8F0]"
+                              : "bg-tint text-soft cursor-pointer hover:bg-line"
                           }`}
                         >
                           <ExternalLink className="w-4 h-4" />

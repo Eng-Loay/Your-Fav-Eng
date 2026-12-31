@@ -14,7 +14,7 @@ const activityIcons: Record<string, { color: string }> = {
   lesson_complete: { color: "bg-primary/10 text-primary" },
   exam_result: { color: "bg-[#F59E0B]/10 text-[#F59E0B]" },
   assignment: { color: "bg-primary/10 text-primary" },
-  achievement: { color: "bg-[#EC4899]/10 text-[#EC4899]" },
+  achievement: { color: "bg-primary/10 text-primary" },
 }
 
 function formatTimeAgo(date: Date | string) {
@@ -57,7 +57,7 @@ export default function ParentDashboardPage() {
   }, [childrenData])
 
   const statsLabels = [
-    { key: "children", labelEn: "Children", labelAr: "الأبناء", icon: Users, color: "from-[#EC4899] to-[#F472B6]" },
+    { key: "children", labelEn: "Children", labelAr: "الأبناء", icon: Users, color: "from-primary to-primary" },
     { key: "avgGrade", labelEn: "Average Grade", labelAr: "متوسط الدرجات", icon: BarChart3, color: "from-primary to-primary/90" },
     { key: "attendance", labelEn: "Attendance Rate", labelAr: "نسبة الحضور", icon: Calendar, color: "from-[#059669] to-[#10B981]" },
     { key: "courses", labelEn: "Courses Enrolled", labelAr: "الدورات المسجلة", icon: BookOpen, color: "from-[#F59E0B] to-[#FBBF24]" },
@@ -133,7 +133,7 @@ export default function ParentDashboardPage() {
       <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#EC4899] to-[#F472B6] p-6 sm:p-8 text-white"
+        className="relative overflow-hidden rounded-2xl bg-primary p-6 sm:p-8 text-white"
       >
         <div className="pointer-events-none absolute -top-10 -end-10 h-40 w-40 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-8 -start-8 h-32 w-32 rounded-full bg-white/10" />
@@ -152,9 +152,9 @@ export default function ParentDashboardPage() {
               onChange={(e) => setSelectedChild(Number(e.target.value))}
               className="appearance-none bg-white/20 backdrop-blur-sm text-white border border-white/30 rounded-xl px-4 pe-10 py-2.5 text-sm font-semibold focus:outline-none cursor-pointer"
             >
-              <option value={-1} className="text-[#0F172A]">{locale === "ar" ? "جميع الأبناء" : "All Children"}</option>
+              <option value={-1} className="text-ink">{locale === "ar" ? "جميع الأبناء" : "All Children"}</option>
               {children.map((child, i) => (
-                <option key={child.id} value={i} className="text-[#0F172A]">
+                <option key={child.id} value={i} className="text-ink">
                   {safeStr(locale === "ar" ? child.nameAr : child.name)}
                 </option>
               ))}
@@ -171,13 +171,13 @@ export default function ParentDashboardPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm hover:shadow-md transition-shadow"
+            className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm hover:shadow-md transition-shadow"
           >
             <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${stat.color} mb-3`}>
               <stat.icon className="w-5 h-5 text-white" />
             </div>
-            <p className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? stat.valueAr : stat.valueEn}</p>
-            <p className="text-xs text-[#64748B] mt-1">{locale === "ar" ? stat.labelAr : stat.labelEn}</p>
+            <p className="text-2xl font-bold text-ink">{locale === "ar" ? stat.valueAr : stat.valueEn}</p>
+            <p className="text-xs text-soft mt-1">{locale === "ar" ? stat.labelAr : stat.labelEn}</p>
           </m.div>
         ))}
       </div>
@@ -187,36 +187,36 @@ export default function ParentDashboardPage() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm"
+          className="bg-white rounded-2xl border border-line/60 shadow-sm"
         >
-          <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-            <h3 className="font-bold text-[#0F172A]">{locale === "ar" ? "النشاط الأخير" : "Recent Activity"}</h3>
-            <Link href="/parent-dashboard/progress" className="text-xs text-[#EC4899] font-semibold hover:underline flex items-center gap-1">
+          <div className="flex items-center justify-between p-5 border-b border-line/60">
+            <h3 className="font-bold text-ink">{locale === "ar" ? "النشاط الأخير" : "Recent Activity"}</h3>
+            <Link href="/parent-dashboard/progress" className="text-xs text-primary font-semibold hover:underline flex items-center gap-1">
               {locale === "ar" ? "عرض الكل" : "View All"}
               {isRTL ? <ChevronLeft className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />}
             </Link>
           </div>
           <div className="p-4 space-y-3">
             {recentActivity.map((activity, i) => {
-              const config = activityIcons[activity.type] || { color: "bg-[#64748B]/10 text-[#64748B]" }
+              const config = activityIcons[activity.type] || { color: "bg-soft/10 text-soft" }
               return (
                 <m.div
                   key={i}
                   initial={{ opacity: 0, x: isRTL ? 10 : -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 + i * 0.05 }}
-                  className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8FAFC] transition-colors"
+                  className="flex items-center gap-3 p-3 rounded-xl hover:bg-mist transition-colors"
                 >
                   <div className={`flex-shrink-0 h-9 w-9 rounded-full flex items-center justify-center ${config.color}`}>
                     <span className="text-xs font-bold">{(locale === "ar" ? activity.childAr : activity.childEn).charAt(0)}</span>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-[#0F172A] truncate">
-                      <span className="text-[#EC4899]">{locale === "ar" ? activity.childAr : activity.childEn}</span>
+                    <p className="text-sm font-semibold text-ink truncate">
+                      <span className="text-primary">{locale === "ar" ? activity.childAr : activity.childEn}</span>
                       {" — "}
                       {locale === "ar" ? activity.activityAr : activity.activityEn}
                     </p>
-                    <p className="text-xs text-[#94A3B8]">{locale === "ar" ? activity.timeAr : activity.time}</p>
+                    <p className="text-xs text-soft">{locale === "ar" ? activity.timeAr : activity.time}</p>
                   </div>
                 </m.div>
               )
@@ -228,10 +228,10 @@ export default function ParentDashboardPage() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm"
+          className="bg-white rounded-2xl border border-line/60 shadow-sm"
         >
-          <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-            <h3 className="font-bold text-[#0F172A]">{locale === "ar" ? "الأحداث القادمة" : "Upcoming Events"}</h3>
+          <div className="flex items-center justify-between p-5 border-b border-line/60">
+            <h3 className="font-bold text-ink">{locale === "ar" ? "الأحداث القادمة" : "Upcoming Events"}</h3>
           </div>
           <div className="p-4 space-y-3">
             {upcomingEvents.map((event, i) => (
@@ -240,15 +240,15 @@ export default function ParentDashboardPage() {
                 initial={{ opacity: 0, x: isRTL ? -10 : 10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 + i * 0.05 }}
-                className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8FAFC] transition-colors"
+                className="flex items-center gap-3 p-3 rounded-xl hover:bg-mist transition-colors"
               >
-                <div className="flex-shrink-0 h-12 w-12 rounded-xl bg-[#EC4899]/10 flex flex-col items-center justify-center">
-                  <Calendar className="w-4 h-4 text-[#EC4899]" />
+                <div className="flex-shrink-0 h-12 w-12 rounded-xl bg-primary/10 flex flex-col items-center justify-center">
+                  <Calendar className="w-4 h-4 text-primary" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#0F172A]">{locale === "ar" ? event.titleAr : event.titleEn}</p>
-                  <p className="text-xs text-[#64748B]">{locale === "ar" ? event.dateAr : event.dateEn}</p>
-                  <p className="text-xs text-[#EC4899]">{locale === "ar" ? event.childAr : event.childEn}</p>
+                  <p className="text-sm font-semibold text-ink">{locale === "ar" ? event.titleAr : event.titleEn}</p>
+                  <p className="text-xs text-soft">{locale === "ar" ? event.dateAr : event.dateEn}</p>
+                  <p className="text-xs text-primary">{locale === "ar" ? event.childAr : event.childEn}</p>
                 </div>
               </m.div>
             ))}

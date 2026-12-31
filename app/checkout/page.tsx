@@ -134,7 +134,7 @@ export default function CheckoutPage() {
             instructorAr: toStringOrName(c.instructorAr) || toStringOrName(c.instructor) || "",
             instructorEn: toStringOrName(c.instructorEn) || toStringOrName(c.instructor) || "",
             instructorAvatar: (c.instructorAvatar as string) || "/user-avatar.png",
-            rating: Number(c.averageRating ?? c.rating ?? 4.5),
+            rating: Number(c.averageRating ?? c.rating ?? 0),
             students: Number(c.totalStudents ?? c.students ?? 0),
             price: i.calculatedPrice ?? Number(c.discountPrice ?? c.price ?? 0),
             originalPrice: Number(c.price ?? 0),
@@ -292,8 +292,8 @@ export default function CheckoutPage() {
     { value: "fawry", labelAr: "فوري", labelEn: "Fawry", icon: Banknote, color: "from-[#F59E0B] to-[#F97316]", description: locale === "ar" ? "ادفع من أقرب فرع" : "Pay at nearest branch", enabled: pm.tap },
     { value: "vodafone-cash", labelAr: "فودافون كاش", labelEn: "Vodafone Cash", icon: Smartphone, color: "from-[#DC2626] to-[#EF4444]", description: locale === "ar" ? "من محفظتك الإلكترونية" : "From your e-wallet", enabled: pm.tap },
     { value: "bank-transfer", labelAr: "تحويل بنكي", labelEn: "Bank Transfer", icon: Building2, color: "from-[#059669] to-[#10B981]", description: locale === "ar" ? "تحويل مباشر" : "Direct transfer", enabled: false },
-    { value: "admin-approval", labelAr: "طلب موافقة الأدمن", labelEn: "Admin Approval", icon: Send, color: "from-[#8B5CF6] to-[#A78BFA]", description: locale === "ar" ? "إرسال طلب للموافقة" : "Submit request for approval", enabled: pm.adminApproval },
-    { value: "coupon", labelAr: "الشراء بكوبون", labelEn: "Pay with Coupon", icon: Tag, color: "from-[#EC4899] to-[#F472B6]", description: locale === "ar" ? "أدخل كود الكوبون" : "Enter coupon code", enabled: pm.coupon },
+    { value: "admin-approval", labelAr: "طلب موافقة الأدمن", labelEn: "Admin Approval", icon: Send, color: "from-primary to-primary", description: locale === "ar" ? "إرسال طلب للموافقة" : "Submit request for approval", enabled: pm.adminApproval },
+    { value: "coupon", labelAr: "الشراء بكوبون", labelEn: "Pay with Coupon", icon: Tag, color: "from-primary to-primary", description: locale === "ar" ? "أدخل كود الكوبون" : "Enter coupon code", enabled: pm.coupon },
   ]
   const paymentMethods = allPaymentMethods.filter((m) => m.enabled !== false)
 
@@ -369,10 +369,10 @@ export default function CheckoutPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Step indicator */}
                   <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-white/50 overflow-x-auto pb-2">
-                    <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-white text-[10px] sm:text-xs font-bold text-black">1</span>
+                    <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs sm:text-xs font-bold text-black">1</span>
                     <span className="font-medium text-white truncate">{t("checkout.personalInfo")}</span>
                     <div className="h-px flex-1 min-w-[12px] bg-white/20" />
-                    <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-white text-[10px] sm:text-xs font-bold text-black">2</span>
+                    <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs sm:text-xs font-bold text-black">2</span>
                     <span className="font-medium text-white truncate">{t("checkout.paymentMethod")}</span>
                   </div>
 
@@ -608,7 +608,7 @@ export default function CheckoutPage() {
                           transition={{ duration: 0.3 }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-6 rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/5 p-4">
+                          <div className="mt-6 rounded-xl border border-primary/40 bg-primary/5 p-4">
                             <p className="text-sm text-white/60">
                               {locale === "ar"
                                 ? "سيتم إرسال طلبك للأدمن للموافقة. ستتلقى إشعاراً عند الموافقة."
@@ -739,7 +739,7 @@ export default function CheckoutPage() {
                                   <p className="text-xs font-bold text-white">
                                     {locale === "ar" ? "طريقة الدفع" : "Payment Method"}
                                   </p>
-                                  <p className="text-[10px] text-white/50">
+                                  <p className="text-xs text-white/50">
                                     {locale === "ar" ? method.labelAr : method.labelEn}
                                   </p>
                                 </div>

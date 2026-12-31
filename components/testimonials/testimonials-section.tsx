@@ -219,7 +219,7 @@ export function TestimonialsSection() {
               onClick={() => {
                 isRtl ? scrollNext() : scrollPrev()
               }}
-              className="rounded-full w-10 h-10 border-gray-200 hover:border-medex-red/30 hover:bg-red-50 hover:text-medex-red text-gray-400 bg-white transition-colors"
+              className="rounded-full w-10 h-10 border-gray-200 hover:border-medex-red/30 hover:bg-tint hover:text-medex-red text-gray-400 bg-white transition-colors"
               aria-label="Previous"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -246,7 +246,7 @@ export function TestimonialsSection() {
               onClick={() => {
                 isRtl ? scrollPrev() : scrollNext()
               }}
-              className="rounded-full w-10 h-10 border-gray-200 hover:border-medex-red/30 hover:bg-red-50 hover:text-medex-red text-gray-400 bg-white transition-colors"
+              className="rounded-full w-10 h-10 border-gray-200 hover:border-medex-red/30 hover:bg-tint hover:text-medex-red text-gray-400 bg-white transition-colors"
               aria-label="Next"
             >
               <ChevronRight className="w-5 h-5" />

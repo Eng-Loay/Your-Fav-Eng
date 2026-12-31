@@ -30,7 +30,7 @@ export function MarketingTrustStats() {
                 {s.value}
                 <span className="text-2xl">{s.suffix}</span>
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-mds-on-surface-variant">
+              <div className="text-xs font-bold uppercase tracking-[0.2em] text-mds-on-surface-variant">
                 {t(`marketing.${s.labelKey}`)}
               </div>
             </m.div>

@@ -10,7 +10,6 @@ import {
   ShoppingCart,
   Menu,
   X,
-  Sparkles,
   LogOut,
   User,
   BookOpen,
@@ -19,7 +18,6 @@ import {
   ChevronLeft,
   ShoppingBag,
   Tag,
-  Phone,
   Globe,
   Users,
   Search,
@@ -27,6 +25,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n"
 import { useStore } from "@/lib/store"
+import { BrandMark } from "@/components/brand/brand-mark"
 import { cn, safeStr, getDashboardPath, getMyCoursesPath, getNavDashboardLabelKey, isLearnerRole } from "@/lib/utils"
 import { getApiBase, fetchWithTimeout, isBackendMarkedDown } from "@/lib/api"
 import { useMarketingSurface } from "@/components/providers/MarketingSurfaceProvider"
@@ -40,6 +39,8 @@ export function Navbar() {
   const router = useRouter()
   const pathname = usePathname()
   const isMds = useMarketingSurface()
+  /** The home page opens on the blue field, so its bar is blue too. */
+  const onBlue = isMds && pathname === "/"
   const [mdsSearch, setMdsSearch] = useState("")
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -134,10 +135,10 @@ export function Navbar() {
     const active =
       href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
     return cn(
-      "text-sm font-medium tracking-tight transition-colors border-b-2 pb-1",
-      active
-        ? "border-red-600 font-bold text-red-600 dark:border-red-500 dark:text-red-500"
-        : "border-transparent text-slate-600 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400"
+      "border-b-2 py-2 text-[15px] font-medium transition-colors",
+      onBlue
+        ? active ? "border-sun font-bold text-white" : "border-transparent text-white/85 hover:text-white"
+        : active ? "border-primary font-bold text-primary" : "border-transparent text-soft hover:text-primary"
     )
   }
 
@@ -152,7 +153,6 @@ export function Navbar() {
     { href: "/", label: t("nav.home") },
     { href: "/about", label: t("nav.aboutUs") },
     { href: "/courses", label: t("nav.courses") },
-    { href: "/statistics", label: t("nav.statistics") },
     { href: "/services", label: t("nav.services") },
     { href: "/news", label: t("nav.news") },
     { href: "/contact", label: t("nav.contact") },
@@ -165,117 +165,27 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Bar */}
-      {isMds && (
-      <div className="hidden lg:block bg-mds-primary text-white text-xs">
-        <div className="mx-auto max-w-screen-2xl px-8 flex items-center justify-between h-9">
-          <div className="flex items-center gap-4">
-            <a href={`tel:${branding.contactPhone}`} className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
-              <Phone className="w-3 h-3" />
-              {branding.contactPhone}
-            </a>
-            <span className="text-white/40">|</span>
-            <a href={`mailto:${branding.contactEmail}`} className="hover:text-white/80 transition-colors">
-              {branding.contactEmail}
-            </a>
-          </div>
-          <div className="flex items-center gap-3">
-            {branding.socialLinkedin && (
-              <>
-                <span className="text-white/40">|</span>
-                <a href={branding.socialLinkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors">
-                  LinkedIn
-                </a>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-      )}
-      {!isMds && (
-      <div className="hidden lg:block bg-medex-red text-white text-xs">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-9">
-          <div className="flex items-center gap-4">
-            <a href={`tel:${branding.contactPhone}`} className="flex items-center gap-1.5 hover:text-white/80 transition-colors">
-              <Phone className="w-3 h-3" />
-              {branding.contactPhone}
-            </a>
-            <span className="text-white/40">|</span>
-            <a href={`mailto:${branding.contactEmail}`} className="hover:text-white/80 transition-colors">
-              {branding.contactEmail}
-            </a>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-white/70">{locale === "ar" ? "حلول طب الأسنان الرائدة في مصر والشرق الأوسط" : "Leading Dental Solutions in Egypt & Middle East"}</span>
-            <span className="text-white/40">|</span>
-            <button
-              onClick={() => setLocale(locale === "ar" ? "en" : "ar")}
-              className="flex items-center gap-1.5 hover:text-white/80 transition-colors font-medium"
-            >
-              <Globe className="w-3 h-3" />
-              {locale === "ar" ? "English" : "العربية"}
-            </button>
-          </div>
-        </div>
-      </div>
-      )}
-
       <m.header
         dir={dir}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
         className={cn(
           "sticky top-0 inset-x-0 z-50 transition-all duration-500",
-          isMds
-            ? "mds-glass-nav border-b border-slate-200/60 bg-white/80 shadow-sm backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"
-            : isScrolled
-              ? "border-b border-gray-200/60 bg-white/95 shadow-sm backdrop-blur-xl"
-              : "border-b border-gray-100 bg-white"
+          onBlue ? "bg-primary" : "border-b border-line bg-white",
+          isScrolled && "shadow-[0_6px_20px_-12px_rgba(11,30,91,0.45)]"
         )}
       >
         <div
           className={cn(
-            isMds ? "mx-auto max-w-screen-2xl px-4 sm:px-8" : "container mx-auto px-4 sm:px-6 lg:px-8"
+            isMds ? "mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" : "container mx-auto px-4 sm:px-6 lg:px-8"
           )}
         >
           <nav
             className={cn(
               "flex items-center justify-between",
-              isMds ? "min-h-[64px] py-3 lg:py-4" : "h-[68px] lg:h-[76px]"
+              isMds ? "h-16 lg:h-[72px]" : "h-[68px] lg:h-[76px]"
             )}
           >
-            <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-2.5 group">
-              <div className={cn("relative shrink-0 overflow-hidden rounded-xl ring-1 ring-slate-200/80 dark:ring-slate-700", isMds ? "h-9 w-9 sm:h-10 sm:w-10" : "h-11 w-11")}>
-                <Image
-                  src={branding.logo}
-                  alt={branding.platformName}
-                  fill
-                  className="object-contain"
-                  sizes="40px"
-                />
-              </div>
-              <div className={cn("min-w-0", isMds ? "block" : "hidden sm:block")}>
-                {isMds ? (
-                  <>
-                    <span className="block text-sm font-bold tracking-tight text-mds-primary sm:text-base lg:hidden">
-                      {branding.platformName}
-                    </span>
-                    <span className="hidden max-w-[220px] truncate text-base font-bold tracking-tight text-mds-primary lg:block xl:max-w-none xl:whitespace-normal xl:text-lg">
-                      {branding.platformName}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                <span className="text-xl font-bold tracking-tight block leading-tight text-medex-dark font-medex">
-                  {branding.platformName}
-                </span>
-                <span className="text-[10px] font-medium text-medex-red uppercase tracking-[0.15em]">
-                  {locale === "ar" ? "تعليم · علامة رقمية · سوشيال" : "Education · Branding · Social"}
-                </span>
-                  </>
-                )}
-              </div>
+            <Link href="/" className="min-w-0 shrink rounded-lg">
+              <BrandMark onDark={onBlue} />
             </Link>
 
             {isMds ? (
@@ -337,7 +247,7 @@ export function Navbar() {
                                         key={sub.id}
                                         href={`/courses?category=${encodeURIComponent(sub.slug)}`}
                                         onClick={() => setCategoriesOpen(false)}
-                                        className="flex items-center gap-2 px-4 py-2.5 ms-4 text-sm font-medium text-gray-500 hover:bg-red-50 hover:text-medex-red transition-colors"
+                                        className="flex items-center gap-2 px-4 py-2.5 ms-4 text-sm font-medium text-gray-500 hover:bg-tint hover:text-medex-red transition-colors"
                                       >
                                         <ChevronLeft className="w-3 h-3 text-gray-300" />
                                         {sub.nameEn || sub.name}
@@ -348,7 +258,7 @@ export function Navbar() {
                                   <Link
                                     href={`/courses?category=${encodeURIComponent(cat.slug)}`}
                                     onClick={() => setCategoriesOpen(false)}
-                                    className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-500 hover:bg-red-50 hover:text-medex-red transition-colors"
+                                    className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-500 hover:bg-tint hover:text-medex-red transition-colors"
                                   >
                                     <Tag className="w-3.5 h-3.5 text-gray-300" />
                                     {cat.nameEn || cat.name}
@@ -394,7 +304,8 @@ export function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setLocale(locale === "ar" ? "en" : "ar")}
-                className="flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 transition-all hover:border-medex-red/30 hover:bg-red-50 hover:text-medex-red"
+                className={cn("flex h-11 w-11 items-center justify-center rounded-xl transition-colors", onBlue ? "text-white hover:bg-white/10" : "text-soft hover:bg-tint hover:text-primary")}
+                aria-label={locale === "ar" ? "English" : "العربية"}
                 title={locale === "ar" ? "English" : "العربية"}
               >
                 <Globe className="w-[18px] h-[18px]" />
@@ -403,7 +314,7 @@ export function Navbar() {
                 <m.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 transition-all hover:border-medex-red/30 hover:bg-red-50 hover:text-medex-red"
+                  className="relative flex items-center justify-center w-10 h-10 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 transition-all hover:border-medex-red/30 hover:bg-tint hover:text-medex-red"
                 >
                   <ShoppingCart className="w-[18px] h-[18px]" />
                   {mounted && cartCount > 0 && (
@@ -425,7 +336,7 @@ export function Navbar() {
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setIsProfileOpen(!isProfileOpen)}
-                      className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-gray-50 px-3 py-1.5 transition-all hover:border-medex-red/30 hover:bg-red-50"
+                      className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-gray-50 px-3 py-1.5 transition-all hover:border-medex-red/30 hover:bg-tint"
                     >
                       <div className="relative h-8 w-8 overflow-hidden rounded-lg ring-2 ring-medex-red/20">
                         <Image src={user.avatar} alt={safeStr(user.name)} fill className="object-cover" />
@@ -451,7 +362,7 @@ export function Navbar() {
                             <Link
                               href={hydrated ? getDashboardPath(user?.role) : "/dashboard"}
                               onClick={() => setIsProfileOpen(false)}
-                              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-medex-red transition-colors"
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-tint hover:text-medex-red transition-colors"
                             >
                               {isLearnerRole(user?.role) ? (
                                 <BookOpen className="w-4 h-4" />
@@ -463,7 +374,7 @@ export function Navbar() {
                             <Link
                               href={hydrated ? getMyCoursesPath(user?.role) : "/dashboard/courses"}
                               onClick={() => setIsProfileOpen(false)}
-                              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-medex-red transition-colors"
+                              className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-tint hover:text-medex-red transition-colors"
                             >
                               <User className="w-4 h-4" />
                               {t("nav.myCourses")}
@@ -484,48 +395,34 @@ export function Navbar() {
                   </div>
                 ) : (
                   <>
-                    <Link href="/login">
-                      <Button variant="ghost" size="sm" className="hidden rounded-xl text-gray-500 hover:text-medex-red hover:bg-red-50 font-medium px-3 h-10 xl:inline-flex">
-                        {t("nav.login")}
-                      </Button>
+                    <Link
+                      href="/login"
+                      className={cn("flex h-11 items-center rounded-xl px-4 text-[15px] font-semibold transition-colors", onBlue ? "text-white hover:bg-white/10" : "text-ink hover:bg-tint")}
+                    >
+                      {t("nav.login")}
                     </Link>
-                    <Link href="/register">
-                      <m.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                        <Button size="sm" className="relative overflow-hidden rounded-xl bg-mds-primary text-white shadow-lg shadow-mds-primary/20 hover:opacity-90 transition-all font-semibold px-4 xl:px-6 h-10 gap-2">
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span className="hidden xl:inline">{t("nav.register")}</span>
-                          <span className="xl:hidden">Join</span>
-                          <m.div
-                            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
-                            animate={{ x: ["-100%", "200%"] }}
-                            transition={{ duration: 3, repeat: Infinity, repeatDelay: 5, ease: "easeInOut" }}
-                          />
-                        </Button>
-                      </m.div>
+                    <Link
+                      href="/register"
+                      className={cn("flex h-11 items-center rounded-xl px-5 text-[15px] font-bold transition-colors", onBlue ? "bg-white text-primary hover:bg-tint" : "bg-primary text-white hover:bg-primary-hover")}
+                    >
+                      {t("nav.register")}
                     </Link>
                   </>
                 )}
               </div>
-              {isMds && (
-                <Link
-                  href="/contact"
-                  className="hidden shrink-0 rounded-md bg-mds-primary px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 xl:inline-flex"
-                >
-                  {t("marketing.contactUs")}
-                </Link>
-              )}
             </div>
 
             <div className="flex items-center gap-1.5 lg:hidden">
               <button
                 onClick={() => setLocale(locale === "ar" ? "en" : "ar")}
-                className="flex items-center justify-center w-10 h-10 rounded-xl text-gray-500 hover:text-medex-red hover:bg-red-50 transition-colors"
+                className={cn("flex h-11 w-11 items-center justify-center rounded-xl transition-colors", onBlue ? "text-white hover:bg-white/10" : "text-soft hover:bg-tint hover:text-primary")}
+                aria-label={locale === "ar" ? "English" : "العربية"}
                 title={locale === "ar" ? "English" : "العربية"}
               >
                 <Globe className="w-5 h-5" />
               </button>
               <Link href="/cart" className={cn(isMds && "hidden")}>
-                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl text-gray-500 hover:text-medex-red hover:bg-red-50 transition-colors">
+                <div className="relative flex items-center justify-center w-10 h-10 rounded-xl text-gray-500 hover:text-medex-red hover:bg-tint transition-colors">
                   <ShoppingCart className="w-5 h-5" />
                   {mounted && cartCount > 0 && (
                     <span className="absolute -top-0.5 -end-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-medex-red text-[9px] font-bold text-white">{cartCount}</span>
@@ -542,7 +439,7 @@ export function Navbar() {
               <m.button
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="flex items-center justify-center w-10 h-10 rounded-xl text-medex-dark hover:bg-gray-100 transition-colors"
+                className={cn("flex h-11 w-11 items-center justify-center rounded-xl transition-colors", onBlue ? "text-white hover:bg-white/10" : "text-ink hover:bg-tint")}
                 aria-label="Toggle menu"
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -572,13 +469,8 @@ export function Navbar() {
               )}
             >
               <div className="flex items-center justify-between gap-3 px-4 sm:px-6 h-16 sm:h-20 border-b border-gray-100">
-                <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex min-w-0 items-center gap-2.5">
-                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-xl ring-1 ring-gray-200">
-                    <Image src={branding.logo} alt={branding.platformName} fill className="object-contain" sizes="36px" />
-                  </div>
-                  <span className="truncate font-bold text-base text-mds-primary sm:text-lg">
-                    {branding.platformName}
-                  </span>
+                <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="min-w-0">
+                  <BrandMark />
                 </Link>
                 <m.button whileTap={{ scale: 0.9 }} onClick={() => setIsMobileMenuOpen(false)} className="p-2 rounded-xl text-gray-400 hover:bg-gray-100 transition-colors">
                   <X className="w-5 h-5" />
@@ -618,8 +510,8 @@ export function Navbar() {
                         className={cn(
                           "flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold rounded-xl transition-all",
                           pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
-                            ? "bg-red-50 text-mds-primary"
-                            : "text-medex-dark hover:bg-red-50 hover:text-medex-red"
+                            ? "bg-tint text-mds-primary"
+                            : "text-medex-dark hover:bg-tint hover:text-medex-red"
                         )}
                       >
                         {link.label}
@@ -643,7 +535,7 @@ export function Navbar() {
                                   key={sub.id}
                                   href={`/courses?category=${encodeURIComponent(sub.slug)}`}
                                   onClick={() => setIsMobileMenuOpen(false)}
-                                  className="flex items-center gap-2 px-6 py-2.5 text-[14px] font-medium text-gray-500 rounded-xl hover:bg-red-50 hover:text-medex-red transition-all"
+                                  className="flex items-center gap-2 px-6 py-2.5 text-[14px] font-medium text-gray-500 rounded-xl hover:bg-tint hover:text-medex-red transition-all"
                                 >
                                   <ChevronLeft className="w-3 h-3" />
                                   {sub.nameEn || sub.name}
@@ -654,7 +546,7 @@ export function Navbar() {
                             <Link
                               href={`/courses?category=${encodeURIComponent(cat.slug)}`}
                               onClick={() => setIsMobileMenuOpen(false)}
-                              className="flex items-center gap-3 px-4 py-3 text-[14px] font-medium text-medex-dark rounded-xl hover:bg-red-50 hover:text-medex-red transition-all"
+                              className="flex items-center gap-3 px-4 py-3 text-[14px] font-medium text-medex-dark rounded-xl hover:bg-tint hover:text-medex-red transition-all"
                             >
                               <Tag className="w-4 h-4 text-gray-300" />
                               {cat.nameEn || cat.name}
@@ -666,21 +558,21 @@ export function Navbar() {
                   )}
                   {!isMds && (
                   <m.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.16 }}>
-                    <Link href="/store" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-red-50 hover:text-medex-red transition-all">
+                    <Link href="/store" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-tint hover:text-medex-red transition-all">
                       {t("nav.store")}
                     </Link>
                   </m.div>
                   )}
                   {!isMds && instructorsEnabled && (
                     <m.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.18 }}>
-                      <Link href="/instructors" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-red-50 hover:text-medex-red transition-all">
+                      <Link href="/instructors" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-tint hover:text-medex-red transition-all">
                         {t("nav.instructors")}
                       </Link>
                     </m.div>
                   )}
                   {!isMds && (
                   <m.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.19 }}>
-                    <Link href="/community" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-red-50 hover:text-medex-red transition-all">
+                    <Link href="/community" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-tint hover:text-medex-red transition-all">
                       <Users className="w-5 h-5 text-gray-400" />
                       {t("nav.community")}
                     </Link>
@@ -689,7 +581,7 @@ export function Navbar() {
                   
                   {!isMds && (
                   <m.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-                    <Link href="/cart" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-red-50 hover:text-medex-red transition-all">
+                    <Link href="/cart" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-tint hover:text-medex-red transition-all">
                       <ShoppingCart className="w-5 h-5 text-gray-400" />
                       {t("nav.cart")}
                       {mounted && cartCount > 0 && <span className="ms-auto flex h-6 w-6 items-center justify-center rounded-full bg-medex-red text-xs font-bold text-white">{cartCount}</span>}
@@ -698,7 +590,7 @@ export function Navbar() {
                   )}
                   {isLoggedIn && (
                     <m.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 }}>
-                      <Link href={hydrated ? getDashboardPath(user?.role) : "/dashboard"} onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-red-50 hover:text-medex-red transition-all">
+                      <Link href={hydrated ? getDashboardPath(user?.role) : "/dashboard"} onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3.5 text-[15px] font-semibold text-medex-dark rounded-xl hover:bg-tint hover:text-medex-red transition-all">
                         {isLearnerRole(user?.role) ? (
                           <BookOpen className="w-5 h-5 text-gray-400" />
                         ) : (
@@ -725,8 +617,7 @@ export function Navbar() {
                       </Button>
                     </Link>
                     <Link href="/register" onClick={() => setIsMobileMenuOpen(false)} className="block">
-                      <Button className="w-full justify-center h-12 rounded-xl bg-medex-red text-white shadow-lg shadow-red-500/20 font-semibold gap-2 hover:bg-medex-red-dark">
-                        <Sparkles className="w-4 h-4" />
+                      <Button className="w-full justify-center h-12 rounded-xl bg-medex-red text-white shadow-lg shadow-primary/20 font-semibold gap-2 hover:bg-medex-red-dark">
                         {t("nav.register")}
                       </Button>
                     </Link>

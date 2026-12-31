@@ -1,8 +1,5 @@
 /* Scoped blue theme for admin dashboard content */
 .admin-theme {
-  --color-primary: #1345d6;
-  --color-primary-hover: #0b2f8c;
-  --color-primary-rgb: 19, 69, 214;
   --primary: 225 80% 46%;
   --primary-foreground: 0 0% 100%;
   --ring: 225 80% 46%;
@@ -14,12 +11,12 @@
 }
 
 .admin-theme .admin-header {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom-color: rgba(19, 69, 214, 0.1);
+  background: #ffffff;
+  border-bottom-color: #dce2f0;
 }
 
 .admin-theme .admin-search {
-  background: #e8eefa;
+  background: #edf2ff;
 }
 
 .admin-theme .admin-search:focus-within {

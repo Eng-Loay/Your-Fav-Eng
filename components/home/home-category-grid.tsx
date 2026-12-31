@@ -27,7 +27,7 @@ const categoryGroups: CategoryGroup[] = [
     id: "macros",
     title: "Macros Implants",
     origin: "Turkey",
-    color: "from-blue-500 to-indigo-600",
+    color: "from-blue-500 to-primary",
     items: ["Implant Fixtures", "Abutments", "Healing Caps", "Impression Copings", "Surgical Tools"],
     href: "/store",
   },
@@ -43,7 +43,7 @@ const categoryGroups: CategoryGroup[] = [
     id: "mctbio",
     title: "MCTBIO Mplant",
     origin: "Korea",
-    color: "from-violet-500 to-purple-600",
+    color: "from-primary to-primary",
     items: ["Implant Fixtures", "Titanium Abutments", "Healing Caps", "Digital Dentistry", "Multi-Unit"],
     href: "/store",
   },
@@ -130,7 +130,7 @@ export function HomeCategoryGrid() {
         >
           <Link
             href="/store"
-            className="inline-flex items-center gap-2 rounded-xl bg-medex-red px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-500/20 transition hover:bg-medex-red-dark"
+            className="inline-flex items-center gap-2 rounded-xl bg-medex-red px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:bg-medex-red-dark"
           >
             {isAr ? "عرض جميع المنتجات" : "View All Products"}
             <ArrowRight className="h-4 w-4" />

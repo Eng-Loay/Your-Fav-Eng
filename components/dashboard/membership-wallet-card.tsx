@@ -60,7 +60,7 @@ export function MembershipWalletCard({
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-[#081A4D] via-[#0B2F8C] to-[#1345D6] p-5 text-white shadow-lg">
+    <div className="relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-navy via-primary-hover to-primary p-5 text-white shadow-lg">
       <div className="pointer-events-none absolute -end-8 -top-8 h-32 w-32 rounded-full bg-white/5" />
       <div className="pointer-events-none absolute -bottom-10 -start-6 h-28 w-28 rounded-full bg-white/5" />
 
@@ -70,7 +70,7 @@ export function MembershipWalletCard({
             <Wallet className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-white/55">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/55">
               {isAr ? "عضوية" : "Membership"}
             </p>
             <p className="text-xs font-semibold text-white/80">{mem.package?.level || (isAr ? "عضو" : "Member")}</p>
@@ -100,7 +100,7 @@ export function MembershipWalletCard({
               size="sm"
               onClick={handleDownload}
               disabled={downloading === mem.membershipNo}
-              className="gap-2 bg-white text-[#0B2F8C] hover:bg-white/90"
+              className="gap-2 bg-white text-primary-hover hover:bg-white/90"
             >
               {downloading === mem.membershipNo ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

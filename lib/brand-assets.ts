@@ -71,7 +71,7 @@ export function isPortraitPosterAsset(src: string): boolean {
   return (
     src.includes("/brand/diploma/") ||
     src.includes("/brand/certificates/") ||
-    /cover\.png|closing\.png|membership-template|certificate-template/i.test(src)
+    /poster-|cover\.png|closing\.png|membership-template|certificate-template/i.test(src)
   )
 }
 

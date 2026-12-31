@@ -31,6 +31,7 @@ import {
   GraduationCap,
   Layers,
 } from "lucide-react"
+import { BrandMark } from "@/components/brand/brand-mark"
 import { useI18n } from "@/lib/i18n"
 import { useStore } from "@/lib/store"
 import { safeStr, getDashboardPath } from "@/lib/utils"
@@ -83,9 +84,6 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
     ? sidebarItemsBase
     : sidebarItemsBase.filter((i) => i.key !== "messages" && i.key !== "communities")
 
-  const { data: statsData } = useApi(() => api.getTeacherDashboardStats())
-  const stats = statsData as any
-
   useEffect(() => {
     if (!hydrated) return
     if (!isLoggedIn || !user) {
@@ -115,8 +113,8 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
 
   if (!hydrated || !isLoggedIn || !user || user.role !== "teacher") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
-        <div className="animate-pulse text-[#64748B]">...</div>
+      <div className="min-h-screen flex items-center justify-center bg-mist">
+        <div className="animate-pulse text-soft">...</div>
       </div>
     )
   }
@@ -133,93 +131,36 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
-      <div className="p-5 pb-4">
-        <Link href="/" className="flex items-center gap-3 group">
-          <m.div
-            whileHover={{ scale: 1.05 }}
-            className="relative w-10 h-10 overflow-hidden rounded-2xl shadow-lg shadow-[#8B5CF6]/15 ring-1 ring-black/5"
-          >
-            <Image src="/le-logo.png" alt="Eng. Loay Essam" fill className="object-contain bg-white p-1" sizes="40px" />
-          </m.div>
-          <span className="font-extrabold text-lg text-[#0F172A] tracking-tight">
-            {locale === "ar" ? "المهندس لؤي عصام" : "Eng. Loay Essam"}
-          </span>
-        </Link>
-      </div>
-
-      <div className="mx-4 mb-4 rounded-2xl bg-gradient-to-br from-[#8B5CF6]/5 to-[#7C3AED]/5 border border-[#8B5CF6]/10 p-4">
-        <div className="flex items-center gap-3">
-          <div className="relative h-12 w-12 overflow-hidden rounded-xl ring-2 ring-[#8B5CF6]/20">
-            <Image src={user?.avatar || "/user-avatar.png"} alt={safeStr(user?.name)} fill className="object-cover" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-bold text-sm text-[#0F172A] truncate">
-              {safeStr(user?.name, locale === "ar" ? "المعلم" : "Teacher")}
-            </p>
-            <div className="flex items-center gap-1.5 mt-0.5">
-              <GraduationCap className="w-3 h-3 text-[#8B5CF6]" />
-              <span className="text-xs text-[#8B5CF6] font-semibold">
-                {locale === "ar" ? "معلم" : "Teacher"}
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="rounded-lg bg-white/80 p-2 text-center">
-            <p className="text-sm font-extrabold text-[#0F172A]">{Number(stats?.totalCourses ?? stats?.totalClasses ?? 0) || 0}</p>
-            <p className="text-[10px] text-[#94A3B8]">{locale === "ar" ? "دورات" : "Courses"}</p>
-          </div>
-          <div className="rounded-lg bg-white/80 p-2 text-center">
-            <p className="text-sm font-extrabold text-[#0F172A]">{Number(stats?.totalStudents ?? 0) || 0}</p>
-            <p className="text-[10px] text-[#94A3B8]">{locale === "ar" ? "طلاب" : "Students"}</p>
-          </div>
-        </div>
+      <div className="px-5 pb-6 pt-5">
+        <Link href="/" className="block rounded-lg"><BrandMark onDark /></Link>
       </div>
 
       <nav className="flex-1 px-3 space-y-0.5 overflow-y-auto">
-        {sidebarItems.map((item, i) => {
+        {sidebarItems.map((item) => {
           const active = isActive(item.path)
           return (
-            <m.div
+            <Link
               key={item.key}
-              initial={{ opacity: 0, x: isRTL ? 20 : -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: i * 0.05 + 0.1 }}
+              href={item.path}
+              onClick={() => setSidebarOpen(false)}
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-[44px] items-center gap-3 rounded-xl px-4 text-[15px] transition-colors ${
+                active ? "bg-white font-bold text-primary" : "font-medium text-white/85 hover:bg-white/10 hover:text-white"
+              }`}
             >
-              <Link
-                href={item.path}
-                onClick={() => setSidebarOpen(false)}
-                className={`group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                  active
-                    ? "bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/25"
-                    : "text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
-                }`}
-              >
-                <div
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg transition-all ${
-                    active ? "bg-white/20" : "bg-[#F1F5F9] group-hover:bg-white"
-                  }`}
-                >
-                  <item.icon className={`w-4 h-4 ${active ? "text-white" : "text-[#94A3B8] group-hover:text-[#8B5CF6]"}`} />
-                </div>
-                {locale === "ar" ? item.labelAr : item.labelEn}
-                {active && (
-                  <m.div layoutId="teacher-active-indicator" className="ms-auto h-2 w-2 rounded-full bg-white" />
-                )}
-              </Link>
-            </m.div>
+              <item.icon className="h-5 w-5 shrink-0" />
+              {locale === "ar" ? item.labelAr : item.labelEn}
+            </Link>
           )
         })}
       </nav>
 
-      <div className="px-3 pb-4 border-t border-[#E2E8F0] pt-3">
+      <div className="border-t border-white/20 px-3 py-3">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-red-500 hover:bg-red-50 transition-all"
+          className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-4 text-[15px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50">
-            <LogOut className="w-4 h-4" />
-          </div>
+          <LogOut className="h-5 w-5" />
           {locale === "ar" ? "تسجيل الخروج" : "Logout"}
         </button>
       </div>
@@ -227,8 +168,8 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
   )
 
   return (
-    <div dir={dir} className="min-h-screen bg-[#F8FAFC]">
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-[280px] lg:flex-col bg-white border-e border-[#E2E8F0]/60 z-40">
+    <div dir={dir} className="min-h-screen bg-mist">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-[280px] lg:flex-col bg-primary z-40">
         <SidebarContent />
       </aside>
 
@@ -239,7 +180,7 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 bg-navy/50 z-[55] lg:hidden"
               onClick={() => setSidebarOpen(false)}
             />
             <m.aside
@@ -247,7 +188,7 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
               animate={{ x: 0 }}
               exit={{ x: isRTL ? 300 : -300 }}
               transition={{ type: "spring", damping: 25, stiffness: 250 }}
-              className="fixed inset-y-0 w-[280px] bg-white z-50 lg:hidden shadow-2xl"
+              className="fixed inset-y-0 w-[280px] bg-primary z-[60] lg:hidden"
               style={{ [isRTL ? "right" : "left"]: 0 }}
             >
               <SidebarContent />
@@ -257,24 +198,24 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
       </AnimatePresence>
 
       <div className="lg:ms-[280px]">
-        <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-2xl border-b border-[#E2E8F0]/60">
-          <div className="flex items-center justify-between px-6 h-[72px]">
+        <header className="sticky top-0 z-30 border-b border-line bg-white">
+          <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:h-[72px]">
             <div className="flex items-center gap-4">
               <m.button
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setSidebarOpen(true)}
-                className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl hover:bg-[#F1F5F9] transition-colors"
+                className="lg:hidden flex items-center justify-center w-11 h-11 rounded-xl hover:bg-tint transition-colors"
               >
-                <Menu className="w-5 h-5 text-[#0F172A]" />
+                <Menu className="w-5 h-5 text-ink" />
               </m.button>
-              <div className="hidden sm:flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-4 py-2.5 w-[320px]">
-                <Search className="w-4 h-4 text-[#94A3B8]" />
+              <div className="hidden sm:flex items-center gap-2 bg-tint rounded-xl px-4 py-2.5 w-[320px]">
+                <Search className="w-4 h-4 text-soft" />
                 <input
                   type="text"
                   placeholder={locale === "ar" ? "بحث في الدورات والطلاب..." : "Search courses, students..."}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-transparent text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none flex-1"
+                  className="bg-transparent text-sm text-ink placeholder:text-soft outline-none flex-1"
                 />
               </div>
             </div>
@@ -282,25 +223,24 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
               <m.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative flex items-center justify-center w-10 h-10 rounded-xl border border-[#E2E8F0]/60 bg-[#F8FAFC]/60 text-[#64748B] hover:border-[#8B5CF6]/20 hover:bg-white hover:text-[#8B5CF6] transition-all"
+                className="relative flex items-center justify-center w-10 h-10 rounded-xl border border-line/60 bg-mist/60 text-soft hover:border-primary/20 hover:bg-white hover:text-primary transition-all"
               >
                 <Bell className="w-[18px] h-[18px]" />
-                <span className="absolute -top-1 -end-1 h-4 w-4 rounded-full bg-[#8B5CF6] text-[9px] text-white font-bold flex items-center justify-center">3</span>
               </m.button>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setLocale(locale === "ar" ? "en" : "ar")}
-                className="gap-2 rounded-xl text-[#64748B] hover:text-[#8B5CF6] hover:bg-[#8B5CF6]/5"
+                className="gap-2 rounded-xl text-soft hover:text-primary hover:bg-primary/5"
               >
                 <Globe className="w-4 h-4" />
-                {locale === "ar" ? "EN" : "عر"}
+                {locale === "ar" ? "English" : "العربية"}
               </Button>
-              <div className="hidden sm:flex items-center gap-2.5 ms-2 rounded-xl border border-[#E2E8F0]/60 bg-[#F8FAFC]/60 px-3 py-1.5">
+              <div className="hidden sm:flex items-center gap-2.5 ms-2 rounded-xl border border-line/60 bg-mist/60 px-3 py-1.5">
                 <div className="relative h-8 w-8 overflow-hidden rounded-lg">
                   <Image src={user?.avatar || "/user-avatar.png"} alt="" fill className="object-cover" />
                 </div>
-                <span className="text-sm font-semibold text-[#0F172A] max-w-[100px] truncate">{safeStr(user?.name)}</span>
+                <span className="text-sm font-semibold text-ink max-w-[100px] truncate">{safeStr(user?.name)}</span>
               </div>
             </div>
           </div>
@@ -316,11 +256,9 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="mx-4 w-full max-w-lg"
+                className="w-[calc(100%-2rem)] max-w-lg"
               >
                 <div className="relative overflow-hidden rounded-3xl border border-white/80 bg-white p-8 shadow-2xl shadow-black/5">
-                  <div className="pointer-events-none absolute -top-20 -end-20 h-40 w-40 rounded-full bg-amber-500/5 blur-[60px]" />
-                  <div className="pointer-events-none absolute -bottom-20 -start-20 h-40 w-40 rounded-full bg-violet-500/5 blur-[60px]" />
                   
                   <div className="relative z-10">
                     <div className="flex justify-center mb-6">
@@ -368,8 +306,8 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
                       <p className="text-xs font-bold text-slate-900 mb-2">
                         {locale === "ar" ? "تواصل مع الدعم" : "Contact Support"}
                       </p>
-                      <a
-                        href={`mailto:${supportInfo.support_email || "support@platform.com"}`}
+                      {supportInfo.support_email && <a
+                        href={`mailto:${supportInfo.support_email}`}
                         className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-3.5 transition-all hover:border-blue-200 hover:bg-blue-50/50 group"
                       >
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 group-hover:bg-blue-200 transition-colors">
@@ -377,10 +315,10 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
                         </div>
                         <div>
                           <p className="text-xs text-slate-400">{locale === "ar" ? "البريد الإلكتروني" : "Email"}</p>
-                          <p className="text-sm font-semibold text-slate-700">{supportInfo.support_email || "support@platform.com"}</p>
+                          <p className="text-sm font-semibold text-slate-700">{supportInfo.support_email}</p>
                         </div>
-                      </a>
-                      <a
+                      </a>}
+                      {supportInfo.support_phone && <a
                         href={`tel:${supportInfo.support_phone || ""}`}
                         className="flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-3.5 transition-all hover:border-green-200 hover:bg-green-50/50 group"
                       >
@@ -389,19 +327,19 @@ export default function TeacherDashboardLayout({ children }: { children: React.R
                         </div>
                         <div>
                           <p className="text-xs text-slate-400">{locale === "ar" ? "رقم الهاتف" : "Phone"}</p>
-                          <p className="text-sm font-semibold text-slate-700" dir="ltr">{supportInfo.support_phone || "+1 (555) 000-0000"}</p>
+                          <p className="text-sm font-semibold text-slate-700" dir="ltr">{supportInfo.support_phone}</p>
                         </div>
-                      </a>
+                      </a>}
                     </div>
 
-                    <div className="mt-6 flex gap-3">
+                    <div className="mt-6 flex flex-col sm:flex-row gap-3">
                       <Link href="/" className="flex-1">
                         <Button variant="outline" className="w-full rounded-xl h-11 text-sm font-semibold">
                           {locale === "ar" ? "العودة للصفحة الرئيسية" : "Back to Home"}
                         </Button>
                       </Link>
-                      <a href={`mailto:${supportInfo.support_email || "support@platform.com"}`} className="flex-1">
-                        <Button className="w-full rounded-xl h-11 text-sm font-semibold bg-[#8B5CF6] hover:bg-[#7C3AED] gap-2">
+                      <a href={supportInfo.support_email ? `mailto:${supportInfo.support_email}` : "/contact"} className="flex-1">
+                        <Button className="w-full rounded-xl h-11 text-sm font-semibold bg-primary hover:bg-primary-hover gap-2">
                           <MessageCircle className="h-4 w-4" />
                           {locale === "ar" ? "تواصل معنا" : "Contact Us"}
                         </Button>

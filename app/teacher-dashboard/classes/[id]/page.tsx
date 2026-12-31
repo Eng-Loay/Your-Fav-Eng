@@ -74,7 +74,7 @@ export default function TeacherClassDetailPage() {
   if (loading || !cls) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#059669]" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     )
   }
@@ -84,31 +84,31 @@ export default function TeacherClassDetailPage() {
       <div>
         <Link
           href="/teacher-dashboard/classes"
-          className="inline-flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#0F172A] mb-2 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm text-soft hover:text-ink mb-2 transition-colors"
         >
           <BackIcon className="w-4 h-4" />
           {locale === "ar" ? "العودة للصفوف" : "Back to Classes"}
         </Link>
-        <h1 className="text-2xl font-bold text-[#0F172A]">{cls.name}</h1>
-        {cls.subject && <p className="text-sm text-[#64748B] mt-1">{cls.subject}</p>}
+        <h1 className="text-2xl font-bold text-ink">{cls.name}</h1>
+        {cls.subject && <p className="text-sm text-soft mt-1">{cls.subject}</p>}
         {cls.course && (
-          <p className="text-sm text-[#059669] font-medium mt-1">
+          <p className="text-sm text-primary font-medium mt-1">
             {locale === "ar" ? "الكورس: " : "Course: "}
             {locale === "ar" && cls.course.titleAr ? cls.course.titleAr : cls.course.title}
           </p>
         )}
       </div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-[#0F172A] flex items-center gap-2">
+          <h2 className="text-lg font-bold text-ink flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-500" />
             {locale === "ar" ? "الترتيب العام" : "Leaderboard"}
           </h2>
           <Button
             size="sm"
             onClick={() => setShowAddStudent(true)}
-            className="bg-[#059669] hover:bg-[#047857] text-white rounded-xl gap-1.5"
+            className="bg-primary hover:bg-primary-hover text-white rounded-xl gap-1.5"
           >
             <UserPlus className="w-4 h-4" />
             {locale === "ar" ? "إضافة طالب" : "Add Student"}
@@ -117,33 +117,33 @@ export default function TeacherClassDetailPage() {
 
         {students.length === 0 ? (
           <div className="py-12 text-center">
-            <Users className="w-10 h-10 text-[#94A3B8] mx-auto mb-3" />
-            <p className="text-sm text-[#64748B]">{locale === "ar" ? "لا يوجد طلاب في هذا الصف بعد" : "No students in this class yet"}</p>
+            <Users className="w-10 h-10 text-soft mx-auto mb-3" />
+            <p className="text-sm text-soft">{locale === "ar" ? "لا يوجد طلاب في هذا الصف بعد" : "No students in this class yet"}</p>
           </div>
         ) : (
           <div className="space-y-2">
             {students.map((s, idx) => (
               <div
                 key={s.studentId}
-                className={`flex items-center justify-between rounded-xl px-4 py-3 ${idx === 0 ? "bg-amber-50" : "bg-[#F8FAFC]"}`}
+                className={`flex items-center justify-between rounded-xl px-4 py-3 ${idx === 0 ? "bg-amber-50" : "bg-mist"}`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-[#64748B] border border-[#E2E8F0]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-soft border border-line">
                     {idx + 1}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-[#0F172A]">{s.student?.name ?? "—"}</p>
-                    <p className="text-xs text-[#94A3B8]">{s.student?.email ?? ""}</p>
+                    <p className="text-sm font-semibold text-ink">{s.student?.name ?? "—"}</p>
+                    <p className="text-xs text-soft">{s.student?.email ?? ""}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-bold text-[#059669]">
+                  <span className="text-sm font-bold text-primary">
                     {s.totalPoints} {locale === "ar" ? "نقطة" : "pts"}
                   </span>
                   <button
                     onClick={() => handleRemove(s.studentId)}
                     disabled={removing === s.studentId}
-                    className="p-1.5 rounded-lg hover:bg-red-50 text-[#94A3B8] hover:text-red-500"
+                    className="p-1.5 rounded-lg hover:bg-red-50 text-soft hover:text-red-500"
                   >
                     {removing === s.studentId ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -162,22 +162,22 @@ export default function TeacherClassDetailPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 max-h-[80vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-[#0F172A]">{locale === "ar" ? "إضافة طالب للصف" : "Add Student to Class"}</h3>
-              <button onClick={() => setShowAddStudent(false)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9]">
-                <X className="w-4 h-4 text-[#94A3B8]" />
+              <h3 className="font-bold text-ink">{locale === "ar" ? "إضافة طالب للصف" : "Add Student to Class"}</h3>
+              <button onClick={() => setShowAddStudent(false)} className="p-1.5 rounded-lg hover:bg-tint">
+                <X className="w-4 h-4 text-soft" />
               </button>
             </div>
             {availableToAdd.length === 0 ? (
-              <p className="text-sm text-[#64748B] py-6 text-center">
+              <p className="text-sm text-soft py-6 text-center">
                 {locale === "ar" ? "لا يوجد طلاب معينين لك حاليًا لإضافتهم" : "No assigned students available to add"}
               </p>
             ) : (
               <div className="space-y-2">
                 {availableToAdd.map((s: any) => (
-                  <div key={s.id} className="flex items-center justify-between rounded-xl bg-[#F8FAFC] px-3 py-2.5">
+                  <div key={s.id} className="flex items-center justify-between rounded-xl bg-mist px-3 py-2.5">
                     <div>
-                      <p className="text-sm font-medium text-[#0F172A]">{s.name}</p>
-                      <p className="text-xs text-[#94A3B8]">{s.email}</p>
+                      <p className="text-sm font-medium text-ink">{s.name}</p>
+                      <p className="text-xs text-soft">{s.email}</p>
                     </div>
                     <Button
                       size="sm"

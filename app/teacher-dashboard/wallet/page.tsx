@@ -95,10 +95,10 @@ export default function TeacherWalletPage() {
     <div dir={dir} className="space-y-6">
       <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="text-2xl font-extrabold text-ink">
             {locale === "ar" ? "المحفظة" : "Wallet"}
           </h1>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {locale === "ar" ? "إدارة رصيدك وطلبات السحب" : "Manage your balance and withdrawal requests"}
           </p>
         </div>
@@ -107,7 +107,7 @@ export default function TeacherWalletPage() {
           whileTap={{ scale: 0.95 }}
           onClick={() => setShowRequestModal(true)}
           disabled={(wallet?.availableBalance ?? 0) <= 0}
-          className="flex items-center gap-2 rounded-xl bg-[#8B5CF6] text-white px-5 py-3 text-sm font-bold shadow-lg shadow-[#8B5CF6]/25 hover:bg-[#7C3AED] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 rounded-xl bg-primary text-white px-5 py-3 text-sm font-bold shadow-lg shadow-primary/25 hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Send className="w-4 h-4" />
           {locale === "ar" ? "طلب سحب" : "Request Withdrawal"}
@@ -116,93 +116,93 @@ export default function TeacherWalletPage() {
 
       {/* Wallet Cards */}
       <m.div variants={stagger} initial="hidden" animate="show" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
+        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-line/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
           <div className="flex items-center justify-between mb-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#8B5CF6] shadow-md">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary shadow-md">
               <Wallet className="w-5 h-5 text-white" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-[#0F172A]">{formatCurrency(wallet?.availableBalance ?? 0)}</p>
-          <p className="text-xs text-[#94A3B8] mt-1 font-medium">{locale === "ar" ? "الرصيد المتاح" : "Available Balance"}</p>
+          <p className="text-3xl font-extrabold text-ink">{formatCurrency(wallet?.availableBalance ?? 0)}</p>
+          <p className="text-xs text-soft mt-1 font-medium">{locale === "ar" ? "الرصيد المتاح" : "Available Balance"}</p>
         </m.div>
 
-        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
+        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-line/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
           <div className="flex items-center justify-between mb-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-400 shadow-md">
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-[#0F172A]">{formatCurrency(wallet?.totalEarnings ?? 0)}</p>
-          <p className="text-xs text-[#94A3B8] mt-1 font-medium">{locale === "ar" ? "إجمالي الأرباح" : "Total Earnings"}</p>
+          <p className="text-3xl font-extrabold text-ink">{formatCurrency(wallet?.totalEarnings ?? 0)}</p>
+          <p className="text-xs text-soft mt-1 font-medium">{locale === "ar" ? "إجمالي الأرباح" : "Total Earnings"}</p>
         </m.div>
 
-        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
+        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-line/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
           <div className="flex items-center justify-between mb-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-400 shadow-md">
               <ArrowDownCircle className="w-5 h-5 text-white" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-[#0F172A]">{formatCurrency(wallet?.totalPaid ?? 0)}</p>
-          <p className="text-xs text-[#94A3B8] mt-1 font-medium">{locale === "ar" ? "إجمالي المسحوب" : "Total Withdrawn"}</p>
+          <p className="text-3xl font-extrabold text-ink">{formatCurrency(wallet?.totalPaid ?? 0)}</p>
+          <p className="text-xs text-soft mt-1 font-medium">{locale === "ar" ? "إجمالي المسحوب" : "Total Withdrawn"}</p>
         </m.div>
 
-        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
+        <m.div variants={fadeUp} whileHover={{ y: -4, transition: { duration: 0.2 } }} className="rounded-2xl border border-line/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all">
           <div className="flex items-center justify-between mb-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-400 shadow-md">
               <Clock className="w-5 h-5 text-white" />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-[#0F172A]">{formatCurrency(wallet?.totalPending ?? 0)}</p>
-          <p className="text-xs text-[#94A3B8] mt-1 font-medium">{locale === "ar" ? "قيد الانتظار" : "Pending"}</p>
+          <p className="text-3xl font-extrabold text-ink">{formatCurrency(wallet?.totalPending ?? 0)}</p>
+          <p className="text-xs text-soft mt-1 font-medium">{locale === "ar" ? "قيد الانتظار" : "Pending"}</p>
         </m.div>
       </m.div>
 
       {/* Revenue Share Info */}
-      <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="rounded-2xl border border-[#E2E8F0]/60 bg-gradient-to-br from-[#8B5CF6]/5 to-[#7C3AED]/5 p-5 shadow-sm">
+      <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="rounded-2xl border border-line/60 bg-gradient-to-br from-primary/5 to-primary/5 p-5 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6]/10">
-            <DollarSign className="w-5 h-5 text-[#8B5CF6]" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+            <DollarSign className="w-5 h-5 text-primary" />
           </div>
           <div className="flex-1">
-            <p className="text-sm font-bold text-[#0F172A]">{locale === "ar" ? "حصة الإيرادات والعمولة" : "Revenue Share & Commission"}</p>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-sm font-bold text-ink">{locale === "ar" ? "حصة الإيرادات والعمولة" : "Revenue Share & Commission"}</p>
+            <p className="text-xs text-soft">
               {locale === "ar"
                 ? `حصتك: ${wallet?.revenueSharePercent ?? 70}% • عمولة المنصة: ${wallet?.commissionDetail ?? `${100 - (wallet?.revenueSharePercent ?? 70)}%`}`
                 : `Your share: ${wallet?.revenueSharePercent ?? 70}% • Platform fee: ${wallet?.commissionDetail ?? `${100 - (wallet?.revenueSharePercent ?? 70)}%`}`}
             </p>
           </div>
-          <span className="text-lg font-bold text-[#8B5CF6]">{wallet?.revenueSharePercent ?? 70}%</span>
+          <span className="text-lg font-bold text-primary">{wallet?.revenueSharePercent ?? 70}%</span>
         </div>
         {wallet?.payoutMethod && (
-          <div className="mt-3 flex items-center gap-2 text-xs text-[#64748B]">
+          <div className="mt-3 flex items-center gap-2 text-xs text-soft">
             <span className="font-semibold">{locale === "ar" ? "وسيلة السحب:" : "Withdrawal method:"}</span>
-            <span className="px-2 py-0.5 rounded-md bg-white border border-[#E2E8F0]">
+            <span className="px-2 py-0.5 rounded-md bg-white border border-line">
               {locale === "ar" ? (methodLabels[wallet.payoutMethod]?.ar ?? wallet.payoutMethod) : (methodLabels[wallet.payoutMethod]?.en ?? wallet.payoutMethod)}
             </span>
-            {wallet.payoutEmail && <span className="text-[#94A3B8]">({wallet.payoutEmail})</span>}
+            {wallet.payoutEmail && <span className="text-soft">({wallet.payoutEmail})</span>}
           </div>
         )}
       </m.div>
 
       {/* Payout History */}
-      <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm overflow-hidden">
+      <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="rounded-2xl border border-line/60 bg-white shadow-sm overflow-hidden">
         <div className="p-6 pb-0">
-          <h3 className="text-lg font-bold text-[#0F172A]">{locale === "ar" ? "سجل طلبات السحب" : "Withdrawal History"}</h3>
+          <h3 className="text-lg font-bold text-ink">{locale === "ar" ? "سجل طلبات السحب" : "Withdrawal History"}</h3>
         </div>
         <div className="overflow-x-auto p-6 pt-4">
           {payoutsRaw.length === 0 ? (
             <div className="text-center py-12">
-              <Wallet className="w-12 h-12 text-[#E2E8F0] mx-auto mb-3" />
-              <p className="text-sm text-[#94A3B8]">{locale === "ar" ? "لا توجد طلبات سحب بعد" : "No withdrawal requests yet"}</p>
+              <Wallet className="w-12 h-12 text-soft mx-auto mb-3" />
+              <p className="text-sm text-soft">{locale === "ar" ? "لا توجد طلبات سحب بعد" : "No withdrawal requests yet"}</p>
             </div>
           ) : (
             <table className="w-full">
               <thead>
-                <tr className="border-b border-[#E2E8F0]/60">
-                  <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">{locale === "ar" ? "التاريخ" : "Date"}</th>
-                  <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">{locale === "ar" ? "المبلغ" : "Amount"}</th>
-                  <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden sm:table-cell">{locale === "ar" ? "الوسيلة" : "Method"}</th>
-                  <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">{locale === "ar" ? "الحالة" : "Status"}</th>
+                <tr className="border-b border-line/60">
+                  <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "التاريخ" : "Date"}</th>
+                  <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "المبلغ" : "Amount"}</th>
+                  <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider hidden sm:table-cell">{locale === "ar" ? "الوسيلة" : "Method"}</th>
+                  <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider">{locale === "ar" ? "الحالة" : "Status"}</th>
                 </tr>
               </thead>
               <tbody>
@@ -210,14 +210,14 @@ export default function TeacherWalletPage() {
                   const sc = statusConfig(p.status)
                   const method = p.method ?? "—"
                   return (
-                    <m.tr key={p.id ?? i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.05 * i }} className="border-b border-[#E2E8F0]/40">
-                      <td className="py-3.5 text-sm text-[#64748B]">{formatDate(p.requestedAt ?? p.createdAt, locale)}</td>
-                      <td className="py-3.5 text-sm font-bold text-[#0F172A]">{formatCurrency(p.netAmount ?? p.amount ?? 0)}</td>
-                      <td className="py-3.5 text-sm text-[#64748B] hidden sm:table-cell">
+                    <m.tr key={p.id ?? i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.05 * i }} className="border-b border-line/40">
+                      <td className="py-3.5 text-sm text-soft">{formatDate(p.requestedAt ?? p.createdAt, locale)}</td>
+                      <td className="py-3.5 text-sm font-bold text-ink">{formatCurrency(p.netAmount ?? p.amount ?? 0)}</td>
+                      <td className="py-3.5 text-sm text-soft hidden sm:table-cell">
                         {locale === "ar" ? (methodLabels[method]?.ar ?? method) : (methodLabels[method]?.en ?? method)}
                       </td>
                       <td className="py-3.5">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${sc.color}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold ${sc.color}`}>
                           <sc.icon className="w-3 h-3" />
                           {locale === "ar" ? sc.labelAr : sc.labelEn}
                         </span>
@@ -240,13 +240,13 @@ export default function TeacherWalletPage() {
             className="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-bold text-[#0F172A] mb-1">{locale === "ar" ? "طلب سحب رصيد" : "Request Withdrawal"}</h3>
-            <p className="text-xs text-[#94A3B8] mb-6">
+            <h3 className="text-lg font-bold text-ink mb-1">{locale === "ar" ? "طلب سحب رصيد" : "Request Withdrawal"}</h3>
+            <p className="text-xs text-soft mb-6">
               {locale === "ar" ? `الرصيد المتاح: ${formatCurrency(wallet?.availableBalance ?? 0)}` : `Available: ${formatCurrency(wallet?.availableBalance ?? 0)}`}
             </p>
 
             <div className="mb-4">
-              <label className="block text-xs font-semibold text-[#64748B] mb-2">
+              <label className="block text-xs font-semibold text-soft mb-2">
                 {locale === "ar" ? "المبلغ المطلوب" : "Withdrawal Amount"}
               </label>
               <input
@@ -257,13 +257,13 @@ export default function TeacherWalletPage() {
                 value={requestAmount}
                 onChange={e => setRequestAmount(e.target.value)}
                 placeholder={locale === "ar" ? "اتركه فارغ لسحب الكل" : "Leave empty to withdraw all"}
-                className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#8B5CF6]/40"
+                className="w-full border border-line rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/40"
               />
             </div>
 
             {wallet?.payoutMethod && (
-              <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]/60 p-3 mb-4">
-                <p className="text-xs text-[#64748B]">
+              <div className="rounded-xl bg-mist border border-line/60 p-3 mb-4">
+                <p className="text-xs text-soft">
                   <span className="font-semibold">{locale === "ar" ? "سيتم التحويل إلى:" : "Will be transferred to:"}</span>{" "}
                   {locale === "ar" ? (methodLabels[wallet.payoutMethod]?.ar ?? wallet.payoutMethod) : (methodLabels[wallet.payoutMethod]?.en ?? wallet.payoutMethod)}
                   {wallet.payoutEmail && ` — ${wallet.payoutEmail}`}
@@ -290,14 +290,14 @@ export default function TeacherWalletPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowRequestModal(false)}
-                className="flex-1 rounded-xl border border-[#E2E8F0] px-4 py-3 text-sm font-semibold text-[#64748B] hover:bg-[#F8FAFC] transition-colors"
+                className="flex-1 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-soft hover:bg-mist transition-colors"
               >
                 {locale === "ar" ? "إلغاء" : "Cancel"}
               </button>
               <button
                 onClick={handleRequestPayout}
                 disabled={requesting || !wallet?.payoutMethod}
-                className="flex-1 rounded-xl bg-[#8B5CF6] text-white px-4 py-3 text-sm font-bold shadow-lg shadow-[#8B5CF6]/25 hover:bg-[#7C3AED] transition-colors disabled:opacity-50"
+                className="flex-1 rounded-xl bg-primary text-white px-4 py-3 text-sm font-bold shadow-lg shadow-primary/25 hover:bg-primary-hover transition-colors disabled:opacity-50"
               >
                 {requesting ? (locale === "ar" ? "جاري الإرسال..." : "Sending...") : (locale === "ar" ? "تأكيد الطلب" : "Confirm")}
               </button>

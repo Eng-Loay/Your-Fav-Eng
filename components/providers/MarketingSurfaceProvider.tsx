@@ -17,7 +17,7 @@ export function MarketingSurfaceProvider({ children }: { children: React.ReactNo
   return (
     <MarketingSurfaceContext.Provider value={isMarketing}>
       {isMarketing ? (
-        <div className="min-h-screen bg-mds-background text-mds-on-background font-inter antialiased">
+        <div className="min-h-screen bg-mds-background text-mds-on-background">
           {children}
         </div>
       ) : (

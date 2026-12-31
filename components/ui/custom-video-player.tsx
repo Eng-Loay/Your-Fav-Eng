@@ -298,7 +298,7 @@ export default function CustomVideoPlayer({
     <div
       ref={containerRef}
       className={cn(
-        "group relative w-full overflow-hidden bg-[#0a0a0a]",
+        "group relative w-full overflow-hidden bg-navy",
         isFullscreen ? "fixed inset-0 z-[9999]" : "aspect-video",
         className
       )}
@@ -498,7 +498,7 @@ export default function CustomVideoPlayer({
                           initial={{ opacity: 0, y: 10, scale: 0.95 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                          className="absolute bottom-full end-0 mb-2 overflow-hidden rounded-xl border border-white/10 bg-[#1a1a2e]/95 py-1 shadow-2xl backdrop-blur-xl"
+                          className="absolute bottom-full end-0 mb-2 overflow-hidden rounded-xl border border-white/10 bg-navy/95 py-1 shadow-2xl backdrop-blur-xl"
                           onClick={(e) => e.stopPropagation()}
                         >
                           {[0.5, 0.75, 1, 1.25, 1.5, 2].map((rate) => (

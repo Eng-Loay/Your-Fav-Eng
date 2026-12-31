@@ -207,33 +207,33 @@ export default function LessonsPage() {
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "إدارة الدروس" : "Lessons Management"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "عرض وإدارة دروس جميع الدورات" : "View and manage lessons across all courses"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "إدارة الدروس" : "Lessons Management"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "عرض وإدارة دروس جميع الدورات" : "View and manage lessons across all courses"}</p>
         </div>
       </m.div>
 
       <m.div variants={fadeUp} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((s, i) => (
-          <m.div key={i} variants={fadeUp} className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
+          <m.div key={i} variants={fadeUp} className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
             <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${s.color} mb-3`}>
               <s.icon className="w-5 h-5" />
             </div>
-            <p className="text-2xl font-bold text-[#0F172A]">{s.value}</p>
-            <p className="text-xs text-[#94A3B8] mt-0.5">{s.label}</p>
+            <p className="text-2xl font-bold text-ink">{s.value}</p>
+            <p className="text-xs text-soft mt-0.5">{s.label}</p>
           </m.div>
         ))}
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-4">
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm p-4">
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-          <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2 flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#94A3B8]" />
+          <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2 flex-1 max-w-md">
+            <Search className="w-4 h-4 text-soft" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isAr ? "بحث عن درس..." : "Search lessons..."}
-              className="bg-transparent text-sm outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]"
+              className="bg-transparent text-sm outline-none w-full text-ink placeholder:text-soft"
             />
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -241,19 +241,19 @@ export default function LessonsPage() {
               <select
                 value={selectedCourseId}
                 onChange={(e) => setSelectedCourseId(e.target.value)}
-                className="text-sm border border-[#E2E8F0]/60 rounded-xl px-3 py-2 bg-white text-[#0F172A] outline-none appearance-none pe-8 min-w-[180px]"
+                className="text-sm border border-line/60 rounded-xl px-3 py-2 bg-white text-ink outline-none appearance-none pe-8 min-w-[180px]"
               >
                 <option value="">{isAr ? "اختر دورة" : "Select Course"}</option>
                 {coursesList.map((c) => (
                   <option key={c.id} value={c.id}>{isAr ? (c.titleAr || c.title) : c.title}</option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 text-[#94A3B8] absolute end-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-4 h-4 text-soft absolute end-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="text-sm border border-[#E2E8F0]/60 rounded-xl px-3 py-2 bg-white text-[#0F172A] outline-none"
+              className="text-sm border border-line/60 rounded-xl px-3 py-2 bg-white text-ink outline-none"
             >
               <option value="all">{isAr ? "كل الأنواع" : "All Types"}</option>
               <option value="video">{isAr ? "فيديو" : "Video"}</option>
@@ -265,12 +265,12 @@ export default function LessonsPage() {
       </m.div>
 
       {!selectedCourseId ? (
-        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-12 flex flex-col items-center justify-center text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1F5F9] mb-4">
-            <Filter className="w-8 h-8 text-[#94A3B8]" />
+        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm p-12 flex flex-col items-center justify-center text-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-tint mb-4">
+            <Filter className="w-8 h-8 text-soft" />
           </div>
-          <h3 className="text-lg font-bold text-[#0F172A]">{isAr ? "اختر دورة" : "Select a Course"}</h3>
-          <p className="text-sm text-[#94A3B8] mt-1 max-w-sm">
+          <h3 className="text-lg font-bold text-ink">{isAr ? "اختر دورة" : "Select a Course"}</h3>
+          <p className="text-sm text-soft mt-1 max-w-sm">
             {isAr ? "اختر دورة من القائمة أعلاه لعرض دروسها" : "Choose a course from the dropdown above to view its lessons"}
           </p>
         </m.div>
@@ -279,23 +279,23 @@ export default function LessonsPage() {
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
         </div>
       ) : filtered.length === 0 ? (
-        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-12 flex flex-col items-center justify-center text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F1F5F9] mb-4">
-            <BookOpen className="w-8 h-8 text-[#94A3B8]" />
+        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm p-12 flex flex-col items-center justify-center text-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-tint mb-4">
+            <BookOpen className="w-8 h-8 text-soft" />
           </div>
-          <h3 className="text-lg font-bold text-[#0F172A]">{isAr ? "لا توجد دروس" : "No lessons found"}</h3>
-          <p className="text-sm text-[#94A3B8] mt-1 max-w-sm">
+          <h3 className="text-lg font-bold text-ink">{isAr ? "لا توجد دروس" : "No lessons found"}</h3>
+          <p className="text-sm text-soft mt-1 max-w-sm">
             {search || typeFilter !== "all"
               ? (isAr ? "جرب تعديل معايير البحث أو الفلتر" : "Try adjusting your search or filter criteria")
               : (isAr ? "هذه الدورة لا تحتوي على دروس بعد" : "This course doesn't have any lessons yet")}
           </p>
         </m.div>
       ) : (
-        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
+        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px]">
               <thead>
-                <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                   <th className="text-start px-5 py-3 font-semibold">{isAr ? "الدرس" : "Lesson"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "الفصل" : "Chapter"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "النوع" : "Type"}</th>
@@ -309,38 +309,38 @@ export default function LessonsPage() {
                 {filtered.map((lesson) => {
                   const lessonStatus = (lesson.status || "published").toLowerCase()
                   return (
-                    <tr key={lesson.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
+                    <tr key={lesson.id} className="border-t border-line/40 hover:bg-mist transition-colors">
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           <div className={`flex h-9 w-9 items-center justify-center rounded-lg shrink-0 ${typeColors[lesson.type] || "bg-gray-100 text-gray-600"}`}>
                             {typeIcons[lesson.type] || <Play className="w-3.5 h-3.5" />}
                           </div>
-                          <span className="text-sm font-medium text-[#0F172A] line-clamp-1">
+                          <span className="text-sm font-medium text-ink line-clamp-1">
                             {isAr ? (lesson.titleAr || lesson.title) : lesson.title}
                           </span>
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-sm text-[#64748B] max-w-[160px] truncate">{lesson.chapterTitle || "—"}</td>
+                      <td className="px-3 py-3 text-sm text-soft max-w-[160px] truncate">{lesson.chapterTitle || "—"}</td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${typeColors[lesson.type] || ""}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold ${typeColors[lesson.type] || ""}`}>
                           {typeIcons[lesson.type]}
                           {typeLabels[lesson.type] ? (isAr ? typeLabels[lesson.type].ar : typeLabels[lesson.type].en) : lesson.type}
                         </span>
                       </td>
                       <td className="px-3 py-3">
-                        <span className="flex items-center gap-1 text-sm text-[#64748B]">
+                        <span className="flex items-center gap-1 text-sm text-soft">
                           <Clock className="w-3.5 h-3.5" />
                           {formatDuration(lesson.duration)}
                         </span>
                       </td>
                       <td className="px-3 py-3">
-                        <span className="flex items-center gap-1 text-sm text-[#64748B]">
+                        <span className="flex items-center gap-1 text-sm text-soft">
                           <GripVertical className="w-3.5 h-3.5" />
                           {lesson.order ?? "—"}
                         </span>
                       </td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${statusColors[lessonStatus] ?? "bg-gray-100 text-gray-600"}`}>
+                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${statusColors[lessonStatus] ?? "bg-gray-100 text-gray-600"}`}>
                           {statusLabels[lessonStatus] ? (isAr ? statusLabels[lessonStatus].ar : statusLabels[lessonStatus].en) : lessonStatus}
                         </span>
                       </td>
@@ -351,7 +351,7 @@ export default function LessonsPage() {
                               window.open(`/admin/courses?edit=${lesson.courseId}`, "_blank")
                               showToast(isAr ? "يتم فتح صفحة تعديل الدورة" : "Opening course editor", "info")
                             }}
-                            className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9] transition-colors text-[#64748B]"
+                            className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint transition-colors text-soft"
                             title={isAr ? "تعديل" : "Edit"}
                           >
                             <Edit className="w-4 h-4" />
@@ -381,14 +381,14 @@ export default function LessonsPage() {
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 mx-auto mb-4">
                 <AlertTriangle className="w-7 h-7 text-red-500" />
               </div>
-              <h3 className="text-lg font-bold text-[#0F172A]">{isAr ? "حذف الدرس" : "Delete Lesson"}</h3>
-              <p className="text-sm text-[#64748B] mt-2">
+              <h3 className="text-lg font-bold text-ink">{isAr ? "حذف الدرس" : "Delete Lesson"}</h3>
+              <p className="text-sm text-soft mt-2">
                 {isAr ? "هل أنت متأكد من حذف" : "Are you sure you want to delete"}{" "}
-                <span className="font-semibold text-[#0F172A]">{deleteTarget.title}</span>
+                <span className="font-semibold text-ink">{deleteTarget.title}</span>
                 {isAr ? "؟ لا يمكن التراجع عن هذا الإجراء." : "? This action cannot be undone."}
               </p>
             </div>
-            <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end">
+            <div className="p-5 border-t border-line/60 flex gap-3 justify-end">
               <Button variant="outline" onClick={() => setDeleteTarget(null)} disabled={deleting} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button
                 onClick={handleDelete}

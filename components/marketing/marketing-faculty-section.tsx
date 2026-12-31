@@ -70,7 +70,7 @@ export function MarketingFacultySection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <span className="mb-4 block text-[10px] font-bold uppercase tracking-widest text-mds-primary">
+            <span className="mb-4 block text-xs font-bold uppercase tracking-widest text-mds-primary">
               {t("marketing.facultyEyebrow")}
             </span>
             <h2 className="mb-8 text-4xl font-bold tracking-tight text-mds-on-background md:text-5xl">

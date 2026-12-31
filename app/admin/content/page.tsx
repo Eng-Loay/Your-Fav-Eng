@@ -72,9 +72,9 @@ function EmptyState({ isAr, tab }: { isAr: boolean; tab: string }) {
   const label = labels[tab] || labels.banners
   return (
     <div className="flex flex-col items-center justify-center py-16 text-center">
-      <Inbox className="w-12 h-12 text-[#CBD5E1] mb-3" />
-      <p className="text-sm font-medium text-[#94A3B8]">{isAr ? label.ar : label.en}</p>
-      <p className="text-xs text-[#CBD5E1] mt-1">
+      <Inbox className="w-12 h-12 text-soft mb-3" />
+      <p className="text-sm font-medium text-soft">{isAr ? label.ar : label.en}</p>
+      <p className="text-xs text-soft mt-1">
         {isAr ? "اضغط على \"إضافة جديد\" للبدء" : "Click \"Add New\" to get started"}
       </p>
     </div>
@@ -269,8 +269,8 @@ export default function ContentPage() {
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "إدارة المحتوى" : "Content Management"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "إدارة محتوى الموقع والصفحات" : "Manage website content and pages"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "إدارة المحتوى" : "Content Management"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "إدارة محتوى الموقع والصفحات" : "Manage website content and pages"}</p>
         </div>
         <Button onClick={openCreateModal} className="gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white">
           <Plus className="w-4 h-4" /> {isAr ? "إضافة جديد" : "Add New"}
@@ -278,13 +278,13 @@ export default function ContentPage() {
       </m.div>
 
       <m.div variants={fadeUp}>
-        <div className="flex gap-1 bg-[#F1F5F9] rounded-xl p-1 w-fit">
+        <div className="flex gap-1 bg-tint rounded-xl p-1 w-fit">
           {tabs.map(tab => (
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
-                activeTab === tab.key ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B]"
+                activeTab === tab.key ? "bg-white text-ink shadow-sm" : "text-soft"
               }`}
             >
               <tab.icon className="w-3.5 h-3.5" /> {isAr ? tab.ar : tab.en}
@@ -300,27 +300,27 @@ export default function ContentPage() {
             <div className="col-span-full"><EmptyState isAr={isAr} tab="banners" /></div>
           ) : (
             banners.map((banner) => (
-              <div key={banner.id} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
+              <div key={banner.id} className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
                 <div className="relative h-36">
                   <Image src={banner.image || "/placeholder.png"} alt={banner.title} fill className="object-cover" />
-                  <span className={`absolute top-2 end-2 px-2 py-0.5 rounded-md text-[10px] font-bold ${banner.status === "active" ? "bg-green-500 text-white" : "bg-gray-500 text-white"}`}>
+                  <span className={`absolute top-2 end-2 px-2 py-0.5 rounded-md text-xs font-bold ${banner.status === "active" ? "bg-green-500 text-white" : "bg-gray-500 text-white"}`}>
                     {banner.status === "active" ? (isAr ? "نشط" : "Active") : (isAr ? "غير نشط" : "Inactive")}
                   </span>
                 </div>
                 <div className="p-3">
-                  <p className="text-sm font-semibold text-[#0F172A]">{isAr ? (banner.titleAr || banner.title) : banner.title}</p>
-                  <p className="text-[11px] text-[#94A3B8] mt-0.5">{isAr ? "الموقع" : "Position"}: {banner.position || 1}</p>
+                  <p className="text-sm font-semibold text-ink">{isAr ? (banner.titleAr || banner.title) : banner.title}</p>
+                  <p className="text-xs text-soft mt-0.5">{isAr ? "الموقع" : "Position"}: {banner.position || 1}</p>
                   <div className="flex gap-1.5 mt-3">
                     <button
                       onClick={() => openEditModal(banner)}
-                      className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#F1F5F9] text-[#64748B] text-[11px] font-medium hover:bg-[#E2E8F0]"
+                      className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-tint text-soft text-xs font-medium hover:bg-line"
                     >
                       <Edit className="w-3 h-3" /> {isAr ? "تعديل" : "Edit"}
                     </button>
                     <button
                       onClick={() => requestDelete(banner)}
                       disabled={deleting === banner.id}
-                      className="flex items-center justify-center px-2 py-1.5 rounded-lg bg-[#F1F5F9] text-red-500 text-[11px] hover:bg-red-50 disabled:opacity-50"
+                      className="flex items-center justify-center px-2 py-1.5 rounded-lg bg-tint text-red-500 text-xs hover:bg-red-50 disabled:opacity-50"
                     >
                       {deleting === banner.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Trash2 className="w-3 h-3" />}
                     </button>
@@ -329,10 +329,10 @@ export default function ContentPage() {
               </div>
             ))
           )}
-          <div onClick={openCreateModal} className="bg-white rounded-2xl border-2 border-dashed border-[#E2E8F0] flex items-center justify-center min-h-[200px] cursor-pointer hover:border-primary/30 transition-colors">
+          <div onClick={openCreateModal} className="bg-white rounded-2xl border-2 border-dashed border-line flex items-center justify-center min-h-[200px] cursor-pointer hover:border-primary/30 transition-colors">
             <div className="text-center">
-              <Upload className="w-8 h-8 text-[#94A3B8] mx-auto mb-2" />
-              <p className="text-sm text-[#94A3B8]">{isAr ? "إضافة بانر جديد" : "Add New Banner"}</p>
+              <Upload className="w-8 h-8 text-soft mx-auto mb-2" />
+              <p className="text-sm text-soft">{isAr ? "إضافة بانر جديد" : "Add New Banner"}</p>
             </div>
           </div>
         </m.div>
@@ -340,14 +340,14 @@ export default function ContentPage() {
 
       {/* Pages Tab */}
       {activeTab === "pages" && (
-        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
+        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
           {pages.length === 0 ? (
             <EmptyState isAr={isAr} tab="pages" />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                  <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                     <th className="text-start px-5 py-3 font-semibold">{isAr ? "العنوان" : "Title"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الرابط" : "Slug"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الحالة" : "Status"}</th>
@@ -357,19 +357,19 @@ export default function ContentPage() {
                 </thead>
                 <tbody>
                   {pages.map(page => (
-                    <tr key={page.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
-                      <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{isAr ? (page.titleAr || page.title) : page.title}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B] font-mono">{page.slug || "—"}</td>
+                    <tr key={page.id} className="border-t border-line/40 hover:bg-mist transition-colors">
+                      <td className="px-5 py-3 text-sm font-medium text-ink">{isAr ? (page.titleAr || page.title) : page.title}</td>
+                      <td className="px-3 py-3 text-sm text-soft font-mono">{page.slug || "—"}</td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${page.status === "published" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}`}>
+                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${page.status === "published" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}`}>
                           {page.status === "published" ? (isAr ? "منشور" : "Published") : (isAr ? "مسودة" : "Draft")}
                         </span>
                       </td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{page.updatedAt || "—"}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{page.updatedAt || "—"}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => openEditModal(page)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9] text-[#64748B]"><Edit className="w-3.5 h-3.5" /></button>
-                          <button onClick={() => handlePreviewPage(page.slug)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9] text-[#64748B]"><Eye className="w-3.5 h-3.5" /></button>
+                          <button onClick={() => openEditModal(page)} className="p-1.5 rounded-lg hover:bg-tint text-soft"><Edit className="w-3.5 h-3.5" /></button>
+                          <button onClick={() => handlePreviewPage(page.slug)} className="p-1.5 rounded-lg hover:bg-tint text-soft"><Eye className="w-3.5 h-3.5" /></button>
                           <button
                             onClick={() => requestDelete(page)}
                             disabled={deleting === page.id}
@@ -390,14 +390,14 @@ export default function ContentPage() {
 
       {/* Blog Tab */}
       {activeTab === "blog" && (
-        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
+        <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
           {blog.length === 0 ? (
             <EmptyState isAr={isAr} tab="blog" />
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                  <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                     <th className="text-start px-5 py-3 font-semibold">{isAr ? "العنوان" : "Title"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الكاتب" : "Author"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "المشاهدات" : "Views"}</th>
@@ -408,19 +408,19 @@ export default function ContentPage() {
                 </thead>
                 <tbody>
                   {blog.map(post => (
-                    <tr key={post.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
-                      <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{isAr ? (post.titleAr || post.title) : post.title}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{post.author || "—"}</td>
-                      <td className="px-3 py-3 text-sm text-[#0F172A] font-medium">{(post.views || 0).toLocaleString()}</td>
+                    <tr key={post.id} className="border-t border-line/40 hover:bg-mist transition-colors">
+                      <td className="px-5 py-3 text-sm font-medium text-ink">{isAr ? (post.titleAr || post.title) : post.title}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{post.author || "—"}</td>
+                      <td className="px-3 py-3 text-sm text-ink font-medium">{(post.views || 0).toLocaleString()}</td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${post.status === "published" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}`}>
+                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${post.status === "published" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}`}>
                           {post.status === "published" ? (isAr ? "منشور" : "Published") : (isAr ? "مسودة" : "Draft")}
                         </span>
                       </td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{post.publishedAt || "—"}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{post.publishedAt || "—"}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => openEditModal(post)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9] text-[#64748B]"><Edit className="w-3.5 h-3.5" /></button>
+                          <button onClick={() => openEditModal(post)} className="p-1.5 rounded-lg hover:bg-tint text-soft"><Edit className="w-3.5 h-3.5" /></button>
                           <button
                             onClick={() => requestDelete(post)}
                             disabled={deleting === post.id}
@@ -446,15 +446,15 @@ export default function ContentPage() {
             <EmptyState isAr={isAr} tab="faq" />
           ) : (
             faq.map((faqItem) => (
-              <div key={faqItem.id} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-5">
+              <div key={faqItem.id} className="bg-white rounded-2xl border border-line/60 shadow-sm p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold text-[#0F172A]">{isAr ? (faqItem.questionAr || faqItem.question || faqItem.title) : (faqItem.question || faqItem.title)}</p>
-                    <p className="text-sm text-[#64748B] mt-1.5">{isAr ? (faqItem.answerAr || faqItem.answer) : faqItem.answer}</p>
-                    <span className="inline-flex mt-2 px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[10px] font-semibold text-[#64748B]">{faqItem.category || "General"}</span>
+                    <p className="text-sm font-bold text-ink">{isAr ? (faqItem.questionAr || faqItem.question || faqItem.title) : (faqItem.question || faqItem.title)}</p>
+                    <p className="text-sm text-soft mt-1.5">{isAr ? (faqItem.answerAr || faqItem.answer) : faqItem.answer}</p>
+                    <span className="inline-flex mt-2 px-2 py-0.5 rounded-md bg-tint text-xs font-semibold text-soft">{faqItem.category || "General"}</span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
-                    <button onClick={() => openEditModal(faqItem)} className="p-1.5 rounded-lg hover:bg-[#F1F5F9] text-[#64748B]"><Edit className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => openEditModal(faqItem)} className="p-1.5 rounded-lg hover:bg-tint text-soft"><Edit className="w-3.5 h-3.5" /></button>
                     <button
                       onClick={() => requestDelete(faqItem)}
                       disabled={deleting === faqItem.id}
@@ -474,117 +474,117 @@ export default function ContentPage() {
       {showEditor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-              <h3 className="text-lg font-bold text-[#0F172A]">
+            <div className="flex items-center justify-between p-5 border-b border-line/60">
+              <h3 className="text-lg font-bold text-ink">
                 {editItem
                   ? (isAr ? "تعديل المحتوى" : "Edit Content")
                   : (isAr ? "إضافة محتوى جديد" : "Add New Content")}
               </h3>
-              <button onClick={closeEditor} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9]"><X className="w-4 h-4 text-[#64748B]" /></button>
+              <button onClick={closeEditor} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint"><X className="w-4 h-4 text-soft" /></button>
             </div>
             <div className="p-5 space-y-4 overflow-y-auto">
               {isFaqTab ? (
                 <>
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "السؤال (English)" : "Question (English)"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "السؤال (English)" : "Question (English)"}</label>
                     <input
                       value={newQuestion}
                       onChange={(e) => setNewQuestion(e.target.value)}
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "السؤال (عربي)" : "Question (Arabic)"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "السؤال (عربي)" : "Question (Arabic)"}</label>
                     <input
                       value={newQuestionAr}
                       onChange={(e) => setNewQuestionAr(e.target.value)}
                       dir="rtl"
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الإجابة (English)" : "Answer (English)"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الإجابة (English)" : "Answer (English)"}</label>
                     <textarea
                       value={newAnswer}
                       onChange={(e) => setNewAnswer(e.target.value)}
                       rows={4}
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الإجابة (عربي)" : "Answer (Arabic)"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الإجابة (عربي)" : "Answer (Arabic)"}</label>
                     <textarea
                       value={newAnswerAr}
                       onChange={(e) => setNewAnswerAr(e.target.value)}
                       rows={4}
                       dir="rtl"
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "التصنيف" : "Category"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "التصنيف" : "Category"}</label>
                     <input
                       value={newCategory}
                       onChange={(e) => setNewCategory(e.target.value)}
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
                     />
                   </div>
                 </>
               ) : (
                 <>
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "العنوان (English)" : "Title (English)"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "العنوان (English)" : "Title (English)"}</label>
                     <input
                       value={newTitle}
                       onChange={(e) => setNewTitle(e.target.value)}
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "العنوان (عربي)" : "Title (Arabic)"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "العنوان (عربي)" : "Title (Arabic)"}</label>
                     <input
                       value={newTitleAr}
                       onChange={(e) => setNewTitleAr(e.target.value)}
                       dir="rtl"
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
                     />
                   </div>
                   {activeTab === "pages" && (
                     <div>
-                      <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الرابط (Slug)" : "Slug"}</label>
+                      <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الرابط (Slug)" : "Slug"}</label>
                       <input
                         value={newSlug}
                         onChange={(e) => setNewSlug(e.target.value)}
                         placeholder="e.g. about-us"
-                        className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary font-mono"
+                        className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary font-mono"
                       />
                     </div>
                   )}
                   {activeTab === "banners" && (
                     <div>
-                      <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الموقع" : "Position"}</label>
+                      <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الموقع" : "Position"}</label>
                       <input
                         value={newPosition}
                         onChange={(e) => setNewPosition(e.target.value)}
                         type="number"
                         min={1}
-                        className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+                        className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
                       />
                     </div>
                   )}
                   <div>
-                    <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "المحتوى" : "Content"}</label>
+                    <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "المحتوى" : "Content"}</label>
                     <textarea
                       value={newContent}
                       onChange={(e) => setNewContent(e.target.value)}
                       rows={6}
-                      className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
+                      className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
                     />
                   </div>
                 </>
               )}
             </div>
-            <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end">
+            <div className="p-5 border-t border-line/60 flex gap-3 justify-end">
               <Button variant="outline" onClick={closeEditor} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button
                 onClick={handleSaveContent}
@@ -606,14 +606,14 @@ export default function ContentPage() {
               <div className="mx-auto w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
                 <AlertTriangle className="w-6 h-6 text-red-500" />
               </div>
-              <h3 className="text-lg font-bold text-[#0F172A] mb-2">{isAr ? "تأكيد الحذف" : "Confirm Delete"}</h3>
-              <p className="text-sm text-[#64748B]">
+              <h3 className="text-lg font-bold text-ink mb-2">{isAr ? "تأكيد الحذف" : "Confirm Delete"}</h3>
+              <p className="text-sm text-soft">
                 {isAr
                   ? `هل أنت متأكد من حذف "${deleteConfirm.question || deleteConfirm.title}"؟ لا يمكن التراجع عن هذا الإجراء.`
                   : `Are you sure you want to delete "${deleteConfirm.question || deleteConfirm.title}"? This action cannot be undone.`}
               </p>
             </div>
-            <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end">
+            <div className="p-5 border-t border-line/60 flex gap-3 justify-end">
               <Button variant="outline" onClick={() => setDeleteConfirm(null)} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button onClick={confirmDelete} className="rounded-xl bg-red-500 hover:bg-red-600 text-white">
                 {isAr ? "حذف" : "Delete"}

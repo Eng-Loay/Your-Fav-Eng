@@ -40,19 +40,19 @@ export default function ParentSettingsPage() {
   return (
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الإعدادات" : "Settings"}</h2>
-        <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "إدارة ملفك الشخصي وتفضيلاتك" : "Manage your profile and preferences"}</p>
+        <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الإعدادات" : "Settings"}</h2>
+        <p className="text-sm text-soft mt-1">{locale === "ar" ? "إدارة ملفك الشخصي وتفضيلاتك" : "Manage your profile and preferences"}</p>
       </m.div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex gap-2 border-b border-[#E2E8F0]/60 pb-0">
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex gap-2 border-b border-line/60 pb-0">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 transition-all ${
               activeTab === tab.key
-                ? "border-[#EC4899] text-[#EC4899]"
-                : "border-transparent text-[#64748B] hover:text-[#0F172A]"
+                ? "border-primary text-primary"
+                : "border-transparent text-soft hover:text-ink"
             }`}
           >
             <tab.icon className="w-4 h-4" />
@@ -62,20 +62,20 @@ export default function ParentSettingsPage() {
       </m.div>
 
       {activeTab === "profile" && (
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
           <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
             <div className="relative">
-              <div className="relative h-24 w-24 overflow-hidden rounded-2xl ring-4 ring-[#EC4899]/10">
+              <div className="relative h-24 w-24 overflow-hidden rounded-2xl ring-4 ring-primary/10">
                 <Image src={user?.avatar || "/user-avatar.png"} alt="" fill className="object-cover" />
               </div>
-              <button className="absolute -bottom-2 -end-2 h-8 w-8 rounded-full bg-[#EC4899] text-white flex items-center justify-center shadow-lg">
+              <button className="absolute -bottom-2 -end-2 h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center shadow-lg">
                 <Camera className="w-3.5 h-3.5" />
               </button>
             </div>
             <div>
-              <h3 className="font-bold text-lg text-[#0F172A]">{safeStr(user?.name, locale === "ar" ? "ولي الأمر" : "Parent")}</h3>
-              <p className="text-sm text-[#64748B]">{user?.email || "parent@example.com"}</p>
-              <p className="text-xs text-[#EC4899] font-semibold mt-1">{locale === "ar" ? "ولي أمر" : "Parent"}</p>
+              <h3 className="font-bold text-lg text-ink">{safeStr(user?.name, locale === "ar" ? "ولي الأمر" : "Parent")}</h3>
+              <p className="text-sm text-soft">{user?.email || "parent@example.com"}</p>
+              <p className="text-xs text-primary font-semibold mt-1">{locale === "ar" ? "ولي أمر" : "Parent"}</p>
             </div>
           </div>
 
@@ -105,33 +105,33 @@ export default function ParentSettingsPage() {
           >
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "الاسم الكامل" : "Full Name"}</label>
+                <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "الاسم الكامل" : "Full Name"}</label>
                 <input
                   ref={nameRef}
                   defaultValue={safeStr(user?.name)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "البريد الإلكتروني" : "Email"}</label>
+                <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "البريد الإلكتروني" : "Email"}</label>
                 <input
                   ref={emailRef}
                   type="email"
                   defaultValue={user?.email || ""}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "رقم الهاتف" : "Phone"}</label>
+                <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "رقم الهاتف" : "Phone"}</label>
                 <input
                   ref={phoneRef}
                   defaultValue={user?.phone || ""}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "العلاقة" : "Relationship"}</label>
-                <select ref={relationshipRef} defaultValue={(profileData as { parentProfile?: { relationship?: string } })?.parentProfile?.relationship ?? ""} className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899]">
+                <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "العلاقة" : "Relationship"}</label>
+                <select ref={relationshipRef} defaultValue={(profileData as { parentProfile?: { relationship?: string } })?.parentProfile?.relationship ?? ""} className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
                   <option value="">{locale === "ar" ? "اختر" : "Select"}</option>
                   <option value="father">{locale === "ar" ? "أب" : "Father"}</option>
                   <option value="mother">{locale === "ar" ? "أم" : "Mother"}</option>
@@ -139,17 +139,17 @@ export default function ParentSettingsPage() {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "العنوان" : "Address"}</label>
+                <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "العنوان" : "Address"}</label>
                 <input
                   ref={addressRef}
                   defaultValue={(profileData as { parentProfile?: { address?: string } })?.parentProfile?.address ?? ""}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
                 />
               </div>
             </div>
 
             <div className="flex justify-end mt-6">
-              <Button type="submit" disabled={saving} className="bg-[#EC4899] hover:bg-[#DB2777] text-white rounded-xl gap-2">
+              <Button type="submit" disabled={saving} className="bg-primary hover:bg-primary-hover text-white rounded-xl gap-2">
                 <Save className="w-4 h-4" />
                 {saving ? (locale === "ar" ? "جاري الحفظ..." : "Saving...") : (locale === "ar" ? "حفظ التغييرات" : "Save Changes")}
               </Button>
@@ -159,15 +159,15 @@ export default function ParentSettingsPage() {
       )}
 
       {activeTab === "notifications" && (
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-          <h3 className="font-bold text-[#0F172A] mb-4">{locale === "ar" ? "تفضيلات الإشعارات" : "Notification Preferences"}</h3>
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+          <h3 className="font-bold text-ink mb-4">{locale === "ar" ? "تفضيلات الإشعارات" : "Notification Preferences"}</h3>
           <div className="space-y-4">
             {notificationSettings.map((setting) => (
-              <div key={setting.key} className="flex items-center justify-between p-4 rounded-xl hover:bg-[#F8FAFC] transition-colors">
-                <span className="text-sm font-medium text-[#0F172A]">{locale === "ar" ? setting.labelAr : setting.labelEn}</span>
+              <div key={setting.key} className="flex items-center justify-between p-4 rounded-xl hover:bg-mist transition-colors">
+                <span className="text-sm font-medium text-ink">{locale === "ar" ? setting.labelAr : setting.labelEn}</span>
                 <button
                   className={`relative w-11 h-6 rounded-full transition-colors ${
-                    setting.enabled ? "bg-[#EC4899]" : "bg-[#E2E8F0]"
+                    setting.enabled ? "bg-primary" : "bg-line"
                   }`}
                 >
                   <div
@@ -180,7 +180,7 @@ export default function ParentSettingsPage() {
             ))}
           </div>
           <div className="flex justify-end mt-6">
-            <Button className="bg-[#EC4899] hover:bg-[#DB2777] text-white rounded-xl gap-2">
+            <Button className="bg-primary hover:bg-primary-hover text-white rounded-xl gap-2">
               <Save className="w-4 h-4" />
               {locale === "ar" ? "حفظ التفضيلات" : "Save Preferences"}
             </Button>

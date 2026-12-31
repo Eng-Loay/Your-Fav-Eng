@@ -162,7 +162,7 @@ export default function NewLessonPage() {
                     <p className={`text-sm font-bold ${form.type === t.value ? "text-primary" : "text-slate-700"}`}>
                       {t.label}
                     </p>
-                    <p className="text-[10px] text-slate-400">{t.desc}</p>
+                    <p className="text-xs text-slate-400">{t.desc}</p>
                   </div>
                 </button>
               ))}

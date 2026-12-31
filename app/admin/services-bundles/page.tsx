@@ -164,17 +164,17 @@ export default function AdminServicesBundlesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">Services & Bundles</h1>
-          <p className="text-sm text-[#64748B] mt-1">Manage homepage service and bundle cards.</p>
+          <h1 className="text-2xl font-bold text-ink">Services & Bundles</h1>
+          <p className="text-sm text-soft mt-1">Manage homepage service and bundle cards.</p>
         </div>
         <Button onClick={openCreate} className="gap-2 rounded-xl">
           <Plus className="w-4 h-4" /> Add New
         </Button>
       </div>
 
-      <div className="bg-white rounded-2xl border border-[#E2E8F0]/60 p-4 flex flex-col sm:flex-row gap-3">
-        <div className="flex items-center gap-2 bg-[#F8FAFC] rounded-xl px-3 py-2.5 border border-[#E2E8F0]/60 sm:w-[360px]">
-          <Search className="w-4 h-4 text-[#94A3B8]" />
+      <div className="bg-white rounded-2xl border border-line/60 p-4 flex flex-col sm:flex-row gap-3">
+        <div className="flex items-center gap-2 bg-mist rounded-xl px-3 py-2.5 border border-line/60 sm:w-[360px]">
+          <Search className="w-4 h-4 text-soft" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -198,12 +198,12 @@ export default function AdminServicesBundlesPage() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {filtered.map((item) => (
-            <m.div key={item.id} whileHover={{ y: -2 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 p-4">
+            <m.div key={item.id} whileHover={{ y: -2 }} className="bg-white rounded-2xl border border-line/60 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs text-[#64748B] mb-1">{item.kind === "SERVICE" ? "Service" : "Bundle"}</p>
-                  <h3 className="text-base font-bold text-[#0F172A] truncate">{item.titleAr || item.title}</h3>
-                  <p className="text-xs text-[#64748B] mt-1 line-clamp-2">{item.descriptionAr || item.description}</p>
+                  <p className="text-xs text-soft mb-1">{item.kind === "SERVICE" ? "Service" : "Bundle"}</p>
+                  <h3 className="text-base font-bold text-ink truncate">{item.titleAr || item.title}</h3>
+                  <p className="text-xs text-soft mt-1 line-clamp-2">{item.descriptionAr || item.description}</p>
                 </div>
                 <Switch
                   checked={item.status === "active"}
@@ -216,10 +216,10 @@ export default function AdminServicesBundlesPage() {
                 />
               </div>
               <div className="flex items-center justify-between mt-4">
-                <div className="text-xs text-[#64748B]">Position: {item.position ?? 0}</div>
+                <div className="text-xs text-soft">Position: {item.position ?? 0}</div>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => openEdit(item)} className="p-2 rounded-lg hover:bg-[#F1F5F9]">
-                    <Edit className="w-4 h-4 text-[#64748B]" />
+                  <button onClick={() => openEdit(item)} className="p-2 rounded-lg hover:bg-tint">
+                    <Edit className="w-4 h-4 text-soft" />
                   </button>
                   <button onClick={() => remove(item.id)} className="p-2 rounded-lg hover:bg-red-50" disabled={deleteId === item.id}>
                     {deleteId === item.id ? <Loader2 className="w-4 h-4 animate-spin text-red-500" /> : <Trash2 className="w-4 h-4 text-red-500" />}
@@ -229,7 +229,7 @@ export default function AdminServicesBundlesPage() {
             </m.div>
           ))}
           {!filtered.length && (
-            <div className="col-span-full bg-white rounded-2xl border border-[#E2E8F0]/60 p-10 text-center text-[#64748B]">
+            <div className="col-span-full bg-white rounded-2xl border border-line/60 p-10 text-center text-soft">
               <Layers className="w-8 h-8 mx-auto mb-2 opacity-60" />
               No items yet.
             </div>
@@ -240,9 +240,9 @@ export default function AdminServicesBundlesPage() {
       <AnimatePresence>
         {editorOpen && (
           <div className="fixed inset-0 z-50 bg-black/40 p-4 flex items-center justify-center">
-            <m.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} className="w-full max-w-2xl bg-white rounded-2xl border border-[#E2E8F0]/60 max-h-[92vh] overflow-y-auto">
+            <m.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} className="w-full max-w-2xl bg-white rounded-2xl border border-line/60 max-h-[92vh] overflow-y-auto">
               <div className="p-6 space-y-4">
-                <h2 className="text-lg font-bold text-[#0F172A]">{editing ? "Edit item" : "Add item"}</h2>
+                <h2 className="text-lg font-bold text-ink">{editing ? "Edit item" : "Add item"}</h2>
                 <div className="grid grid-cols-2 gap-2">
                   {(["SERVICE", "BUNDLE"] as const).map((k) => (
                     <Button key={k} variant={form.kind === k ? "default" : "outline"} onClick={() => setForm((f) => ({ ...f, kind: k }))}>
@@ -274,10 +274,10 @@ export default function AdminServicesBundlesPage() {
                 <Input placeholder="CTA URL (optional)" value={form.ctaUrl || ""} onChange={(e) => setForm((f) => ({ ...f, ctaUrl: e.target.value }))} />
                 <div className="flex items-center gap-2">
                   <Switch checked={form.status === "active"} onCheckedChange={(checked) => setForm((f) => ({ ...f, status: checked ? "active" : "inactive" }))} />
-                  <span className="text-sm text-[#64748B]">Active</span>
+                  <span className="text-sm text-soft">Active</span>
                 </div>
               </div>
-              <div className="p-5 border-t border-[#E2E8F0]/60 flex justify-end gap-2">
+              <div className="p-5 border-t border-line/60 flex justify-end gap-2">
                 <Button variant="outline" onClick={() => setEditorOpen(false)} disabled={saving}>Cancel</Button>
                 <Button onClick={save} disabled={saving}>
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : editing ? "Update" : "Create"}

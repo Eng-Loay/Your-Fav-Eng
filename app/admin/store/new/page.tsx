@@ -205,24 +205,24 @@ export default function NewProductPage() {
                       </div>
                       <p className="text-sm font-bold text-slate-900">منتج مادي</p>
                     </div>
-                    <p className="text-[11px] text-slate-400">منتج يتم شحنه للعميل (كتاب، أداة، جهاز...)</p>
+                    <p className="text-xs text-slate-400">منتج يتم شحنه للعميل (كتاب، أداة، جهاز...)</p>
                   </button>
                   <button
                     type="button"
                     onClick={() => update({ type: "DIGITAL" })}
                     className={`p-4 rounded-xl border-2 text-start transition-all ${
                       form.type === "DIGITAL"
-                        ? "border-violet-500 bg-violet-50"
+                        ? "border-primary bg-primary/5"
                         : "border-slate-200 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-center gap-3 mb-2">
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${form.type === "DIGITAL" ? "bg-violet-100" : "bg-slate-100"}`}>
-                        <FileDown className={`w-5 h-5 ${form.type === "DIGITAL" ? "text-violet-600" : "text-slate-400"}`} />
+                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${form.type === "DIGITAL" ? "bg-primary/10" : "bg-slate-100"}`}>
+                        <FileDown className={`w-5 h-5 ${form.type === "DIGITAL" ? "text-primary" : "text-slate-400"}`} />
                       </div>
                       <p className="text-sm font-bold text-slate-900">منتج رقمي</p>
                     </div>
-                    <p className="text-[11px] text-slate-400">ملف يتم تحميله بعد الدفع (PDF, ZIP, تصميم...)</p>
+                    <p className="text-xs text-slate-400">ملف يتم تحميله بعد الدفع (PDF, ZIP, تصميم...)</p>
                   </button>
                 </div>
               </div>
@@ -326,13 +326,13 @@ export default function NewProductPage() {
                   </p>
 
                   {form.fileUrl ? (
-                    <div className="flex items-center gap-3 p-4 rounded-xl bg-violet-50 border border-violet-200">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100">
-                        <File className="w-5 h-5 text-violet-600" />
+                    <div className="flex items-center gap-3 p-4 rounded-xl bg-primary/5 border border-primary/30">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                        <File className="w-5 h-5 text-primary" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-slate-900 truncate">{fileName || "ملف مرفوع"}</p>
-                        <p className="text-[11px] text-violet-500">جاهز — سيتاح للمستخدم بعد الدفع</p>
+                        <p className="text-xs text-primary">جاهز — سيتاح للمستخدم بعد الدفع</p>
                       </div>
                       <button
                         type="button"
@@ -340,23 +340,23 @@ export default function NewProductPage() {
                           update({ fileUrl: "" })
                           setFileName("")
                         }}
-                        className="p-1.5 rounded-lg hover:bg-violet-100"
+                        className="p-1.5 rounded-lg hover:bg-primary/10"
                       >
-                        <X className="w-4 h-4 text-violet-500" />
+                        <X className="w-4 h-4 text-primary" />
                       </button>
                     </div>
                   ) : (
-                    <label className="flex flex-col items-center justify-center gap-3 p-8 rounded-xl border-2 border-dashed border-violet-300 bg-violet-50/50 cursor-pointer hover:bg-violet-50 transition-colors">
+                    <label className="flex flex-col items-center justify-center gap-3 p-8 rounded-xl border-2 border-dashed border-primary/30 bg-primary/50 cursor-pointer hover:bg-primary/5 transition-colors">
                       {uploadingFile ? (
-                        <Loader2 className="w-8 h-8 text-violet-400 animate-spin" />
+                        <Loader2 className="w-8 h-8 text-primary animate-spin" />
                       ) : (
-                        <Upload className="w-8 h-8 text-violet-400" />
+                        <Upload className="w-8 h-8 text-primary" />
                       )}
                       <div className="text-center">
                         <p className="text-sm font-medium text-slate-700">
                           {uploadingFile ? "جارٍ الرفع..." : "اضغط لرفع الملف"}
                         </p>
-                        <p className="text-[11px] text-slate-400 mt-0.5">PDF, ZIP, DOC, PPT, XLSX</p>
+                        <p className="text-xs text-slate-400 mt-0.5">PDF, ZIP, DOC, PPT, XLSX</p>
                       </div>
                       <input
                         type="file"
@@ -411,14 +411,14 @@ export default function NewProductPage() {
                     onChange={(e) => update({ stock: Number(e.target.value) })}
                     className="rounded-xl h-11"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">الكمية تقل تلقائياً عند كل عملية شراء</p>
+                  <p className="text-xs text-slate-400 mt-1">الكمية تقل تلقائياً عند كل عملية شراء</p>
                 </div>
               )}
 
               {form.type === "DIGITAL" && (
-                <div className="p-4 rounded-xl bg-violet-50 border border-violet-200">
+                <div className="p-4 rounded-xl bg-primary/5 border border-primary/30">
                   <div className="flex items-center gap-3">
-                    <FileDown className="w-5 h-5 text-violet-500 shrink-0" />
+                    <FileDown className="w-5 h-5 text-primary shrink-0" />
                     <div>
                       <p className="text-sm font-medium text-slate-800">منتج رقمي — بلا حدود للمخزون</p>
                       <p className="text-xs text-slate-400 mt-0.5">
@@ -461,7 +461,7 @@ export default function NewProductPage() {
                       }`}
                     >
                       <p className="text-sm font-bold text-slate-900">{s.label}</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{s.desc}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{s.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -533,7 +533,7 @@ export default function NewProductPage() {
                   <p className={`text-xs font-bold ${currentStep >= step.id ? "text-slate-900" : "text-slate-400"}`}>
                     {step.title}
                   </p>
-                  <p className="text-[10px] text-slate-400">خطوة {step.id}</p>
+                  <p className="text-xs text-slate-400">خطوة {step.id}</p>
                 </div>
               </div>
               {idx < STEPS.length - 1 && (

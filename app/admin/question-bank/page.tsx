@@ -119,8 +119,8 @@ export default function QuestionBankPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "بنك الأسئلة" : "Question Bank"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "أضف أسئلة لاستخدامها في الاختبارات" : "Add questions to reuse in exams"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "بنك الأسئلة" : "Question Bank"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "أضف أسئلة لاستخدامها في الاختبارات" : "Add questions to reuse in exams"}</p>
         </div>
         <Button onClick={() => setShowAdd(true)} className="gap-2 rounded-xl bg-primary">
           <Plus className="w-4 h-4" /> {isAr ? "إضافة سؤال" : "Add Question"}
@@ -131,26 +131,26 @@ export default function QuestionBankPage() {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center"
+          className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center"
         >
-          <ClipboardList className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-sm font-medium text-[#64748B]">{isAr ? "لا توجد أسئلة" : "No questions yet"}</p>
+          <ClipboardList className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-sm font-medium text-soft">{isAr ? "لا توجد أسئلة" : "No questions yet"}</p>
           <Button onClick={() => setShowAdd(true)} className="mt-4 gap-2 rounded-xl">
             <Plus className="w-4 h-4" /> {isAr ? "إضافة سؤال" : "Add Question"}
           </Button>
         </m.div>
       ) : (
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
-          <div className="divide-y divide-[#E2E8F0]">
+        <div className="bg-white rounded-2xl border border-line overflow-hidden">
+          <div className="divide-y divide-line">
             {items.map((q) => {
               const opts = parseOpts(q.options)
               const correctId = opts.find((o) => o.isCorrect)?.id
               return (
-                <div key={q.id} className="flex items-center justify-between p-4 hover:bg-[#F8FAFC]">
+                <div key={q.id} className="flex items-center justify-between p-4 hover:bg-mist">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-[#0F172A]">{q.questionAr || q.question}</p>
+                    <p className="text-sm font-medium text-ink">{q.questionAr || q.question}</p>
                     {opts.length > 0 && (
-                      <p className="text-xs text-[#64748B] mt-1">
+                      <p className="text-xs text-soft mt-1">
                         {opts.map((o) => (String(o.id) === correctId ? `✓ ${o.textAr || o.text}` : `  ${o.textAr || o.text}`)).join(" | ")}
                       </p>
                     )}
@@ -199,7 +199,7 @@ export default function QuestionBankPage() {
                         }))
                       }
                       className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 text-xs font-medium transition-all ${
-                        form.type === t.value ? "border-primary bg-primary/10 text-primary" : "border-[#E2E8F0] hover:border-[#94A3B8]"
+                        form.type === t.value ? "border-primary bg-primary/10 text-primary" : "border-line hover:border-soft"
                       }`}
                     >
                       <t.icon className="w-3.5 h-3.5" />

@@ -133,7 +133,7 @@ export default function TeacherEditCoursePage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[500px] gap-3">
-        <Loader2 className="w-10 h-10 animate-spin text-[#8B5CF6]" />
+        <Loader2 className="w-10 h-10 animate-spin text-primary" />
         <p className="text-sm text-slate-400">جاري تحميل البيانات...</p>
       </div>
     )
@@ -143,7 +143,7 @@ export default function TeacherEditCoursePage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[500px] gap-3">
         <p className="text-sm text-slate-500">الدورة غير موجودة</p>
-        <Link href="/teacher-dashboard/courses" className="text-[#8B5CF6] hover:underline">
+        <Link href="/teacher-dashboard/courses" className="text-primary hover:underline">
           العودة للدورات
         </Link>
       </div>
@@ -167,7 +167,7 @@ export default function TeacherEditCoursePage() {
         </div>
         <div className="flex gap-2">
           <Link href={`/teacher-dashboard/courses/${courseId}/content`}>
-            <Button variant="outline" className="gap-2 rounded-xl h-10 border-[#8B5CF6]/30 text-[#8B5CF6] hover:bg-[#8B5CF6]/5">
+            <Button variant="outline" className="gap-2 rounded-xl h-10 border-primary/30 text-primary hover:bg-primary/5">
               <Layers className="w-4 h-4" /> المحتوى
             </Button>
           </Link>
@@ -245,7 +245,7 @@ export default function TeacherEditCoursePage() {
                   onClick={() => update({ category: cat.slug })}
                   className={`px-3 py-2 rounded-xl text-sm font-medium border-2 transition-all ${
                     form.category === cat.slug
-                      ? "border-[#8B5CF6] bg-[#8B5CF6]/10 text-[#8B5CF6]"
+                      ? "border-primary bg-primary/10 text-primary"
                       : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
                   }`}
                 >
@@ -269,7 +269,7 @@ export default function TeacherEditCoursePage() {
                   onClick={() => update({ level: l.value })}
                   className={`p-3 rounded-xl text-center border-2 transition-all ${
                     form.level === l.value
-                      ? "border-[#8B5CF6] bg-[#8B5CF6]/10 text-[#8B5CF6]"
+                      ? "border-primary bg-primary/10 text-primary"
                       : "border-slate-200 hover:border-slate-300 text-slate-600"
                   }`}
                 >
@@ -323,7 +323,7 @@ export default function TeacherEditCoursePage() {
                 <Switch
                   checked={form.allowLessonPurchase}
                   onCheckedChange={(v) => update({ allowLessonPurchase: v })}
-                  className="data-[state=checked]:bg-[#8B5CF6]"
+                  className="data-[state=checked]:bg-primary"
                 />
               </div>
             </div>
@@ -348,12 +348,12 @@ export default function TeacherEditCoursePage() {
                     form.status === s.value
                       ? s.value === "published"
                         ? "border-amber-500 bg-amber-50"
-                        : "border-[#8B5CF6] bg-[#8B5CF6]/10"
+                        : "border-primary bg-primary/10"
                       : "border-slate-200 hover:border-slate-300"
                   }`}
                 >
                   <p className="text-sm font-bold text-slate-900">{s.value === "published" ? "إرسال للمراجعة" : s.label}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">{s.desc}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{s.desc}</p>
                 </button>
               ))}
             </div>
@@ -371,12 +371,12 @@ export default function TeacherEditCoursePage() {
               >
                 <div>
                   <p className="text-sm font-medium text-slate-800">{item.label}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">{item.desc}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
                 </div>
                 <Switch
                   checked={item.checked}
                   onCheckedChange={(v) => update({ [item.key]: v } as any)}
-                  className="data-[state=checked]:bg-[#8B5CF6]"
+                  className="data-[state=checked]:bg-primary"
                 />
               </div>
             ))}
@@ -394,7 +394,7 @@ export default function TeacherEditCoursePage() {
           <Button
             onClick={handleSave}
             disabled={saving}
-            className="gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white h-10 px-8"
+            className="gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white h-10 px-8"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             حفظ التغييرات

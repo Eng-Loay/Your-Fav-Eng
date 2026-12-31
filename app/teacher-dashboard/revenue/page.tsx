@@ -70,7 +70,7 @@ export default function TeacherRevenuePage() {
 
   const stats = [
     { labelEn: "Total Revenue", labelAr: "إجمالي الإيرادات", value: formatCurrency(summary?.total ?? 0), icon: DollarSign, color: "from-emerald-500 to-emerald-400", change: "" },
-    { labelEn: "This Month", labelAr: "هذا الشهر", value: formatCurrency(summary?.thisMonth ?? 0), icon: TrendingUp, color: "from-[#7C3AED] to-[#8B5CF6]", change: "" },
+    { labelEn: "This Month", labelAr: "هذا الشهر", value: formatCurrency(summary?.thisMonth ?? 0), icon: TrendingUp, color: "from-primary to-primary", change: "" },
     { labelEn: "Pending Payout", labelAr: "مدفوعات معلقة", value: formatCurrency(summary?.pending ?? 0), icon: Clock, color: "from-amber-500 to-amber-400", change: "" },
   ]
 
@@ -82,10 +82,10 @@ export default function TeacherRevenuePage() {
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="text-2xl font-extrabold text-ink">
             {locale === "ar" ? "الإيرادات" : "Revenue"}
           </h1>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {locale === "ar" ? "تتبع أرباحك ومدفوعاتك" : "Track your earnings and payouts"}
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function TeacherRevenuePage() {
               refetchPayouts()
             }
           }}
-          className="flex items-center gap-2 rounded-xl bg-[#8B5CF6] text-white px-5 py-3 text-sm font-bold shadow-lg shadow-[#8B5CF6]/25 hover:bg-[#7C3AED] transition-colors disabled:opacity-70"
+          className="flex items-center gap-2 rounded-xl bg-primary text-white px-5 py-3 text-sm font-bold shadow-lg shadow-primary/25 hover:bg-primary-hover transition-colors disabled:opacity-70"
         >
           <Wallet className="w-4 h-4" />
           {requestingPayout ? (locale === "ar" ? "جاري..." : "Requesting...") : (locale === "ar" ? "طلب صرف" : "Request Payout")}
@@ -115,7 +115,7 @@ export default function TeacherRevenuePage() {
             key={stat.labelEn}
             variants={fadeUp}
             whileHover={{ y: -4, transition: { duration: 0.2 } }}
-            className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all"
+            className="rounded-2xl border border-line/60 bg-white p-5 shadow-sm hover:shadow-lg transition-all"
           >
             <div className="flex items-center justify-between mb-4">
               <div className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${stat.color} shadow-md`}>
@@ -124,12 +124,12 @@ export default function TeacherRevenuePage() {
               {stat.change && (
                 <div className="flex items-center gap-1 rounded-lg px-2 py-1 bg-emerald-50">
                   <ArrowUpRight className="w-3 h-3 text-emerald-500" />
-                  <span className="text-[10px] font-bold text-emerald-600">{stat.change}</span>
+                  <span className="text-xs font-bold text-emerald-600">{stat.change}</span>
                 </div>
               )}
             </div>
-            <p className="text-3xl font-extrabold text-[#0F172A]">{stat.value}</p>
-            <p className="text-xs text-[#94A3B8] mt-1 font-medium">
+            <p className="text-3xl font-extrabold text-ink">{stat.value}</p>
+            <p className="text-xs text-soft mt-1 font-medium">
               {locale === "ar" ? stat.labelAr : stat.labelEn}
             </p>
           </m.div>
@@ -140,17 +140,17 @@ export default function TeacherRevenuePage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="rounded-2xl border border-[#E2E8F0]/60 bg-gradient-to-br from-[#8B5CF6]/5 to-[#7C3AED]/5 p-5 shadow-sm"
+        className="rounded-2xl border border-line/60 bg-gradient-to-br from-primary/5 to-primary/5 p-5 shadow-sm"
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6]/10">
-            <CreditCard className="w-5 h-5 text-[#8B5CF6]" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+            <CreditCard className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <p className="text-sm font-bold text-[#0F172A]">
+            <p className="text-sm font-bold text-ink">
               {locale === "ar" ? "حصة الإيرادات" : "Revenue Share"}
             </p>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-soft">
               {locale === "ar"
                 ? "تحصل على 70% من كل عملية بيع. تحتفظ المنصة بـ 30% لتغطية التكاليف والتسويق."
                 : "You receive 70% of each sale. The platform retains 30% for costs and marketing."}
@@ -163,10 +163,10 @@ export default function TeacherRevenuePage() {
               initial={{ width: 0 }}
               animate={{ width: "70%" }}
               transition={{ duration: 1, delay: 0.5 }}
-              className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6]"
+              className="h-full rounded-full bg-primary"
             />
           </div>
-          <span className="text-sm font-bold text-[#8B5CF6]">70%</span>
+          <span className="text-sm font-bold text-primary">70%</span>
         </div>
       </m.div>
 
@@ -174,9 +174,9 @@ export default function TeacherRevenuePage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-6 shadow-sm"
+        className="rounded-2xl border border-line/60 bg-white p-6 shadow-sm"
       >
-        <h3 className="text-lg font-bold text-[#0F172A] mb-5">
+        <h3 className="text-lg font-bold text-ink mb-5">
           {locale === "ar" ? "الإيرادات حسب الدورة" : "Revenue by Course"}
         </h3>
         <div className="space-y-4">
@@ -188,12 +188,12 @@ export default function TeacherRevenuePage() {
               transition={{ delay: 0.3 + i * 0.08 }}
               className="flex items-center gap-4"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6]/10 shrink-0">
-                <BookOpen className="w-4 h-4 text-[#8B5CF6]" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 shrink-0">
+                <BookOpen className="w-4 h-4 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-1.5">
-                  <p className="text-sm font-bold text-[#0F172A] truncate">
+                  <p className="text-sm font-bold text-ink truncate">
                     {locale === "ar" ? course.titleAr : course.titleEn}
                   </p>
                   <span className="text-sm font-bold text-emerald-600 shrink-0 ms-2">
@@ -201,15 +201,15 @@ export default function TeacherRevenuePage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="flex-1 h-2 rounded-full bg-[#F1F5F9] overflow-hidden">
+                  <div className="flex-1 h-2 rounded-full bg-tint overflow-hidden">
                     <m.div
                       initial={{ width: 0 }}
                       animate={{ width: `${course.percentage}%` }}
                       transition={{ delay: 0.5 + i * 0.1, duration: 0.8 }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6]"
+                      className="h-full rounded-full bg-primary"
                     />
                   </div>
-                  <span className="text-[10px] text-[#94A3B8] font-medium shrink-0 w-8">
+                  <span className="text-xs text-soft font-medium shrink-0 w-8">
                     {course.percentage}%
                   </span>
                 </div>
@@ -223,13 +223,13 @@ export default function TeacherRevenuePage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25 }}
-        className="rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm overflow-hidden"
+        className="rounded-2xl border border-line/60 bg-white shadow-sm overflow-hidden"
       >
         <div className="flex items-center justify-between p-6 pb-0">
-          <h3 className="text-lg font-bold text-[#0F172A]">
+          <h3 className="text-lg font-bold text-ink">
             {locale === "ar" ? "سجل المدفوعات" : "Payout History"}
           </h3>
-          <button className="flex items-center gap-1.5 text-xs text-[#8B5CF6] font-semibold hover:text-[#7C3AED] transition-colors">
+          <button className="flex items-center gap-1.5 text-xs text-primary font-semibold hover:text-primary transition-colors">
             <Download className="w-3.5 h-3.5" />
             {locale === "ar" ? "تصدير" : "Export"}
           </button>
@@ -237,17 +237,17 @@ export default function TeacherRevenuePage() {
         <div className="overflow-x-auto p-6 pt-4">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-[#E2E8F0]/60">
-                <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
+              <tr className="border-b border-line/60">
+                <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider">
                   {locale === "ar" ? "التاريخ" : "Date"}
                 </th>
-                <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
+                <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider">
                   {locale === "ar" ? "المبلغ" : "Amount"}
                 </th>
-                <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden sm:table-cell">
+                <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider hidden sm:table-cell">
                   {locale === "ar" ? "الطريقة" : "Method"}
                 </th>
-                <th className="text-start pb-3 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
+                <th className="text-start pb-3 text-xs font-semibold text-soft uppercase tracking-wider">
                   {locale === "ar" ? "الحالة" : "Status"}
                 </th>
               </tr>
@@ -259,19 +259,19 @@ export default function TeacherRevenuePage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.35 + i * 0.05 }}
-                  className="border-b border-[#E2E8F0]/40"
+                  className="border-b border-line/40"
                 >
-                  <td className="py-3.5 text-sm text-[#64748B]">
+                  <td className="py-3.5 text-sm text-soft">
                     {locale === "ar" ? payout.dateAr : payout.dateEn}
                   </td>
-                  <td className="py-3.5 text-sm font-bold text-[#0F172A]">
+                  <td className="py-3.5 text-sm font-bold text-ink">
                     {formatCurrency(payout.amount)}
                   </td>
-                  <td className="py-3.5 text-sm text-[#64748B] hidden sm:table-cell">
+                  <td className="py-3.5 text-sm text-soft hidden sm:table-cell">
                     {payout.method}
                   </td>
                   <td className="py-3.5">
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-bold ${
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold ${
                       payout.statusEn === "Completed"
                         ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                         : "bg-amber-50 text-amber-700 border-amber-200"

@@ -154,7 +154,7 @@ export default function ProductDetailPage() {
     return (
       <>
         <Navbar />
-        <div className="min-h-screen bg-[#F8FAFC] pt-24 pb-16">
+        <div className="min-h-screen bg-mist pt-24 pb-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
             <div className="animate-pulse grid grid-cols-1 lg:grid-cols-2 gap-10">
               <div className="aspect-square bg-slate-200 rounded-2xl" />
@@ -236,7 +236,7 @@ export default function ProductDetailPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <div className="min-h-screen bg-[#F8FAFC] pt-24 pb-16">
+      <div className="min-h-screen bg-mist pt-24 pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           {/* Breadcrumb */}
           <m.div
@@ -274,7 +274,7 @@ export default function ProductDetailPage() {
               </div>
               {isDigital && (
                 <div className="absolute top-4 start-4">
-                  <span className="px-3 py-1.5 rounded-xl bg-violet-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-violet-500/25">
+                  <span className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-primary/25">
                     <FileDown className="w-4 h-4" /> {isAr ? "منتج رقمي" : "Digital Product"}
                   </span>
                 </div>
@@ -297,7 +297,7 @@ export default function ProductDetailPage() {
 
               {product.seller && (
                 <div className="flex items-center gap-2.5 mb-5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-50 text-medex-red text-sm font-bold">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-tint text-medex-red text-sm font-bold">
                     {product.seller.name.charAt(0)}
                   </div>
                   <span className="text-sm text-slate-500">{product.seller.name}</span>

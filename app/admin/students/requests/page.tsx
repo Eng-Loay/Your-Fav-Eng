@@ -135,10 +135,10 @@ export default function StudentRequestsPage() {
     <m.div variants={fadeUp} initial="initial" animate="animate" className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? "طلبات الطلاب" : "Student Requests"}
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-soft">
             {isAr ? "طلبات الدفع بانتظار موافقة الأدمن" : "Payment requests awaiting admin approval"}
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function StudentRequestsPage() {
         </Button>
       </div>
 
-      <div className="flex flex-wrap gap-2 rounded-xl bg-[#F1F5F9] p-1">
+      <div className="flex flex-wrap gap-2 rounded-xl bg-tint p-1">
         {[
           { v: "", ar: "الكل", en: "All" },
           { v: "PENDING", ar: "قيد الانتظار", en: "Pending" },
@@ -164,7 +164,7 @@ export default function StudentRequestsPage() {
             key={v || "all"}
             onClick={() => setStatusFilter(v)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-all ${
-              statusFilter === v ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B] hover:text-[#0F172A]"
+              statusFilter === v ? "bg-white text-ink shadow-sm" : "text-soft hover:text-ink"
             }`}
           >
             {isAr ? ar : en}
@@ -172,14 +172,14 @@ export default function StudentRequestsPage() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-line/60 bg-white shadow-sm">
         {items.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-[#64748B]">
+          <div className="flex flex-col items-center justify-center py-16 text-soft">
             <Send className="mb-4 h-12 w-12 opacity-50" />
             <p className="text-sm font-medium">{isAr ? "لا توجد طلبات" : "No requests"}</p>
           </div>
         ) : (
-          <div className="divide-y divide-[#E2E8F0]/60">
+          <div className="divide-y divide-line/60">
             {items.map((req) => {
               const isExpanded = expandedId === req.id
               return (
@@ -199,10 +199,10 @@ export default function StudentRequestsPage() {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="font-semibold text-[#0F172A]">
+                        <p className="font-semibold text-ink">
                           {req.user?.name ?? "—"} <span className="text-slate-500 font-normal">({req.user?.email ?? "—"})</span>
                         </p>
-                        <p className="mt-0.5 flex items-center gap-1.5 text-sm text-[#64748B]">
+                        <p className="mt-0.5 flex items-center gap-1.5 text-sm text-soft">
                           <BookOpen className="h-4 w-4 shrink-0" />
                           {locale === "ar" ? req.course?.titleAr ?? req.course?.title : req.course?.title}
                         </p>
@@ -404,12 +404,12 @@ export default function StudentRequestsPage() {
             animate={{ opacity: 1, scale: 1 }}
             className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
           >
-            <h3 className="text-lg font-bold text-[#0F172A]">{isAr ? "رفض الطلب" : "Reject Request"}</h3>
+            <h3 className="text-lg font-bold text-ink">{isAr ? "رفض الطلب" : "Reject Request"}</h3>
             <textarea
               value={rejectNotes}
               onChange={(e) => setRejectNotes(e.target.value)}
               placeholder={isAr ? "ملاحظة (اختياري)" : "Note (optional)"}
-              className="mt-4 w-full rounded-xl border border-[#E2E8F0] p-3 text-sm outline-none focus:border-primary"
+              className="mt-4 w-full rounded-xl border border-line p-3 text-sm outline-none focus:border-primary"
               rows={3}
             />
             <div className="mt-4 flex justify-end gap-2">

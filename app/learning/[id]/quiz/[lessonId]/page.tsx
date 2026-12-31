@@ -80,13 +80,13 @@ export default function LessonQuizPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]" dir={dir}>
+    <div className="min-h-screen bg-mist" dir={dir}>
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white px-4 py-3 shadow-sm">
+      <header className="sticky top-0 z-30 border-b border-line bg-white px-4 py-3 shadow-sm">
         <div className="mx-auto flex max-w-4xl items-center justify-between">
           <Link
             href={`/learning/${courseId}`}
-            className="flex items-center gap-2 text-sm font-medium text-[#64748B] hover:text-primary"
+            className="flex items-center gap-2 text-sm font-medium text-soft hover:text-primary"
           >
             <BackIcon className="h-4 w-4" />
             {locale === "ar" ? "العودة للدورة" : "Back to Course"}
@@ -106,10 +106,10 @@ export default function LessonQuizPage() {
           <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-[#E2E8F0] bg-white p-12 text-center"
+            className="rounded-2xl border border-line bg-white p-12 text-center"
           >
-            <ClipboardCheck className="mx-auto mb-4 h-16 w-16 text-[#94A3B8]" />
-            <p className="text-[#64748B]">
+            <ClipboardCheck className="mx-auto mb-4 h-16 w-16 text-soft" />
+            <p className="text-soft">
               {locale === "ar" ? "لا توجد أسئلة في هذا الاختبار" : "No questions in this quiz"}
             </p>
             <Button
@@ -124,13 +124,13 @@ export default function LessonQuizPage() {
           <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8"
+            className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8"
           >
-            <div className="mb-6 border-b border-[#E2E8F0] pb-6">
-              <h1 className="text-xl font-bold text-[#0F172A] sm:text-2xl">
+            <div className="mb-6 border-b border-line pb-6">
+              <h1 className="text-xl font-bold text-ink sm:text-2xl">
                 {locale === "ar" ? "اختبار الدرس" : "Lesson Quiz"}
               </h1>
-              <p className="mt-0.5 text-sm text-[#64748B]">
+              <p className="mt-0.5 text-sm text-soft">
                 {quizQuestions.length} {locale === "ar" ? "أسئلة" : "questions"}
               </p>
             </div>

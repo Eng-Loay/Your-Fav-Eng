@@ -355,16 +355,16 @@ export default function LiveGamePage() {
 
   if (phase === "loading") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#0b0b1f]">
-        <Loader2 className="h-8 w-8 animate-spin text-purple-400" />
-        <p className="text-sm text-white/60">{locale === "ar" ? "جاري التحميل..." : "Loading..."}</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-navy">
+        <Loader2 className="h-8 w-8 animate-spin text-sun" />
+        <p className="text-sm text-white/80">{locale === "ar" ? "جاري التحميل..." : "Loading..."}</p>
       </div>
     )
   }
 
   if (phase === "no-game" || phase === "error") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#0b0b1f] px-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-navy px-6 text-center">
         <Gamepad2 className="h-12 w-12 text-white/30" />
         <p className="text-sm text-white/70">
           {phase === "no-game"
@@ -384,11 +384,11 @@ export default function LiveGamePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0b1f] text-white">
+    <div className="min-h-screen bg-navy text-white">
       <div className="mx-auto max-w-2xl px-4 py-6">
         <Link
           href={`/learning/${courseId}`}
-          className="mb-4 inline-flex items-center gap-1.5 text-xs text-white/50 hover:text-white/80"
+          className="mb-4 inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-white/80"
         >
           <BackIcon className="h-3.5 w-3.5" />
           {locale === "ar" ? "رجوع للدرس" : "Back to lesson"}
@@ -405,7 +405,7 @@ export default function LiveGamePage() {
           <button
             type="button"
             onClick={() => setMusicOn((v) => !v)}
-            className="fixed end-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white/70 backdrop-blur hover:text-white"
+            className="fixed end-3 top-1 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white/70 hover:text-white"
             aria-label={locale === "ar" ? "كتم/تشغيل الموسيقى" : "Toggle music"}
           >
             {musicOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
@@ -413,14 +413,14 @@ export default function LiveGamePage() {
         )}
 
         {phase === "lobby" && (
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-purple-500">
-              <Users className="h-8 w-8 text-white" />
+          <div className="rounded-2xl border border-white/15 bg-white/10 p-8 text-center">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-sun">
+              <Users className="h-8 w-8 text-navy" />
             </div>
             <h2 className="mb-2 text-lg font-bold">
               {locale === "ar" ? "في انتظار المعلم يبدأ اللعبة" : "Waiting for the teacher to start"}
             </h2>
-            <p className="text-sm text-white/50">
+            <p className="text-sm text-white/80">
               {locale === "ar"
                 ? `أنت جوه الانتظار — عدد الطلاب: ${lobbyCount}`
                 : `You're in the lobby — students waiting: ${lobbyCount}`}
@@ -430,22 +430,22 @@ export default function LiveGamePage() {
 
         {(phase === "playing" || phase === "feedback") && question && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur">
+            <div className="flex items-center justify-between rounded-2xl border border-white/15 bg-white/10 px-4 py-3">
               <div className="flex items-center gap-1.5 text-sm font-bold text-amber-400">
                 <Flame className="h-4 w-4" /> {streak}
               </div>
               <div className="flex items-center gap-1.5 text-sm font-bold">
-                <Timer className="h-4 w-4 text-cyan-400" />
+                <Timer className="h-4 w-4 text-sun" />
                 <span className={cn(timeLeft <= 5 && "text-red-400")}>{timeLeft}s</span>
               </div>
-              <div className="rounded-full bg-purple-500/20 px-3 py-1 text-sm font-bold text-purple-300">
+              <div className="rounded-full bg-sun px-3 py-1 text-sm font-bold text-navy">
                 {score} {locale === "ar" ? "نقطة" : "pts"}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-6">
               <div className="mb-4 flex items-center justify-between">
-                <span className="rounded-lg bg-gradient-to-r from-purple-500 to-cyan-500 px-2.5 py-1 text-xs font-bold">
+                <span className="rounded-lg bg-primary px-2.5 py-1 text-xs font-bold">
                   #{question.order + 1}
                 </span>
                 <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-xs font-bold text-amber-300">
@@ -491,19 +491,19 @@ export default function LiveGamePage() {
         )}
 
         {phase === "waiting" && (
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur">
-            <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-purple-400" />
+          <div className="rounded-2xl border border-white/15 bg-white/10 p-8 text-center">
+            <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-sun" />
             <h2 className="mb-2 text-lg font-bold">
               {locale === "ar" ? "خلصت الأسئلة! في انتظار الباقيين" : "You're done! Waiting for others"}
             </h2>
-            <p className="text-sm text-white/50">
+            <p className="text-sm text-white/80">
               {locale === "ar" ? `نقاطك: ${score}` : `Your score: ${score}`}
             </p>
           </div>
         )}
 
         {phase === "ended" && (
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+          <div className="rounded-2xl border border-white/15 bg-white/10 p-6">
             <div className="mb-4 flex items-center gap-2">
               <Trophy className="h-5 w-5 text-amber-400" />
               <h2 className="text-lg font-bold">{locale === "ar" ? "النتيجة النهائية" : "Final Results"}</h2>
@@ -523,13 +523,13 @@ export default function LiveGamePage() {
                     </span>
                     <span className="text-sm font-medium">{row.name}</span>
                   </div>
-                  <span className="text-sm font-bold text-purple-300">{row.score} {locale === "ar" ? "نقطة" : "pts"}</span>
+                  <span className="text-sm font-bold text-sun">{row.score} {locale === "ar" ? "نقطة" : "pts"}</span>
                 </div>
               ))}
             </div>
             <Button
               onClick={() => router.push(`/learning/${courseId}`)}
-              className="mt-5 w-full gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500"
+              className="mt-5 h-[52px] w-full gap-2 rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover"
             >
               {locale === "ar" ? "رجوع للدرس" : "Back to lesson"}
             </Button>
@@ -556,12 +556,12 @@ function QuestionInput({
   const [blankValues, setBlankValues] = useState<Record<string, string>>({})
 
   const tileColors = [
-    "bg-red-500 hover:bg-red-600",
-    "bg-blue-500 hover:bg-blue-600",
-    "bg-amber-500 hover:bg-amber-600",
-    "bg-emerald-500 hover:bg-emerald-600",
-    "bg-purple-500 hover:bg-purple-600",
-    "bg-cyan-500 hover:bg-cyan-600",
+    "bg-red-600 hover:bg-red-700",
+    "bg-blue-600 hover:bg-blue-500",
+    "bg-amber-700 hover:bg-amber-800",
+    "bg-emerald-700 hover:bg-emerald-800",
+    "bg-purple-600 hover:bg-purple-700",
+    "bg-cyan-700 hover:bg-cyan-800",
   ]
 
   if (question.type === "mc") {
@@ -572,7 +572,7 @@ function QuestionInput({
             key={opt.id}
             onClick={() => onSubmit({ selected: opt.id })}
             className={cn(
-              "rounded-xl px-4 py-4 text-start text-sm font-bold text-white transition-transform hover:scale-[1.02]",
+              "rounded-xl min-h-[60px] px-4 py-4 text-start text-base font-bold text-white transition-transform hover:scale-[1.02]",
               tileColors[i % tileColors.length]
             )}
           >
@@ -598,7 +598,7 @@ function QuestionInput({
                   )
                 }
                 className={cn(
-                  "rounded-xl px-4 py-4 text-start text-sm font-bold text-white transition-all",
+                  "rounded-xl min-h-[60px] px-4 py-4 text-start text-base font-bold text-white transition-all",
                   tileColors[i % tileColors.length],
                   isChecked ? "ring-4 ring-white" : "opacity-90"
                 )}
@@ -611,7 +611,7 @@ function QuestionInput({
         <Button
           onClick={() => onSubmit({ selected: multiSelected })}
           disabled={multiSelected.length === 0}
-          className="w-full rounded-xl bg-gradient-to-r from-pink-500 to-purple-500"
+          className="h-[52px] w-full rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover"
         >
           {locale === "ar" ? "تأكيد الإجابة" : "Submit Answer"}
         </Button>
@@ -624,13 +624,13 @@ function QuestionInput({
       <div className="grid grid-cols-2 gap-3">
         <button
           onClick={() => onSubmit({ selected: true })}
-          className="rounded-xl bg-emerald-500 py-8 text-2xl font-black text-white hover:bg-emerald-600"
+          className="rounded-xl bg-emerald-700 py-8 text-2xl font-black text-white hover:bg-emerald-800"
         >
           {locale === "ar" ? "صح" : "TRUE"}
         </button>
         <button
           onClick={() => onSubmit({ selected: false })}
-          className="rounded-xl bg-red-500 py-8 text-2xl font-black text-white hover:bg-red-600"
+          className="rounded-xl bg-red-600 py-8 text-2xl font-black text-white hover:bg-red-700"
         >
           {locale === "ar" ? "خطأ" : "FALSE"}
         </button>
@@ -653,7 +653,7 @@ function QuestionInput({
         <Button
           onClick={() => onSubmit({ text: textAnswer })}
           disabled={!textAnswer.trim()}
-          className="w-full rounded-xl bg-gradient-to-r from-pink-500 to-purple-500"
+          className="h-[52px] w-full rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover"
         >
           {locale === "ar" ? "تأكيد الإجابة" : "Submit Answer"}
         </Button>
@@ -673,7 +673,7 @@ function QuestionInput({
             <select
               value={assignments[item.id] ?? ""}
               onChange={(e) => setAssignments((prev) => ({ ...prev, [item.id]: e.target.value }))}
-              className="rounded-lg border border-white/20 bg-[#1a1a35] px-3 py-2 text-sm text-white"
+              className="rounded-lg border border-white/20 bg-ink px-3 py-2 text-sm text-white"
             >
               <option value="">-- {locale === "ar" ? "اختر" : "Choose"} --</option>
               {labelList.map((l: { id: string; label: string }) => (
@@ -687,7 +687,7 @@ function QuestionInput({
         <Button
           onClick={() => onSubmit({ assignments })}
           disabled={!allAssigned}
-          className="w-full rounded-xl bg-gradient-to-r from-pink-500 to-purple-500"
+          className="h-[52px] w-full rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover"
         >
           {locale === "ar" ? "تأكيد الإجابة" : "Submit Answer"}
         </Button>
@@ -714,7 +714,7 @@ function QuestionInput({
                   value={blankValues[key] ?? ""}
                   onChange={(e) => setBlankValues((prev) => ({ ...prev, [key]: e.target.value }))}
                   placeholder={blank?.label || "..."}
-                  className="mx-1 w-32 rounded-lg border border-purple-400/50 bg-purple-500/20 px-2 py-1 text-center text-sm text-white"
+                  className="mx-1 w-32 rounded-lg border border-sun/60 bg-white/10 px-2 py-1 text-center text-sm text-white"
                 />
               )
             }
@@ -724,7 +724,7 @@ function QuestionInput({
         <Button
           onClick={() => onSubmit({ blanks: blankValues })}
           disabled={!allFilled}
-          className="w-full rounded-xl bg-gradient-to-r from-pink-500 to-purple-500"
+          className="h-[52px] w-full rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover"
         >
           {locale === "ar" ? "تأكيد الإجابة" : "Submit Answer"}
         </Button>

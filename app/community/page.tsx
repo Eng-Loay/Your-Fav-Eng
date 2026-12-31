@@ -279,12 +279,12 @@ export default function CommunityPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-8"
           >
-            <div className="inline-flex items-center gap-2 bg-red-50 text-medex-red px-4 py-2 rounded-full text-sm font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 bg-tint text-medex-red px-4 py-2 rounded-full text-sm font-semibold mb-4">
               <Users className="w-4 h-4" />
-              {isAr ? "مجتمع PDS" : "PDS Community"}
+              {isAr ? "مجتمع المنصة" : "Community"}
             </div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              {isAr ? "مجتمع المحتوى والتعلم" : "Content & learning community"}
+              {isAr ? "مجتمع الطلاب" : "Student community"}
             </h1>
             <p className="text-gray-500 max-w-md mx-auto">
               {isAr
@@ -298,12 +298,10 @@ export default function CommunityPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="grid grid-cols-3 gap-3 mb-6"
+            className="mb-6"
           >
             {[
-              { icon: Users, label: isAr ? "الأعضاء" : "Members", value: "500+", color: "text-medex-red bg-red-50" },
-              { icon: TrendingUp, label: isAr ? "المنشورات" : "Posts", value: `${posts.length}+`, color: "text-blue-600 bg-blue-50" },
-              { icon: Award, label: isAr ? "الخبراء" : "Experts", value: "50+", color: "text-emerald-600 bg-emerald-50" },
+              { icon: TrendingUp, label: isAr ? "المنشورات" : "Posts", value: String(posts.length), color: "text-blue-600 bg-blue-50" },
             ].map((stat, i) => (
               <div key={i} className="bg-white rounded-2xl p-4 border border-gray-100 text-center">
                 <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl ${stat.color} mb-2`}>
@@ -551,7 +549,7 @@ function PostCard({
         : (isAr ? "عضو" : "Member")
 
   const roleBadgeColor = post.author.role === "ADMIN"
-    ? "bg-red-50 text-medex-red"
+    ? "bg-tint text-medex-red"
     : post.author.role === "TEACHER" || post.author.role === "INSTRUCTOR"
       ? "bg-blue-50 text-blue-600"
       : "bg-gray-50 text-gray-400"
@@ -577,7 +575,7 @@ function PostCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="text-sm font-bold text-gray-900 truncate">{post.author.name}</span>
-            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${roleBadgeColor}`}>
+            <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${roleBadgeColor}`}>
               {roleLabel}
             </span>
           </div>
@@ -652,7 +650,7 @@ function PostCard({
           onClick={() => onToggleLike(post.id)}
           className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-medium transition-colors ${
             post.isLiked
-              ? "text-medex-red bg-red-50/50"
+              ? "text-medex-red bg-tint/50"
               : "text-gray-500 hover:bg-gray-50"
           }`}
         >
@@ -736,7 +734,7 @@ function PostCard({
                           {cAvatar ? (
                             <Image src={cAvatar} alt="" fill className="object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-gray-300 text-white text-[10px] font-bold">
+                            <div className="w-full h-full flex items-center justify-center bg-gray-300 text-white text-xs font-bold">
                               {c.author.name.charAt(0).toUpperCase()}
                             </div>
                           )}
@@ -744,7 +742,7 @@ function PostCard({
                         <div className="bg-white rounded-xl px-3 py-2 border border-gray-100 flex-1">
                           <span className="text-xs font-bold text-gray-800">{c.author.name}</span>
                           <p className="text-xs text-gray-600 mt-0.5">{c.content}</p>
-                          <span className="text-[10px] text-gray-300 mt-1 block">{timeAgo(c.createdAt, isAr)}</span>
+                          <span className="text-xs text-gray-300 mt-1 block">{timeAgo(c.createdAt, isAr)}</span>
                         </div>
                       </div>
                     )

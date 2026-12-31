@@ -1,7 +1,7 @@
 import React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
-import { inter, cairo, montserrat, spaceGrotesk } from "@/lib/fonts"
+import { alexandria } from "@/lib/fonts"
 import { I18nProvider } from "@/lib/i18n"
 import { StoreProvider } from "@/lib/store"
 import { AppearanceProvider } from "@/components/providers/AppearanceProvider"
@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" dir="ltr" suppressHydrationWarning className={`${inter.variable} ${cairo.variable} ${spaceGrotesk.variable} ${montserrat.variable}`}>
-      <body className={`${inter.className} antialiased`} suppressHydrationWarning>
+    <html lang="en" dir="ltr" suppressHydrationWarning className={alexandria.variable}>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <I18nProvider>
           <StoreProvider>
             <MotionProvider>

@@ -8,7 +8,7 @@ import { ArrowRight, BookOpen, Calendar } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 import { api } from "@/hooks/use-api"
 import { usePlatformCurrency } from "@/hooks/use-platform-currency"
-import { getMembershipPackageImage, MEMBERSHIP_PACKAGE_IMAGES } from "@/lib/membership-package-images"
+import { getMembershipPackageImage } from "@/lib/membership-package-images"
 import { portraitAwareObjectClass } from "@/lib/brand-assets"
 
 interface MembershipPackage {
@@ -45,7 +45,7 @@ export function MarketingMembershipPackages() {
     return () => { mounted = false }
   }, [])
 
-  if (loaded && packages.length === 0) return null
+  if (!loaded || packages.length === 0) return null
 
   return (
     <section className="py-12 sm:py-16 lg:py-24 mds-tonal-layering-2" id="packages">
@@ -56,9 +56,6 @@ export function MarketingMembershipPackages() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-mds-tertiary">
-              {t("marketing.packagesTitle")}
-            </p>
             <h2 className="mb-4 font-display text-4xl font-bold tracking-tight text-mds-on-background md:text-5xl">
               {t("marketing.productTitle")}
             </h2>
@@ -74,21 +71,7 @@ export function MarketingMembershipPackages() {
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {(packages.length > 0 ? packages : [
-            {
-              id: "1",
-              title: "Programming & AI Course",
-              titleAr: "دورة البرمجة والذكاء الاصطناعي",
-              description: "A Programming & AI course for 2nd-year secondary (baccalaureate) students, taught by Eng. Loay Essam.",
-              descriptionAr: "دورة في البرمجة والذكاء الاصطناعي لطلاب الصف الثاني الثانوي (بكالوريا)، مع المهندس لؤي عصام.",
-              price: 800,
-              currency: "EGP",
-              courseCount: 4,
-              level: "Full Course",
-              duration: "Monthly",
-              image: MEMBERSHIP_PACKAGE_IMAGES.Associate,
-            },
-          ]).map((pkg, i) => {
+          {packages.map((pkg, i) => {
             const imageSrc = getMembershipPackageImage(pkg)
             const displayTitle = (isAr && pkg.titleAr) || pkg.title
             const displayDescription = (isAr && pkg.descriptionAr) || pkg.description

@@ -62,7 +62,7 @@ export default function PartnersSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <Badge className="mb-4 border-medex-red/20 bg-red-50 text-medex-red hover:bg-red-50 px-4 py-1.5 text-sm font-semibold">
+          <Badge className="mb-4 border-medex-red/20 bg-tint text-medex-red hover:bg-tint px-4 py-1.5 text-sm font-semibold">
             <Handshake className="w-4 h-4 mr-1.5" />
             {isAr ? "شركاؤنا" : "Our Partners"}
           </Badge>

@@ -72,10 +72,10 @@ export default function NotificationsPage() {
     <div dir={dir} className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? "الإشعارات" : "Notifications"}
           </h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-soft">
             {unreadCount > 0
               ? isAr
                 ? `لديك ${unreadCount} إشعار غير مقروء`
@@ -107,13 +107,13 @@ export default function NotificationsPage() {
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] py-16"
+          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-mist py-16"
         >
-          <Inbox className="mb-4 h-16 w-16 text-[#94A3B8]" />
-          <h3 className="text-lg font-bold text-[#0F172A]">
+          <Inbox className="mb-4 h-16 w-16 text-soft" />
+          <h3 className="text-lg font-bold text-ink">
             {isAr ? "لا توجد إشعارات" : "No notifications yet"}
           </h3>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-soft">
             {isAr ? "ستظهر الإشعارات الجديدة هنا" : "New notifications will appear here"}
           </p>
         </m.div>
@@ -121,24 +121,24 @@ export default function NotificationsPage() {
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-sm"
+          className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm"
         >
-          <div className="divide-y divide-[#E2E8F0]">
+          <div className="divide-y divide-line">
             {notifications.map((n) => (
               <div
                 key={n.id}
-                className={`flex items-start gap-4 p-4 transition-colors hover:bg-[#F8FAFC] ${
+                className={`flex items-start gap-4 p-4 transition-colors hover:bg-mist ${
                   !n.read ? "bg-blue-50/40" : ""
                 }`}
               >
                 <div className="mt-1 flex-shrink-0">
                   <div
                     className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-                      !n.read ? "bg-primary/10" : "bg-[#F1F5F9]"
+                      !n.read ? "bg-primary/10" : "bg-tint"
                     }`}
                   >
                     <Bell
-                      className={`h-4 w-4 ${!n.read ? "text-primary" : "text-[#94A3B8]"}`}
+                      className={`h-4 w-4 ${!n.read ? "text-primary" : "text-soft"}`}
                     />
                   </div>
                 </div>
@@ -148,17 +148,17 @@ export default function NotificationsPage() {
                       <span className={`h-2 w-2 rounded-full ${typeColor(n.type)}`} />
                       <p
                         className={`text-sm font-semibold ${
-                          !n.read ? "text-[#0F172A]" : "text-[#64748B]"
+                          !n.read ? "text-ink" : "text-soft"
                         }`}
                       >
                         {n.title}
                       </p>
                     </div>
-                    <span className="flex-shrink-0 text-xs text-[#94A3B8]">
+                    <span className="flex-shrink-0 text-xs text-soft">
                       {formatDate(n.createdAt)}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-[#64748B] leading-relaxed">{n.message}</p>
+                  <p className="mt-1 text-sm text-soft leading-relaxed">{n.message}</p>
                   {!n.read && (
                     <button
                       onClick={() => handleMarkAsRead(n.id)}

@@ -90,7 +90,7 @@ export default function CertificatesPage() {
             transition={{ delay: i * 0.15 }}
             className="bg-white rounded-[20px] border border-border overflow-hidden hover:shadow-lg transition-shadow"
           >
-            <div className="bg-gradient-to-r from-primary to-primary/90 p-6">
+            <div className="bg-primary p-6">
               <div className="flex items-center gap-3">
                 <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
                   <Award className="w-7 h-7 text-white" />
@@ -136,7 +136,7 @@ export default function CertificatesPage() {
                   {locale === "ar" ? "طباعة" : "Print"}
                 </Button>
                 <Button
-                  className="bg-gradient-to-r from-primary to-primary/90 text-white gap-2"
+                  className="bg-primary text-white gap-2"
                   size="sm"
                   onClick={() => handleDownload(cert.id, cert.certNumber)}
                   disabled={!cert.id || !!downloading}

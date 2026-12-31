@@ -84,8 +84,8 @@ function QuestionBankPickerModal({
     >
       <div className="p-5 border-b border-slate-100 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-xl bg-violet-100 flex items-center justify-center">
-            <BookOpen className="w-5 h-5 text-violet-600" />
+          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <BookOpen className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h3 className="text-lg font-bold text-slate-900">بنك الأسئلة</h3>
@@ -110,10 +110,10 @@ function QuestionBankPickerModal({
                 key={item.id}
                 onClick={() => toggle(item.id)}
                 className={`w-full flex items-center gap-3 p-4 rounded-xl border-2 transition-all text-start ${
-                  selected.has(item.id) ? "border-violet-500 bg-violet-50" : "border-slate-200 hover:border-slate-300"
+                  selected.has(item.id) ? "border-primary bg-primary/5" : "border-slate-200 hover:border-slate-300"
                 }`}
               >
-                <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${selected.has(item.id) ? "border-violet-500 bg-violet-500" : "border-slate-300"}`}>
+                <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${selected.has(item.id) ? "border-primary bg-primary" : "border-slate-300"}`}>
                   {selected.has(item.id) && <Check className="w-3 h-3 text-white" />}
                 </div>
                 <p className="flex-1 text-sm font-medium text-slate-800 line-clamp-2">{item.questionAr || item.question}</p>
@@ -125,7 +125,7 @@ function QuestionBankPickerModal({
       {items.length > 0 && (
         <div className="p-5 border-t border-slate-100 flex justify-between items-center">
           <span className="text-sm text-slate-500">{selected.size} أسئلة محددة</span>
-          <Button onClick={handleAdd} disabled={selected.size === 0} className="rounded-xl bg-violet-600 hover:bg-violet-700">
+          <Button onClick={handleAdd} disabled={selected.size === 0} className="rounded-xl bg-primary hover:bg-primary-hover">
             إضافة كاختبار
           </Button>
         </div>
@@ -639,9 +639,9 @@ export default function TeacherContentBuilderPage() {
   const lessonTypeConfig: Record<string, { label: string; icon: React.ElementType; color: string }> = {
     video: { label: "فيديو", icon: PlayCircle, color: "text-blue-500 bg-blue-50" },
     text: { label: "نص", icon: FileText, color: "text-emerald-500 bg-emerald-50" },
-    quiz: { label: "اختبار", icon: ClipboardList, color: "text-violet-500 bg-violet-50" },
+    quiz: { label: "اختبار", icon: ClipboardList, color: "text-primary bg-primary/5" },
     pdf: { label: "PDF", icon: FileText, color: "text-red-500 bg-red-50" },
-    game: { label: "لعبة", icon: Gamepad2, color: "text-pink-500 bg-pink-50" },
+    game: { label: "لعبة", icon: Gamepad2, color: "text-navy bg-sun-soft" },
     assignment: { label: "واجب", icon: NotebookPen, color: "text-orange-500 bg-orange-50" },
   }
 
@@ -664,14 +664,14 @@ export default function TeacherContentBuilderPage() {
             {lesson.title || "درس بدون عنوان"}
           </p>
           <div className="flex items-center gap-2 mt-0.5">
-            <span className="text-[10px] text-slate-400">{typeConf.label}</span>
+            <span className="text-xs text-slate-400">{typeConf.label}</span>
             {lesson.duration > 0 && (
-              <span className="text-[10px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 {lesson.duration} دقيقة
               </span>
             )}
             {lesson.isFree && (
-              <Badge className="text-[9px] bg-emerald-50 text-emerald-600 hover:bg-emerald-50 px-1.5 py-0">
+              <Badge className="text-xs bg-emerald-50 text-emerald-600 hover:bg-emerald-50 px-1.5 py-0">
                 مجاني
               </Badge>
             )}
@@ -681,7 +681,7 @@ export default function TeacherContentBuilderPage() {
           {lesson.type === "game" && isSavedId(lesson.id) && (
             <Link
               href={`/teacher-dashboard/games/${lesson.id}/host`}
-              className="p-1.5 rounded-lg hover:bg-pink-50 text-pink-500"
+              className="p-1.5 rounded-lg hover:bg-primary/5 text-primary"
               title="استضافة اللعبة"
             >
               <Play className="w-3.5 h-3.5" />
@@ -761,7 +761,7 @@ export default function TeacherContentBuilderPage() {
         onClick={() => addLesson(sectionId, "quiz", subsectionId)}
         className="gap-1.5 rounded-lg text-xs h-8"
       >
-        <ClipboardList className="w-3.5 h-3.5 text-violet-500" />
+        <ClipboardList className="w-3.5 h-3.5 text-primary" />
         اختبار
       </Button>
       <Button
@@ -779,7 +779,7 @@ export default function TeacherContentBuilderPage() {
         onClick={() => addLesson(sectionId, "game", subsectionId)}
         className="gap-1.5 rounded-lg text-xs h-8"
       >
-        <Gamepad2 className="w-3.5 h-3.5 text-pink-500" />
+        <Gamepad2 className="w-3.5 h-3.5 text-primary" />
         لعبة
       </Button>
       <Button
@@ -804,9 +804,9 @@ export default function TeacherContentBuilderPage() {
         variant="outline"
         size="sm"
         onClick={() => openQuestionBank(sectionId, subsectionId)}
-        className="gap-1.5 rounded-lg text-xs h-8 border-violet-200 text-violet-700 hover:bg-violet-50"
+        className="gap-1.5 rounded-lg text-xs h-8 border-primary/30 text-primary hover:bg-primary/5"
       >
-        <BookOpen className="w-3.5 h-3.5 text-violet-500" />
+        <BookOpen className="w-3.5 h-3.5 text-primary" />
         استورد من بنك الأسئلة
       </Button>
     </div>
@@ -902,7 +902,7 @@ export default function TeacherContentBuilderPage() {
                   <span className="text-sm font-bold text-slate-900 truncate">{section.title}</span>
                 )}
               </button>
-              <Badge variant="secondary" className="text-[10px] shrink-0">
+              <Badge variant="secondary" className="text-xs shrink-0">
                 {section.lessons.length + section.subsections.reduce((a, sub) => a + sub.lessons.length, 0)} درس
               </Badge>
               {isSavedId(section.id) && (
@@ -989,7 +989,7 @@ export default function TeacherContentBuilderPage() {
                               <span className="text-xs font-bold text-slate-800 truncate">{sub.title}</span>
                             )}
                           </button>
-                          <Badge variant="secondary" className="text-[9px] shrink-0">
+                          <Badge variant="secondary" className="text-xs shrink-0">
                             {sub.lessons.length} درس
                           </Badge>
                           <button

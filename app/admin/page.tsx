@@ -169,15 +169,15 @@ export default function AdminDashboard() {
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">
+          <h1 className="text-2xl font-bold text-ink">
             {isAr ? `مرحباً، ${safeStr(user?.name, "المسؤول")}` : `Welcome, ${safeStr(user?.name, "Admin")}`} 👋
           </h1>
-          <p className="text-sm text-[#64748B] mt-1">
+          <p className="text-sm text-soft mt-1">
             {isAr ? "إليك نظرة عامة على أداء المنصة" : "Here's an overview of your platform performance"}
           </p>
         </div>
         {lastUpdated && (
-          <div className="flex items-center gap-2 text-xs text-[#94A3B8] bg-white rounded-xl px-3 py-2 border border-[#E2E8F0]/60">
+          <div className="flex items-center gap-2 text-xs text-soft bg-white rounded-xl px-3 py-2 border border-line/60">
             <Clock className="w-3.5 h-3.5" />
             {isAr ? `آخر تحديث: ${lastUpdated}` : `Last updated: ${lastUpdated}`}
           </div>
@@ -198,7 +198,7 @@ export default function AdminDashboard() {
                 key={i}
                 variants={fadeUp}
                 whileHover={{ y: -2 }}
-                className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between">
                   <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${stat.bg} ${stat.iconClass}`}>
@@ -220,16 +220,16 @@ export default function AdminDashboard() {
                   )}
                 </div>
                 <div className="mt-3">
-                  <p className="text-2xl font-bold text-[#0F172A]">{stat.value}</p>
-                  <p className="text-xs text-[#94A3B8] mt-0.5">{stat.label}</p>
+                  <p className="text-2xl font-bold text-ink">{stat.value}</p>
+                  <p className="text-xs text-soft mt-0.5">{stat.label}</p>
                 </div>
               </m.div>
             )})}
           </m.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-            <m.div variants={fadeUp} className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm xl:col-span-1">
-              <h3 className="text-sm font-bold text-[#0F172A] mb-4">
+            <m.div variants={fadeUp} className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm xl:col-span-1">
+              <h3 className="text-sm font-bold text-ink mb-4">
                 {isAr ? "الإيرادات الشهرية" : "Monthly Revenue"}
               </h3>
               {revenueLoading ? (
@@ -244,22 +244,22 @@ export default function AdminDashboard() {
                         initial={{ height: 0 }}
                         animate={{ height: `${maxRevenue ? (d.value / maxRevenue) * 140 : 0}px` }}
                         transition={{ delay: i * 0.05, duration: 0.5, ease: "easeOut" }}
-                        className="w-full rounded-t-md bg-gradient-to-t from-primary to-primary/90 min-h-[4px] hover:opacity-80 transition-opacity cursor-pointer"
+                        className="w-full rounded-t-md bg-primary min-h-[4px] hover:opacity-80 transition-opacity cursor-pointer"
                         title={formatCurrency(d.value)}
                       />
-                      <span className="text-[9px] text-[#94A3B8]">{(d.month ?? "").slice(0, 1)}</span>
+                      <span className="text-xs text-soft">{(d.month ?? "").slice(0, 1)}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="h-[180px] flex items-center justify-center text-sm text-[#94A3B8]">
+                <div className="h-[180px] flex items-center justify-center text-sm text-soft">
                   {isAr ? "لا توجد بيانات" : "No data yet"}
                 </div>
               )}
             </m.div>
 
-            <m.div variants={fadeUp} className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm xl:col-span-1">
-              <h3 className="text-sm font-bold text-[#0F172A] mb-4">
+            <m.div variants={fadeUp} className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm xl:col-span-1">
+              <h3 className="text-sm font-bold text-ink mb-4">
                 {isAr ? "نمو المستخدمين" : "User Growth"}
               </h3>
               {userGrowthLoading ? (
@@ -274,22 +274,22 @@ export default function AdminDashboard() {
                         initial={{ height: 0 }}
                         animate={{ height: `${maxGrowth ? (d.value / maxGrowth) * 140 : 0}px` }}
                         transition={{ delay: i * 0.08, duration: 0.5, ease: "easeOut" }}
-                        className="w-full rounded-t-md bg-gradient-to-t from-[#8B5CF6] to-[#A78BFA] min-h-[4px] hover:opacity-80 transition-opacity cursor-pointer"
+                        className="w-full rounded-t-md bg-primary min-h-[4px] hover:opacity-80 transition-opacity cursor-pointer"
                         title={`${d.value} users`}
                       />
-                      <span className="text-[9px] text-[#94A3B8]">{(d.month ?? "").slice(0, 3)}</span>
+                      <span className="text-xs text-soft">{(d.month ?? "").slice(0, 3)}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="h-[180px] flex items-center justify-center text-sm text-[#94A3B8]">
+                <div className="h-[180px] flex items-center justify-center text-sm text-soft">
                   {isAr ? "لا توجد بيانات" : "No data yet"}
                 </div>
               )}
             </m.div>
 
-            <m.div variants={fadeUp} className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm xl:col-span-1">
-              <h3 className="text-sm font-bold text-[#0F172A] mb-4">
+            <m.div variants={fadeUp} className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm xl:col-span-1">
+              <h3 className="text-sm font-bold text-ink mb-4">
                 {isAr ? "تسجيلات الدورات" : "Course Enrollments"}
               </h3>
               {courseEnrollData.length > 0 ? (
@@ -303,14 +303,14 @@ export default function AdminDashboard() {
                         className="w-full rounded-t-md bg-gradient-to-t from-[#059669] to-[#34D399] min-h-[4px] hover:opacity-80 transition-opacity cursor-pointer"
                         title={`${d.value} enrollments`}
                       />
-                      <span className="text-[9px] text-[#94A3B8] truncate w-full text-center">
+                      <span className="text-xs text-soft truncate w-full text-center">
                         {(d.name ?? "").slice(0, 6)}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="h-[180px] flex items-center justify-center text-sm text-[#94A3B8]">
+                <div className="h-[180px] flex items-center justify-center text-sm text-soft">
                   {isAr ? "لا توجد بيانات" : "No data yet"}
                 </div>
               )}
@@ -318,9 +318,9 @@ export default function AdminDashboard() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-            <m.div variants={fadeUp} className="lg:col-span-3 bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
-              <div className="p-5 pb-3 border-b border-[#E2E8F0]/60">
-                <h3 className="text-sm font-bold text-[#0F172A]">{isAr ? "أفضل الدورات" : "Top Courses"}</h3>
+            <m.div variants={fadeUp} className="lg:col-span-3 bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
+              <div className="p-5 pb-3 border-b border-line/60">
+                <h3 className="text-sm font-bold text-ink">{isAr ? "أفضل الدورات" : "Top Courses"}</h3>
               </div>
               {topCoursesLoading ? (
                 <div className="p-12 flex items-center justify-center">
@@ -330,7 +330,7 @@ export default function AdminDashboard() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[500px]">
                     <thead>
-                      <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider">
+                      <tr className="text-xs text-soft uppercase tracking-wider">
                         <th className="text-start px-5 py-3 font-semibold">{isAr ? "الدورة" : "Course"}</th>
                         <th className="text-start px-3 py-3 font-semibold">{isAr ? "المدرب" : "Instructor"}</th>
                         <th className="text-start px-3 py-3 font-semibold">{isAr ? "الطلاب" : "Students"}</th>
@@ -342,11 +342,11 @@ export default function AdminDashboard() {
                       {topCoursesList.map((course) => (
                         <tr
                           key={course.id}
-                          className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors"
+                          className="border-t border-line/40 hover:bg-mist transition-colors"
                         >
-                          <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{course.title}</td>
-                          <td className="px-3 py-3 text-sm text-[#64748B]">{course.instructor}</td>
-                          <td className="px-3 py-3 text-sm text-[#64748B]">{course.students.toLocaleString()}</td>
+                          <td className="px-5 py-3 text-sm font-medium text-ink">{course.title}</td>
+                          <td className="px-3 py-3 text-sm text-soft">{course.instructor}</td>
+                          <td className="px-3 py-3 text-sm text-soft">{course.students.toLocaleString()}</td>
                           <td className="px-3 py-3 text-sm font-semibold text-[#059669]">
                             {formatCurrency(course.revenue)}
                           </td>
@@ -361,15 +361,15 @@ export default function AdminDashboard() {
                   </table>
                 </div>
               ) : (
-                <div className="p-12 text-center text-sm text-[#94A3B8]">
+                <div className="p-12 text-center text-sm text-soft">
                   {isAr ? "لا توجد دورات بعد" : "No courses yet"}
                 </div>
               )}
             </m.div>
 
-            <m.div variants={fadeUp} className="lg:col-span-2 bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-              <div className="p-5 pb-3 border-b border-[#E2E8F0]/60">
-                <h3 className="text-sm font-bold text-[#0F172A]">{isAr ? "آخر النشاطات" : "Recent Activity"}</h3>
+            <m.div variants={fadeUp} className="lg:col-span-2 bg-white rounded-2xl border border-line/60 shadow-sm">
+              <div className="p-5 pb-3 border-b border-line/60">
+                <h3 className="text-sm font-bold text-ink">{isAr ? "آخر النشاطات" : "Recent Activity"}</h3>
               </div>
               {activityLoading ? (
                 <div className="p-12 flex items-center justify-center">
@@ -381,23 +381,23 @@ export default function AdminDashboard() {
                     <m.div
                       key={item.id}
                       variants={fadeUp}
-                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F8FAFC] transition-colors"
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-mist transition-colors"
                     >
                       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 shrink-0">
                         <Eye className="w-4 h-4 text-primary" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs text-[#0F172A]">
+                        <p className="text-xs text-ink">
                           <span className="font-semibold">{safeStr(item.user)}</span>{" "}
                           {isAr ? item.actionAr : item.action}
                         </p>
-                        <p className="text-[10px] text-[#94A3B8] mt-0.5">{isAr ? item.timeAr : item.time}</p>
+                        <p className="text-xs text-soft mt-0.5">{isAr ? item.timeAr : item.time}</p>
                       </div>
                     </m.div>
                   ))}
                 </div>
               ) : (
-                <div className="p-12 text-center text-sm text-[#94A3B8]">
+                <div className="p-12 text-center text-sm text-soft">
                   {isAr ? "لا يوجد نشاط حديث" : "No recent activity"}
                 </div>
               )}

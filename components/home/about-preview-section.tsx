@@ -18,7 +18,7 @@ export default function AboutPreviewSection() {
       titleAr: "رسالتنا",
       descEn: "Educational support, digital branding, and social media that meet audiences on TikTok, Instagram, WhatsApp, and Telegram.",
       descAr: "دعم تعليمي وهوية رقمية وسوشيال ميديا تلتقي بالجمهور على تيك توك وإنستغرام وواتساب وتيليغرام.",
-      color: "bg-red-50 text-medex-red",
+      color: "bg-tint text-medex-red",
       delay: 0.1,
     },
     {
@@ -48,7 +48,7 @@ export default function AboutPreviewSection() {
       titleAr: "أهدافنا",
       descEn: "Bridge entertainment feeds with utility channels so every touchpoint feels intentional.",
       descAr: "جسر خلاصات الترفيه بقنوات المنفعة لتكون كل نقطة اتصال مقصودة.",
-      color: "bg-purple-50 text-purple-600",
+      color: "bg-primary/5 text-primary",
       delay: 0.4,
     },
   ]
@@ -85,7 +85,7 @@ export default function AboutPreviewSection() {
             </p>
             <Button
               asChild
-              className="group rounded-xl bg-medex-red px-8 h-12 text-white font-semibold shadow-lg shadow-red-500/20 hover:bg-medex-red-dark"
+              className="group rounded-xl bg-medex-red px-8 h-12 text-white font-semibold shadow-lg shadow-primary/20 hover:bg-medex-red-dark"
             >
               <Link href="/about" className="flex items-center gap-2">
                 {isAr ? "اعرف المزيد عنا" : "Learn More About Us"}

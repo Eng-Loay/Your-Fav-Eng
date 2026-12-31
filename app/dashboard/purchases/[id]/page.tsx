@@ -43,7 +43,7 @@ export default function OrderDetailPage() {
   if (!loading && !ord) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
-        <p className="text-[#64748B]">{locale === "ar" ? "الطلب غير موجود" : "Order not found"}</p>
+        <p className="text-soft">{locale === "ar" ? "الطلب غير موجود" : "Order not found"}</p>
         <Link href="/dashboard/purchases">
           <Button variant="outline" className="mt-4">
             {locale === "ar" ? "العودة للمشتريات" : "Back to Purchases"}
@@ -60,15 +60,15 @@ export default function OrderDetailPage() {
       <div className="flex items-center gap-4">
         <button
           onClick={() => router.back()}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] hover:bg-[#F8FAFC]"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line hover:bg-mist"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div>
-          <h1 className="text-xl font-bold text-[#0F172A]">
+          <h1 className="text-xl font-bold text-ink">
             {locale === "ar" ? "تفاصيل الطلب" : "Order Details"}
           </h1>
-          <p className="text-sm text-[#64748B]">#{ord?.id?.slice(0, 8) ?? "—"}</p>
+          <p className="text-sm text-soft">#{ord?.id?.slice(0, 8) ?? "—"}</p>
         </div>
       </div>
 
@@ -80,7 +80,7 @@ export default function OrderDetailPage() {
         <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm"
+          className="rounded-2xl border border-line bg-white p-6 shadow-sm"
         >
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <span
@@ -103,16 +103,16 @@ export default function OrderDetailPage() {
                   ? (locale === "ar" ? "مرفوض" : "Rejected")
                   : (locale === "ar" ? "قيد الانتظار" : "Pending")}
             </span>
-            <span className="flex items-center gap-1.5 text-sm text-[#64748B]">
+            <span className="flex items-center gap-1.5 text-sm text-soft">
               <Calendar className="h-4 w-4" />
               {new Date(ord.createdAt).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US")}
             </span>
-            <span className="font-bold text-[#0F172A]">
+            <span className="font-bold text-ink">
               {formatCurrency(ord.total)}
             </span>
           </div>
 
-          <h3 className="mb-3 font-semibold text-[#0F172A]">
+          <h3 className="mb-3 font-semibold text-ink">
             {locale === "ar" ? "العناصر" : "Items"}
           </h3>
           <ul className="space-y-3">
@@ -121,19 +121,19 @@ export default function OrderDetailPage() {
               return (
                 <li
                   key={item.id}
-                  className="flex flex-col gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 rounded-xl border border-line bg-mist p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3">
                     {item.product ? (
-                      <Package className="h-5 w-5 text-[#64748B]" />
+                      <Package className="h-5 w-5 text-soft" />
                     ) : (
-                      <BookOpen className="h-5 w-5 text-[#64748B]" />
+                      <BookOpen className="h-5 w-5 text-soft" />
                     )}
                     <div>
-                      <p className="font-medium text-[#0F172A]">
+                      <p className="font-medium text-ink">
                         {locale === "ar" && item.product?.titleAr ? item.product.titleAr : item.title}
                       </p>
-                      <p className="text-sm text-[#64748B]">
+                      <p className="text-sm text-soft">
                         {formatCurrency(item.price)} × {item.quantity}
                       </p>
                     </div>

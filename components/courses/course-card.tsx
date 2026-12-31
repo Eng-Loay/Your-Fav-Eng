@@ -3,14 +3,14 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Star, Users, Clock, PlayCircle, ArrowRight } from "lucide-react"
+import { Star, Users, Clock, BookOpen } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/lib/i18n"
-import { safeStr, resolveImageUrl } from "@/lib/utils"
+import { safeStr, resolveImageUrl, lessonsLabel } from "@/lib/utils"
 import { useStore } from "@/lib/store"
 import { usePlatformCurrency } from "@/hooks/use-platform-currency"
-import { portraitAwareObjectClass, isPortraitPosterAsset } from "@/lib/brand-assets"
+import { isPortraitPosterAsset } from "@/lib/brand-assets"
 
 export interface CourseData {
   id: string
@@ -64,28 +64,19 @@ export default function CourseCard({ course }: CourseCardProps) {
 
   return (
     <article
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200/60 bg-white shadow-sm transition-all duration-300 hover:border-medex-red/20 hover:shadow-xl hover:-translate-y-2"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-primary"
     >
       <Link
         href={`/courses/${course.id}`}
-        className={`relative block overflow-hidden bg-gray-100 ${
-          isPortraitPosterAsset(course.thumbnail) ? "aspect-[4/5] sm:aspect-[16/10]" : "aspect-[16/10]"
-        }`}
+        className={`relative block overflow-hidden bg-tint ${isPortraitPosterAsset(course.thumbnail) ? "aspect-[4/5]" : "aspect-[16/10]"}`}
       >
         <Image
           src={resolveImageUrl(course.thumbnail, "/course-1.png")}
           alt={title}
           fill
-          className={`${portraitAwareObjectClass(course.thumbnail)} transition-transform duration-500 ease-out group-hover:scale-105`}
+          className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 shadow-xl backdrop-blur-sm">
-            <PlayCircle className="h-7 w-7 text-medex-red" fill="currentColor" />
-          </span>
-        </div>
-
         <div className="absolute start-3 top-3 flex flex-wrap gap-2">
           <Badge className="border-0 bg-medex-red px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
             {categoryLabel}
@@ -95,10 +86,6 @@ export default function CourseCard({ course }: CourseCardProps) {
           </Badge>
         </div>
 
-        <div className="absolute bottom-3 start-3 flex items-center gap-1.5 rounded-lg bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-          <Clock className="h-3.5 w-3.5" />
-          {course.hours > 0 ? `${course.hours}h` : "—"}
-        </div>
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
@@ -123,17 +110,27 @@ export default function CourseCard({ course }: CourseCardProps) {
           </span>
         </div>
 
-        <div className="mb-4 flex items-center gap-4 text-sm text-gray-400">
+        <div className="mb-4 flex items-center flex-wrap gap-4 text-sm text-soft">
+          {course.rating > 0 && (
+            <div className="flex items-center gap-1.5">
+              <Star className="h-4 w-4 fill-sun text-sun" />
+              <span className="font-semibold text-ink">{course.rating}</span>
+            </div>
+          )}
           <div className="flex items-center gap-1.5">
-            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-            <span className="font-semibold text-medex-dark">{course.rating}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Users className="h-4 w-4 text-gray-300" />
+            <Users className="h-4 w-4 text-soft" />
             <span>{course.students.toLocaleString()}</span>
           </div>
-          <span className="text-gray-200">·</span>
-          <span className="font-medium">{course.lessons} lessons</span>
+          <div className="flex items-center gap-1.5">
+            <BookOpen className="h-4 w-4 text-soft" />
+            <span>{lessonsLabel(course.lessons, locale)}</span>
+          </div>
+          {course.hours > 0 && (
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-4 w-4 text-soft" />
+              <span>{locale === "ar" ? `${course.hours} ساعات` : `${course.hours}h`}</span>
+            </div>
+          )}
         </div>
 
         <div className="mt-auto flex flex-col gap-3 border-t border-gray-100 pt-4">
@@ -145,11 +142,11 @@ export default function CourseCard({ course }: CourseCardProps) {
                 </Badge>
               ) : (
                 <>
-                  <span className="text-xl font-bold text-medex-red">
+                  <span className="text-2xl font-extrabold text-ink">
                     {formatCurrency(course.price)}
                   </span>
                   {isDiscounted && (
-                    <span className="text-sm font-medium text-gray-300 line-through">
+                    <span className="text-sm font-medium text-soft line-through">
                       {formatCurrency(course.originalPrice)}
                     </span>
                   )}
@@ -160,13 +157,13 @@ export default function CourseCard({ course }: CourseCardProps) {
           <div className="flex gap-2">
             {isPurchased(course.id) ? (
               <Link href={`/learning/${course.id}`} className="flex-1">
-                <Button className="w-full h-11 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 font-semibold gap-2">
-                  Start Learning
+                <Button className="w-full h-11 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 font-semibold gap-2">
+                  {locale === "ar" ? "ابدأ التعلم" : "Start learning"}
                 </Button>
               </Link>
             ) : isInCart(course.id) ? (
               <Button disabled variant="outline" className="flex-1 h-11 rounded-xl font-semibold opacity-60 border-gray-200 text-gray-400 bg-gray-50">
-                In Cart ✓
+                {locale === "ar" ? "في السلة" : "In cart"}
               </Button>
             ) : course.price === 0 ? (
               <Button
@@ -178,13 +175,13 @@ export default function CourseCard({ course }: CourseCardProps) {
                   const ok = await enrollFree(course.id)
                   if (ok) router.push(`/learning/${course.id}`)
                 }}
-                className="flex-1 h-11 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 font-semibold gap-2"
+                className="flex-1 h-11 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 font-semibold gap-2"
               >
-                Enroll Free
+                {locale === "ar" ? "سجّل مجانًا" : "Enroll free"}
               </Button>
             ) : (
               <Link href={`/courses/${course.id}`} className="flex-1">
-                <Button className="w-full h-11 rounded-xl bg-mds-primary text-white hover:opacity-90 font-semibold gap-2">
+                <Button className="w-full h-11 rounded-xl bg-primary text-white hover:bg-primary-hover font-semibold gap-2">
                   {locale === "ar" ? "التفاصيل" : "View Details"}
                 </Button>
               </Link>

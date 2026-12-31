@@ -104,20 +104,20 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
   const score = quiz ? quiz.reduce((acc, q, i) => acc + (quizAnswers[i] === q.correctIndex ? 1 : 0), 0) : 0
 
   return (
-    <div className="rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden">
-      <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-gradient-to-l from-primary/5 to-transparent px-4 py-3">
+    <div className="rounded-2xl border border-line bg-white overflow-hidden">
+      <div className="flex items-center justify-between border-b border-line bg-gradient-to-l from-primary/5 to-transparent px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/80 shadow-sm">
             <Sparkles className="h-4 w-4 text-white" />
           </div>
-          <span className="text-sm font-bold text-[#0F172A]">{isAr ? "المساعد الذكي" : "AI Study Assistant"}</span>
+          <span className="text-sm font-bold text-ink">{isAr ? "المساعد الذكي" : "AI Study Assistant"}</span>
         </div>
-        <div className="flex items-center gap-1 rounded-xl bg-[#F1F5F9] p-1">
+        <div className="flex items-center gap-1 rounded-xl bg-tint p-1">
           <button
             onClick={() => setMode("chat")}
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
-              mode === "chat" ? "bg-white text-primary shadow-sm" : "text-[#64748B]"
+              mode === "chat" ? "bg-white text-primary shadow-sm" : "text-soft"
             )}
           >
             <MessageCircle className="h-3.5 w-3.5" />
@@ -127,7 +127,7 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
             onClick={() => setMode("quiz")}
             className={cn(
               "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
-              mode === "quiz" ? "bg-white text-primary shadow-sm" : "text-[#64748B]"
+              mode === "quiz" ? "bg-white text-primary shadow-sm" : "text-soft"
             )}
           >
             <ClipboardList className="h-3.5 w-3.5" />
@@ -141,12 +141,12 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
           <div className="max-h-[420px] min-h-[180px] overflow-y-auto p-4 space-y-3">
             {loadingHistory ? (
               <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-5 w-5 animate-spin text-[#94A3B8]" />
+                <Loader2 className="h-5 w-5 animate-spin text-soft" />
               </div>
             ) : messages.length === 0 ? (
               <div className="py-8 text-center">
-                <Sparkles className="mx-auto mb-2 h-8 w-8 text-[#CBD5E1]" />
-                <p className="text-sm text-[#94A3B8]">
+                <Sparkles className="mx-auto mb-2 h-8 w-8 text-soft" />
+                <p className="text-sm text-soft">
                   {isAr ? "اسأل المساعد أي حاجة عن الدرس ده وهو هيجاوبك" : "Ask the assistant anything about this lesson"}
                 </p>
               </div>
@@ -156,7 +156,7 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
                   <div
                     className={cn(
                       "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm whitespace-pre-wrap leading-relaxed",
-                      m.role === "user" ? "bg-primary text-white" : "bg-[#F1F5F9] text-[#0F172A]"
+                      m.role === "user" ? "bg-primary text-white" : "bg-tint text-ink"
                     )}
                   >
                     {m.content}
@@ -166,10 +166,10 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
             )}
             {sending && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-1.5 rounded-2xl bg-[#F1F5F9] px-3.5 py-2.5">
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#94A3B8] [animation-delay:-0.3s]" />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#94A3B8] [animation-delay:-0.15s]" />
-                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#94A3B8]" />
+                <div className="flex items-center gap-1.5 rounded-2xl bg-tint px-3.5 py-2.5">
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-soft [animation-delay:-0.3s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-soft [animation-delay:-0.15s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-soft" />
                 </div>
               </div>
             )}
@@ -178,13 +178,13 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
 
           {chatError && <p className="px-4 pb-1 text-xs text-red-500">{chatError}</p>}
 
-          <div className="flex items-center gap-2 border-t border-[#E2E8F0] p-3">
+          <div className="flex items-center gap-2 border-t border-line p-3">
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSend()}
               placeholder={isAr ? "اكتب سؤالك هنا..." : "Type your question..."}
-              className="flex-1 rounded-xl border border-[#E2E8F0] px-3.5 py-2.5 text-sm outline-none focus:border-primary/40"
+              className="flex-1 rounded-xl border border-line px-3.5 py-2.5 text-sm outline-none focus:border-primary/40"
             />
             <Button onClick={handleSend} disabled={sending || !input.trim()} className="rounded-xl bg-primary hover:bg-primary-hover text-white shrink-0">
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -195,8 +195,8 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
         <div className="p-4">
           {!quiz && !generatingQuiz && (
             <div className="py-6 text-center">
-              <ClipboardList className="mx-auto mb-3 h-9 w-9 text-[#CBD5E1]" />
-              <p className="mb-4 text-sm text-[#64748B]">
+              <ClipboardList className="mx-auto mb-3 h-9 w-9 text-soft" />
+              <p className="mb-4 text-sm text-soft">
                 {isAr ? "هنولّدلك أسئلة اختيارات من محتوى الدرس ده عشان تختبر فهمك" : "We'll generate multiple-choice questions from this lesson's content to test your understanding"}
               </p>
               <Button onClick={handleGenerateQuiz} className="rounded-xl bg-primary hover:bg-primary-hover text-white gap-2">
@@ -210,7 +210,7 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
           {generatingQuiz && (
             <div className="flex flex-col items-center gap-2 py-10">
               <Loader2 className="h-6 w-6 animate-spin text-primary" />
-              <p className="text-sm text-[#94A3B8]">{isAr ? "بنولّد الأسئلة..." : "Generating questions..."}</p>
+              <p className="text-sm text-soft">{isAr ? "بنولّد الأسئلة..." : "Generating questions..."}</p>
             </div>
           )}
 
@@ -220,7 +220,7 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
                 const selected = quizAnswers[qi]
                 return (
                   <div key={qi} className="space-y-2">
-                    <p className="text-sm font-semibold text-[#0F172A]">
+                    <p className="text-sm font-semibold text-ink">
                       {qi + 1}. {q.question}
                     </p>
                     <div className="space-y-1.5">
@@ -238,7 +238,7 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
                               showResult && isCorrect && "border-emerald-300 bg-emerald-50 text-emerald-700",
                               showResult && isSelected && !isCorrect && "border-red-300 bg-red-50 text-red-700",
                               !showResult && isSelected && "border-primary bg-primary/5",
-                              !showResult && !isSelected && "border-[#E2E8F0] hover:bg-slate-50"
+                              !showResult && !isSelected && "border-line hover:bg-slate-50"
                             )}
                           >
                             <span>{opt}</span>
@@ -249,7 +249,7 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
                       })}
                     </div>
                     {quizSubmitted && (
-                      <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-[#64748B]">{q.explanation}</p>
+                      <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-soft">{q.explanation}</p>
                     )}
                   </div>
                 )
@@ -268,7 +268,7 @@ export default function AiTutorPanel({ lessonId }: { lessonId: string }) {
                   <p className="text-lg font-extrabold text-primary">
                     {score} / {quiz.length}
                   </p>
-                  <p className="mb-3 text-xs text-[#64748B]">{isAr ? "درجتك في الاختبار" : "Your score"}</p>
+                  <p className="mb-3 text-xs text-soft">{isAr ? "درجتك في الاختبار" : "Your score"}</p>
                   <Button onClick={handleGenerateQuiz} variant="outline" className="gap-2 rounded-xl">
                     <RotateCcw className="h-3.5 w-3.5" />
                     {isAr ? "اختبار جديد" : "New Quiz"}

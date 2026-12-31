@@ -247,10 +247,10 @@ export default function TeacherMessagesPage() {
   return (
     <div dir={dir} className="space-y-6">
       <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-extrabold text-[#0F172A]">
+        <h1 className="text-2xl font-extrabold text-ink">
           {locale === "ar" ? "الرسائل" : "Messages"}
         </h1>
-        <p className="text-sm text-[#94A3B8] mt-1">
+        <p className="text-sm text-soft mt-1">
           {locale === "ar" ? "تواصل مع طلابك" : "Communicate with your students"}
         </p>
       </m.div>
@@ -259,39 +259,39 @@ export default function TeacherMessagesPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm overflow-hidden"
+        className="rounded-2xl border border-line/60 bg-white shadow-sm overflow-hidden"
         style={{ height: "calc(100vh - 260px)", minHeight: 500 }}
       >
         <div className="flex h-full">
-          <div className={`w-full md:w-[340px] border-e border-[#E2E8F0]/60 flex flex-col ${showMobileChat ? "hidden md:flex" : "flex"}`}>
-            <div className="p-4 border-b border-[#E2E8F0]/60">
+          <div className={`w-full md:w-[340px] border-e border-line/60 flex flex-col ${showMobileChat ? "hidden md:flex" : "flex"}`}>
+            <div className="p-4 border-b border-line/60">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-bold text-[#0F172A]">
+                <h3 className="text-sm font-bold text-ink">
                   {locale === "ar" ? "المحادثات" : "Conversations"}
                 </h3>
                 <button
                   onClick={() => setShowNewConv(true)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#8B5CF6] text-white hover:bg-[#7C3AED] transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white hover:bg-primary-hover transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
-              <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2">
-                <Search className="w-4 h-4 text-[#94A3B8]" />
+              <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2">
+                <Search className="w-4 h-4 text-soft" />
                 <input
                   type="text"
                   placeholder={locale === "ar" ? "بحث..." : "Search..."}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-transparent text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none flex-1"
+                  className="bg-transparent text-sm text-ink placeholder:text-soft outline-none flex-1"
                 />
               </div>
             </div>
             <div className="flex-1 overflow-y-auto">
               {filteredConversations.length === 0 && (
                 <div className="p-6 text-center">
-                  <MessageSquare className="w-10 h-10 text-[#E2E8F0] mx-auto mb-2" />
-                  <p className="text-xs text-[#94A3B8]">{locale === "ar" ? "لا توجد محادثات بعد" : "No conversations yet"}</p>
+                  <MessageSquare className="w-10 h-10 text-soft mx-auto mb-2" />
+                  <p className="text-xs text-soft">{locale === "ar" ? "لا توجد محادثات بعد" : "No conversations yet"}</p>
                 </div>
               )}
               {filteredConversations.map((conv, i) => (
@@ -303,8 +303,8 @@ export default function TeacherMessagesPage() {
                   onClick={() => handleSelectConversation(conv)}
                   className={`w-full flex items-center gap-3 p-4 text-start transition-colors ${
                     activeConversation?.id === conv.id
-                      ? "bg-[#8B5CF6]/5 border-e-2 border-[#8B5CF6]"
-                      : "hover:bg-[#F8FAFC]"
+                      ? "bg-primary/5 border-e-2 border-primary"
+                      : "hover:bg-mist"
                   }`}
                 >
                   <div className="relative shrink-0">
@@ -314,17 +314,17 @@ export default function TeacherMessagesPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <p className="text-sm font-bold text-[#0F172A] truncate">
+                      <p className="text-sm font-bold text-ink truncate">
                         {locale === "ar" ? conv.nameAr : conv.nameEn}
                       </p>
-                      <span className="text-[10px] text-[#94A3B8] shrink-0">{conv.time}</span>
+                      <span className="text-xs text-soft shrink-0">{conv.time}</span>
                     </div>
-                    <p className="text-xs text-[#94A3B8] truncate mt-0.5">
+                    <p className="text-xs text-soft truncate mt-0.5">
                       {locale === "ar" ? conv.lastMessageAr : conv.lastMessageEn}
                     </p>
                   </div>
                   {conv.unread > 0 && (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#8B5CF6] text-[10px] text-white font-bold shrink-0">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] text-white font-bold shrink-0">
                       {conv.unread}
                     </span>
                   )}
@@ -335,17 +335,17 @@ export default function TeacherMessagesPage() {
 
           <div className={`flex-1 flex flex-col ${showMobileChat ? "flex" : "hidden md:flex"}`}>
             {!activeConversation ? (
-              <div className="flex-1 flex items-center justify-center text-[#94A3B8] p-8">
+              <div className="flex-1 flex items-center justify-center text-soft p-8">
                 <p className="text-sm">
                   {locale === "ar" ? "اختر محادثة أو ابدأ محادثة جديدة" : "Select a conversation or start a new one"}
                 </p>
               </div>
             ) : (
               <>
-                <div className="flex items-center gap-3 p-4 border-b border-[#E2E8F0]/60">
+                <div className="flex items-center gap-3 p-4 border-b border-line/60">
                   <button
                     onClick={() => setShowMobileChat(false)}
-                    className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[#F1F5F9] transition-colors"
+                    className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg hover:bg-tint transition-colors"
                   >
                     {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
                   </button>
@@ -353,7 +353,7 @@ export default function TeacherMessagesPage() {
                     <Image src="/user-avatar.png" alt="" fill className="object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-[#0F172A]">
+                    <p className="text-sm font-bold text-ink">
                       {locale === "ar" ? activeConversation.nameAr : activeConversation.nameEn}
                     </p>
                   </div>
@@ -370,8 +370,8 @@ export default function TeacherMessagesPage() {
                     >
                       <div className={`max-w-[75%] rounded-2xl px-4 py-3 ${
                         msg.sender === "me"
-                          ? "bg-[#8B5CF6] text-white rounded-ee-md"
-                          : "bg-[#F1F5F9] text-[#0F172A] rounded-es-md"
+                          ? "bg-primary text-white rounded-ee-md"
+                          : "bg-tint text-ink rounded-es-md"
                       }`}>
                         {msg.attachmentType === "image" && msg.attachmentUrl && (
                           <a href={msg.attachmentUrl} target="_blank" rel="noopener noreferrer" className="block mb-2">
@@ -385,7 +385,7 @@ export default function TeacherMessagesPage() {
                           {locale === "ar" ? msg.textAr : msg.textEn}
                         </p>
                         <div className={`flex items-center gap-1 mt-1 ${msg.sender === "me" ? "justify-end" : ""}`}>
-                          <span className={`text-[10px] ${msg.sender === "me" ? "text-white/60" : "text-[#94A3B8]"}`}>
+                          <span className={`text-xs ${msg.sender === "me" ? "text-white/60" : "text-soft"}`}>
                             {msg.time ? new Date(msg.time).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) : ""}
                           </span>
                           {msg.sender === "me" && <CheckCheck className="w-3 h-3 text-white/60" />}
@@ -395,33 +395,33 @@ export default function TeacherMessagesPage() {
                   ))}
                 </div>
 
-                <div className="p-4 border-t border-[#E2E8F0]/60">
+                <div className="p-4 border-t border-line/60">
                   <div className="flex items-center gap-2">
                     <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploading}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-[#F1F5F9] transition-colors shrink-0"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-tint transition-colors shrink-0"
                     >
-                      <Paperclip className="w-4 h-4 text-[#94A3B8]" />
+                      <Paperclip className="w-4 h-4 text-soft" />
                     </button>
                     {recording ? (
                       <button onClick={stopRecording} className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500 text-white shrink-0">
                         <Square className="w-4 h-4" />
                       </button>
                     ) : (
-                      <button onClick={startRecording} className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-[#F1F5F9] transition-colors shrink-0">
-                        <Mic className="w-4 h-4 text-[#94A3B8]" />
+                      <button onClick={startRecording} className="flex h-10 w-10 items-center justify-center rounded-xl hover:bg-tint transition-colors shrink-0">
+                        <Mic className="w-4 h-4 text-soft" />
                       </button>
                     )}
-                    <div className="flex-1 flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-4 py-2.5">
+                    <div className="flex-1 flex items-center gap-2 bg-tint rounded-xl px-4 py-2.5">
                       <input
                         type="text"
                         placeholder={locale === "ar" ? "اكتب رسالة..." : "Type a message..."}
                         value={messageInput}
                         onChange={(e) => setMessageInput(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSend()}
-                        className="bg-transparent text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none flex-1"
+                        className="bg-transparent text-sm text-ink placeholder:text-soft outline-none flex-1"
                       />
                     </div>
                     <m.button
@@ -429,7 +429,7 @@ export default function TeacherMessagesPage() {
                       whileTap={{ scale: 0.95 }}
                       onClick={() => handleSend()}
                       disabled={uploading}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/25 hover:bg-[#7C3AED] transition-colors shrink-0"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-md shadow-primary/25 hover:bg-primary-hover transition-colors shrink-0"
                     >
                       <Send className="w-4 h-4" />
                     </m.button>
@@ -448,7 +448,7 @@ export default function TeacherMessagesPage() {
           </DialogHeader>
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {newConvList.length === 0 ? (
-              <p className="text-sm text-[#94A3B8] text-center py-4">
+              <p className="text-sm text-soft text-center py-4">
                 {locale === "ar" ? "لا يوجد طلاب للتواصل معهم" : "No students to message"}
               </p>
             ) : (
@@ -458,20 +458,20 @@ export default function TeacherMessagesPage() {
                   <button
                     key={item.id}
                     onClick={() => handleCreateConversation(item.id)}
-                    className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-[#F1F5F9] transition-colors text-start"
+                    className="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-tint transition-colors text-start"
                   >
-                    <div className="h-10 w-10 rounded-full overflow-hidden bg-[#E2E8F0] shrink-0">
+                    <div className="h-10 w-10 rounded-full overflow-hidden bg-line shrink-0">
                       {item.avatar ? (
                         <img src={resolveImageUrl(item.avatar)} alt="" className="w-full h-full object-cover" />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[#94A3B8] font-bold">
+                        <div className="w-full h-full flex items-center justify-center text-soft font-bold">
                           {safeStr(item.name, "S")[0]}
                         </div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="font-medium text-[#0F172A] block truncate">{safeStr(item.name, "Student")}</span>
-                      <span className="text-[10px] text-[#94A3B8] block">
+                      <span className="font-medium text-ink block truncate">{safeStr(item.name, "Student")}</span>
+                      <span className="text-xs text-soft block">
                         {hasExisting ? (locale === "ar" ? "محادثة موجودة — اضغط للفتح" : "Existing chat — tap to open") : ""}
                       </span>
                     </div>

@@ -7,6 +7,7 @@ import { m, AnimatePresence } from "framer-motion"
 import { Search, BookOpen, GraduationCap, Star, Users, Sparkles } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
 import { useApi, api } from "@/hooks/use-api"
+import { AnimatedPageHero } from "@/components/ui/animated-page-hero"
 import { Navbar } from "@/components/navbar/navbar"
 import { Footer } from "@/components/footer/footer"
 import CourseCard from "@/components/courses/course-card"
@@ -28,22 +29,6 @@ interface PlatformCategory {
   slug: string
   children?: { id: string; name: string; nameEn?: string; slug: string }[]
 }
-
-const heroParticles = Array.from({ length: 5 }, (_, i) => ({
-  id: i,
-  x: ((i * 17 + 13) % 97) + 1,
-  y: ((i * 23 + 7) % 93) + 2,
-  size: 2 + ((i * 11) % 8) / 10,
-  duration: 6 + ((i * 7) % 4),
-  delay: (i * 2) % 3,
-}))
-
-const heroStats = [
-  { value: "200+", statKey: "courses", icon: BookOpen },
-  { value: "50+", statKey: "instructors", icon: GraduationCap },
-  { value: "15K+", statKey: "students", icon: Users },
-  { value: "4.8", statKey: "rating", icon: Star },
-]
 
 function CoursesPageContent() {
   const { locale, dir, t } = useI18n()
@@ -114,7 +99,7 @@ function CoursesPageContent() {
           instructorAr: toStringOrName(c.instructorAr) || (instructorObj?.name ?? "") || "",
           instructorEn: toStringOrName(c.instructorEn) || (instructorObj?.name ?? "") || "",
           instructorAvatar: (c.instructorAvatar as string) || (instructorObj?.avatar as string) || "/user-avatar.png",
-          rating: Number(c.averageRating ?? c.rating ?? 4.5),
+          rating: Number(c.averageRating ?? c.rating ?? 0),
           students: Number(c.totalStudents ?? c.students ?? c.enrollmentCount ?? 0),
           price: Number((c.discountPrice ?? c.price) ?? 0),
           originalPrice: Number(c.originalPrice ?? c.price ?? 0),
@@ -174,99 +159,19 @@ function CoursesPageContent() {
     return result
   }, [sourceCourses, category, search, sort])
 
-  const textReveal = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i: number) => ({
-      opacity: 1, y: 0,
-      transition: { duration: 0.5, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] },
-    }),
-  }
-
   return (
     <div dir={dir} className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Hero section */}
-      <section className="relative overflow-hidden pt-28 pb-24">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-50 via-white to-gray-50" />
-          <m.div
-              className="absolute -top-32 start-[-8%] h-[500px] w-[500px] rounded-full bg-red-50/50 blur-[120px]"
-              style={{ willChange: "opacity" }}
-              animate={{ opacity: [0.3, 0.5, 0.3] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            />
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `linear-gradient(rgba(235,45,60,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(235,45,60,0.5) 1px, transparent 1px)`,
-              backgroundSize: "60px 60px",
-            }}
-          />
-        </div>
-
-        <m.div className="container relative mx-auto px-4" initial="hidden" animate="visible">
-          <div className="mx-auto max-w-3xl text-center">
-            <m.div
-              variants={textReveal}
-              custom={0}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-medex-red/20 bg-red-50 px-5 py-2.5 text-sm font-medium text-medex-red backdrop-blur-sm"
-            >
-              <Sparkles className="h-4 w-4 text-medex-red/60" />
-              {locale === "ar" ? "استكشف دورات العلامة والمحتوى" : "Explore brand & content courses"}
-            </m.div>
-            <m.h1
-              variants={textReveal}
-              custom={1}
-              className="mb-5 text-4xl font-bold leading-[1.15] tracking-tight text-medex-dark md:text-5xl lg:text-6xl font-display"
-            >
-              {t("coursesPage.title")}
-            </m.h1>
-            <m.p
-              variants={textReveal}
-              custom={2}
-              className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-gray-500"
-            >
-              {t("coursesPage.subtitle")}
-            </m.p>
-            <m.div
-              variants={textReveal}
-              custom={3}
-              className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3 sm:gap-4"
-            >
-              {heroStats.map((stat, i) => {
-                const Icon = stat.icon
-                return (
-                  <m.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ delay: 0.8 + i * 0.1, duration: 0.5, ease: "backOut" }}
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    className="flex items-center gap-2.5 rounded-2xl border border-gray-200 bg-white shadow-sm px-4 py-3 backdrop-blur-sm"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50">
-                      <Icon className="h-5 w-5 text-medex-red/70" />
-                    </div>
-                    <div className="text-start">
-                      <p className="text-sm font-bold text-medex-dark">{stat.value}</p>
-                      <p className="text-xs text-gray-400">{t(`coursesPage.stats.${stat.statKey}`)}</p>
-                    </div>
-                  </m.div>
-                )
-              })}
-            </m.div>
-          </div>
-        </m.div>
-      </section>
+      <AnimatedPageHero title={t("coursesPage.title")} subtitle={t("coursesPage.subtitle")} compact />
 
       {/* Search & filters */}
-      <div className="container mx-auto px-4 -mt-8 relative z-10">
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24">
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="rounded-[24px] bg-white border border-gray-200 shadow-sm p-6 mb-8"
+          className="mb-6"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative flex-1 max-w-xl">
@@ -275,12 +180,12 @@ function CoursesPageContent() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t("coursesPage.search")}
-                className="h-14 rounded-2xl border-gray-200 bg-gray-50 ps-12 text-base text-medex-dark placeholder:text-gray-400 focus:border-medex-red/30 focus:ring-medex-red/10"
+                className="h-12 rounded-xl border-line bg-white ps-12 text-base text-medex-dark placeholder:text-gray-400 focus:border-medex-red/30 focus:ring-medex-red/10"
               />
             </div>
             <div className="flex items-center gap-3 flex-wrap">
               <Select value={sort} onValueChange={(v) => setSort(v as SortOption)}>
-                <SelectTrigger className="h-12 w-full sm:w-[200px] rounded-2xl border-gray-200 bg-white text-medex-dark">
+                <SelectTrigger className="h-12 w-full sm:w-[200px] rounded-xl border-line bg-white text-ink">
                   <SelectValue placeholder={t("coursesPage.sort")} />
                 </SelectTrigger>
                 <SelectContent className="bg-white border-gray-200 text-medex-dark">
@@ -296,7 +201,7 @@ function CoursesPageContent() {
         </m.div>
 
         {/* Category pills - horizontal scroll on mobile */}
-        <m.div
+        {categoryOptions.length > 1 && <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
@@ -312,9 +217,9 @@ function CoursesPageContent() {
                   onClick={() => setCategory(cat.slug)}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`rounded-2xl px-6 py-3 text-sm font-bold transition-all whitespace-nowrap ${
+                  className={`rounded-xl px-5 py-3 text-sm font-bold transition-all whitespace-nowrap ${
                     active
-                      ? "bg-medex-red text-white shadow-lg"
+                      ? "bg-primary text-white"
                       : "bg-white text-gray-500 border border-gray-200 hover:border-medex-red/30 hover:text-medex-red"
                   }`}
                 >
@@ -323,7 +228,7 @@ function CoursesPageContent() {
               )
             })}
           </div>
-        </m.div>
+        </m.div>}
 
         <div className="mb-6 text-sm text-gray-500">
           {t("coursesPage.showing")}{" "}

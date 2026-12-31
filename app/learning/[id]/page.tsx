@@ -119,7 +119,7 @@ function LessonVideoPlayer({
     )
   }
   return (
-    <div className="flex aspect-video w-full items-center justify-center bg-[#1a1a2e]">
+    <div className="flex aspect-video w-full items-center justify-center bg-navy">
       <p className="text-white/60">{locale === "ar" ? "لا يوجد فيديو لهذا الدرس" : "No video for this lesson"}</p>
     </div>
   )
@@ -183,7 +183,7 @@ export default function LearningPage() {
       instructorAr: name,
       instructorEn: name,
       thumbnail: (c.thumbnail as string) ?? "/course-1.png",
-      rating: Number(c.averageRating ?? c.rating ?? 4.5),
+      rating: Number(c.averageRating ?? c.rating ?? 0),
       students: Number(c.totalStudents ?? c.students ?? 0),
     }
   }, [apiCourse, id])
@@ -394,7 +394,7 @@ export default function LearningPage() {
             isRTL ? "pe-4 ps-10" : "ps-10 pe-4",
             isActive
               ? "bg-primary/[0.06] border-e-2 border-primary"
-              : "hover:bg-[#F8FAFC]"
+              : "hover:bg-mist"
           )}
         >
           <span
@@ -408,7 +408,7 @@ export default function LearningPage() {
                 ? "border-emerald-500 bg-emerald-500 text-white"
                 : isActive
                   ? "border-primary bg-primary/10"
-                  : "border-[#D1D5DB] group-hover:border-[#94A3B8]"
+                  : "border-slate-300 group-hover:border-soft"
             )}
           >
             {isComplete && <CheckCircle className="h-3 w-3" />}
@@ -417,19 +417,21 @@ export default function LearningPage() {
 
           <div className="min-w-0 flex-1">
             <p className={cn(
-              "truncate text-xs transition-colors",
-              isActive ? "font-bold text-primary" : isComplete ? "text-[#94A3B8] line-through" : "text-[#475569] group-hover:text-[#0F172A]"
+              "text-start text-sm leading-relaxed transition-colors",
+              isActive ? "font-bold text-primary" : isComplete ? "text-soft" : "text-ink"
             )}>
-              {locale === "ar" ? lesson.titleAr : lesson.titleEn}
+              <span dir="auto">{locale === "ar" ? lesson.titleAr : lesson.titleEn}</span>
             </p>
-            <div className="mt-0.5 flex items-center gap-1.5">
-              <Clock className="h-2.5 w-2.5 text-[#CBD5E1]" />
-              <span className="text-[10px] text-[#CBD5E1]">{lesson.duration}</span>
-            </div>
+            {/[1-9]/.test(String(lesson.duration ?? "")) && (
+              <div className="mt-0.5 flex items-center gap-1.5">
+                <Clock className="h-3 w-3 text-soft" />
+                <span className="text-xs text-soft">{lesson.duration}</span>
+              </div>
+            )}
           </div>
 
           {lesson.free && !isActive && (
-            <span className="shrink-0 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[8px] font-bold text-emerald-600">
+            <span className="shrink-0 rounded-md bg-emerald-50 px-1.5 py-0.5 text-xs font-bold text-emerald-600">
               {locale === "ar" ? "مجاني" : "FREE"}
             </span>
           )}
@@ -459,7 +461,7 @@ export default function LearningPage() {
 
   if (!course) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#F8FAFC]">
+      <div className="flex h-screen items-center justify-center bg-mist">
         <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     )
@@ -469,8 +471,8 @@ export default function LearningPage() {
   const currentLesson = allLessons[currentIndex] ?? allLessons[0]
   if (!currentLesson) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#F8FAFC]">
-        <p className="text-[#64748B]">{locale === "ar" ? "لا توجد دروس" : "No lessons available"}</p>
+      <div className="flex h-screen items-center justify-center bg-mist">
+        <p className="text-soft">{locale === "ar" ? "لا توجد دروس" : "No lessons available"}</p>
       </div>
     )
   }
@@ -486,13 +488,13 @@ export default function LearningPage() {
   const lessonTitle = locale === "ar" ? currentLesson.titleAr : currentLesson.titleEn
 
   return (
-    <div className="flex h-screen flex-col bg-[#F8FAFC]" dir={dir}>
+    <div className="flex h-screen flex-col bg-mist" dir={dir}>
       {/* Top Bar */}
-      <header className="relative z-30 flex h-14 shrink-0 items-center gap-2 border-b border-[#E2E8F0] bg-white px-3 shadow-sm sm:h-16 sm:gap-3 sm:px-5">
+      <header className="relative z-30 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-white px-3 shadow-sm sm:h-16 sm:gap-3 sm:px-5">
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 shrink-0 rounded-xl text-[#64748B] hover:bg-primary/5 hover:text-primary lg:hidden"
+          className="h-9 w-9 shrink-0 rounded-xl text-soft hover:bg-primary/5 hover:text-primary lg:hidden"
           onClick={() => setSidebarOpen(!sidebarOpen)}
         >
           {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -500,19 +502,19 @@ export default function LearningPage() {
 
         <Link
           href={`/courses/${id}`}
-          className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[#64748B] transition-colors hover:bg-primary/5 hover:text-primary"
+          className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm font-medium text-soft transition-colors hover:bg-primary/5 hover:text-primary"
         >
           <BackIcon className="h-4 w-4" />
           <span className="hidden max-w-[150px] truncate sm:inline lg:max-w-[220px]">{courseTitle}</span>
         </Link>
 
-        <div className="mx-2 hidden h-5 w-px bg-[#E2E8F0] sm:block" />
+        <div className="mx-2 hidden h-5 w-px bg-line sm:block" />
 
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className="relative flex-1">
-            <div className="h-2 overflow-hidden rounded-full bg-[#E2E8F0]">
+            <div className="h-2 overflow-hidden rounded-full bg-line">
               <m.div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-primary/90"
+                className="h-full rounded-full bg-primary"
                 initial={{ width: 0 }}
                 animate={{ width: `${progressValue}%` }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
@@ -521,7 +523,7 @@ export default function LearningPage() {
           </div>
           <div className="relative flex shrink-0 items-center justify-center">
             <ProgressRing value={progressValue} size={36} strokeWidth={3} />
-            <span className="absolute text-[9px] font-bold text-primary">{progressValue}%</span>
+            <span className="absolute text-xs font-bold text-primary">{progressValue}%</span>
           </div>
         </div>
 
@@ -529,20 +531,20 @@ export default function LearningPage() {
           <Button
             variant="ghost"
             size="sm"
-            className="h-8 gap-1 rounded-lg px-2 text-xs text-[#64748B] hover:bg-primary/5 hover:text-primary"
+            className="h-8 gap-1 rounded-lg px-2 text-xs text-soft hover:bg-primary/5 hover:text-primary"
             disabled={currentIndex === 0}
             onClick={goPrev}
           >
             <PrevIcon className="h-3.5 w-3.5" />
             <span className="hidden md:inline">{t("learning.prevLesson")}</span>
           </Button>
-          <span className="mx-1 text-[10px] font-semibold text-[#94A3B8]">
+          <span className="mx-1 text-xs font-semibold text-soft">
             {currentIndex + 1}/{allLessons.length}
           </span>
           <Button
             variant="ghost"
             size="sm"
-            className="h-8 gap-1 rounded-lg px-2 text-xs text-[#64748B] hover:bg-primary/5 hover:text-primary"
+            className="h-8 gap-1 rounded-lg px-2 text-xs text-soft hover:bg-primary/5 hover:text-primary"
             disabled={currentIndex === allLessons.length - 1}
             onClick={goNext}
           >
@@ -562,24 +564,24 @@ export default function LearningPage() {
               animate={{ width: "min(340px, 85vw)", opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-              className="absolute inset-y-0 z-[40] flex w-[340px] max-w-[85vw] flex-col border-e border-[#E2E8F0] bg-white shadow-xl lg:relative lg:z-auto lg:max-w-none lg:shadow-none"
+              className="absolute inset-y-0 z-[40] flex w-[340px] max-w-[85vw] flex-col border-e border-line bg-white shadow-xl lg:relative lg:z-auto lg:max-w-none lg:shadow-none"
               style={{ [isRTL ? "right" : "left"]: 0 }}
             >
               {/* Sidebar Header */}
-              <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#E2E8F0] px-4">
+              <div className="flex h-14 shrink-0 items-center justify-between border-b border-line px-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/90">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary">
                     <Layers className="h-4 w-4 text-white" />
                   </div>
                   <div>
-                    <h2 className="text-xs font-bold text-[#0F172A]">{t("learning.courseContent")}</h2>
-                    <p className="text-[10px] text-[#94A3B8]">{completedLessons.size}/{allLessons.length} {locale === "ar" ? "مكتمل" : "completed"}</p>
+                    <h2 className="text-xs font-bold text-ink">{t("learning.courseContent")}</h2>
+                    <p className="text-xs text-soft">{completedLessons.size}/{allLessons.length} {locale === "ar" ? "مكتمل" : "completed"}</p>
                   </div>
                 </div>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 rounded-lg text-[#94A3B8] hover:bg-primary/5 hover:text-primary lg:hidden"
+                  className="h-8 w-8 rounded-lg text-soft hover:bg-primary/5 hover:text-primary lg:hidden"
                   onClick={() => setSidebarOpen(false)}
                 >
                   <X className="h-4 w-4" />
@@ -587,25 +589,25 @@ export default function LearningPage() {
               </div>
 
               {/* Course Mini Card */}
-              <div className="border-b border-[#E2E8F0] p-4">
+              <div className="border-b border-line p-4">
                 <div className="flex items-center gap-3">
                   <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-xl">
                     <Image src={course.thumbnail} alt="" fill className="object-cover" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-bold text-[#0F172A]">{courseTitle}</p>
-                    <p className="mt-0.5 text-[10px] text-[#94A3B8]">{safeStr(locale === "ar" ? course.instructorAr : course.instructorEn)}</p>
+                    <p className="truncate text-xs font-bold text-ink">{courseTitle}</p>
+                    <p className="mt-0.5 text-xs text-soft">{safeStr(locale === "ar" ? course.instructorAr : course.instructorEn)}</p>
                   </div>
                 </div>
                 <div className="mt-3 flex items-center gap-2">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E2E8F0]">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
                     <m.div
-                      className="h-full rounded-full bg-gradient-to-r from-primary to-primary/90"
+                      className="h-full rounded-full bg-primary"
                       animate={{ width: `${progressValue}%` }}
                       transition={{ duration: 0.8 }}
                     />
                   </div>
-                  <span className="text-[10px] font-bold text-primary">{progressValue}%</span>
+                  <span className="text-xs font-bold text-primary">{progressValue}%</span>
                 </div>
               </div>
 
@@ -625,42 +627,42 @@ export default function LearningPage() {
                           onClick={() => toggleSection(sIdx)}
                           className={cn(
                             "flex w-full items-center gap-3 px-4 py-3 text-start transition-colors",
-                            sectionHasActive ? "bg-primary/[0.04]" : "hover:bg-[#F1F5F9]"
+                            sectionHasActive ? "bg-primary/[0.04]" : "hover:bg-tint"
                           )}
                         >
                           <div className={cn(
-                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold",
+                            "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold",
                             sp.pct === 100
                               ? "bg-emerald-100 text-emerald-600"
                               : sectionHasActive
                                 ? "bg-primary/10 text-primary"
-                                : "bg-[#F1F5F9] text-[#94A3B8]"
+                                : "bg-tint text-soft"
                           )}>
                             {sp.pct === 100 ? <CheckCircle2 className="h-3.5 w-3.5" /> : <span>{sIdx + 1}</span>}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className={cn("text-xs font-semibold truncate", sectionHasActive ? "text-[#0F172A]" : "text-[#64748B]")}>
+                            <p className={cn("text-sm font-bold leading-relaxed", sectionHasActive ? "text-ink" : "text-soft")}>
                               {locale === "ar" ? section.titleAr : section.titleEn}
                             </p>
                             <div className="mt-1 flex items-center gap-2">
-                              <div className="h-1 w-14 overflow-hidden rounded-full bg-[#E2E8F0]">
+                              <div className="h-1 w-14 overflow-hidden rounded-full bg-line">
                                 <div
                                   className={cn("h-full rounded-full transition-all", sp.pct === 100 ? "bg-emerald-500" : "bg-primary")}
                                   style={{ width: `${sp.pct}%` }}
                                 />
                               </div>
-                              <span className="text-[9px] text-[#94A3B8]">{sp.completed}/{sp.total}</span>
+                              <span className="text-xs text-soft">{sp.completed}/{sp.total}</span>
                             </div>
                           </div>
                           <ChevronDown className={cn(
-                            "h-3.5 w-3.5 shrink-0 text-[#94A3B8] transition-transform duration-200",
+                            "h-3.5 w-3.5 shrink-0 text-soft transition-transform duration-200",
                             isExpanded && "rotate-180"
                           )} />
                         </button>
                         {section.id && (section.lessons.length > 0 || section.subsections.some((sub) => sub.lessons.length > 0)) && (
                           <Link
                             href={`/learning/${id}/leaderboard/${section.id}`}
-                            className="mx-4 -mt-1 mb-1.5 flex items-center gap-1.5 text-[10px] font-medium text-amber-600 hover:text-amber-700"
+                            className="mx-4 mb-2 mt-2 flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
                           >
                             <Trophy className="h-3 w-3" />
                             {locale === "ar" ? "الترتيب العام" : "Overall leaderboard"}
@@ -682,7 +684,7 @@ export default function LearningPage() {
                               {section.subsections.map((sub, subIdx) => (
                                 <div key={subIdx}>
                                   <p className={cn(
-                                    "text-[10px] font-bold text-[#94A3B8] uppercase tracking-wide",
+                                    "text-xs font-bold text-soft",
                                     isRTL ? "pe-4 ps-10" : "ps-10 pe-4"
                                   )}>
                                     {locale === "ar" ? sub.titleAr : sub.titleEn}
@@ -702,12 +704,12 @@ export default function LearningPage() {
               </ScrollArea>
 
               {progressValue >= 50 && (
-                <div className="border-t border-[#E2E8F0] p-4">
-                  <div className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/60 px-3 py-2.5">
+                <div className="border-t border-line p-4">
+                  <div className="flex items-center gap-3 rounded-xl bg-sun-soft px-3 py-2.5">
                     <Trophy className="h-5 w-5 text-amber-500" />
                     <div>
-                      <p className="text-[10px] font-bold text-amber-700">{locale === "ar" ? "أنت في منتصف الطريق!" : "Halfway there!"}</p>
-                      <p className="text-[9px] text-amber-600/60">{locale === "ar" ? "استمر بالتعلم" : "Keep going!"}</p>
+                      <p className="text-xs font-bold text-amber-700">{locale === "ar" ? "أنت في منتصف الطريق!" : "Halfway there!"}</p>
+                      <p className="text-xs text-amber-800">{locale === "ar" ? "استمر بالتعلم" : "Keep going!"}</p>
                     </div>
                   </div>
                 </div>
@@ -723,38 +725,38 @@ export default function LearningPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 z-[35] bg-black/40 backdrop-blur-sm lg:hidden"
+              className="absolute inset-0 z-[35] bg-navy/50 lg:hidden"
               onClick={() => setSidebarOpen(false)}
             />
           )}
         </AnimatePresence>
 
         {/* Main Content */}
-        <main className="flex flex-1 flex-col overflow-y-auto bg-[#F8FAFC]">
+        <main className="flex flex-1 flex-col overflow-y-auto bg-mist">
           {currentLesson.type === "QUIZ" ? (
             /* Quiz Card - no video, show start button */
             <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
               <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-sm"
+                className="rounded-2xl border border-line bg-white p-8 shadow-sm"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500">
+                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary">
                     <ClipboardCheck className="h-10 w-10 text-white" />
                   </div>
-                  <h2 className="mb-2 text-xl font-bold text-[#0F172A]">{lessonTitle}</h2>
-                  <p className="mb-6 text-sm text-[#64748B]">
+                  <h2 className="mb-2 text-xl font-bold text-ink">{lessonTitle}</h2>
+                  <p className="mb-6 text-sm text-soft">
                     {locale === "ar"
                       ? "هذا الدرس يحتوي على اختبار. اضغط ابدأ للإجابة على الأسئلة."
                       : "This lesson contains a quiz. Click Start to answer the questions."}
                   </p>
-                  <p className="mb-6 text-xs text-[#94A3B8]">
+                  <p className="mb-6 text-xs text-soft">
                     {quizQuestions.length} {locale === "ar" ? "أسئلة" : "questions"}
                   </p>
                   <Button
                     size="lg"
-                    className="gap-2 rounded-xl bg-primary px-8 font-bold hover:bg-primary-hover"
+                    className="gap-2 rounded-xl bg-primary h-[52px] px-8 font-bold hover:bg-primary-hover"
                     onClick={() => router.push(`/learning/${id}/quiz/${currentLessonId}`)}
                   >
                     {locale === "ar" ? "ابدأ الاختبار" : "Start Quiz"}
@@ -768,21 +770,21 @@ export default function LearningPage() {
               <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-sm"
+                className="rounded-2xl border border-line bg-white p-8 shadow-sm"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-400 to-purple-500">
+                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary">
                     <Gamepad2 className="h-10 w-10 text-white" />
                   </div>
-                  <h2 className="mb-2 text-xl font-bold text-[#0F172A]">{lessonTitle}</h2>
-                  <p className="mb-6 text-sm text-[#64748B]">
+                  <h2 className="mb-2 text-xl font-bold text-ink">{lessonTitle}</h2>
+                  <p className="mb-6 text-sm text-soft">
                     {locale === "ar"
                       ? "لعبة تنافسية حية — انضم وانتظر المعلم يبدأ اللعبة للجميع"
                       : "A live competitive game — join and wait for the teacher to start it for everyone."}
                   </p>
                   <Button
                     size="lg"
-                    className="gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 px-8 font-bold text-white hover:opacity-90"
+                    className="gap-2 rounded-xl bg-primary h-[52px] px-8 font-bold text-white hover:opacity-90"
                     onClick={() => router.push(`/learning/${id}/game/${currentLessonId}`)}
                   >
                     <Gamepad2 className="h-4 w-4" />
@@ -797,21 +799,21 @@ export default function LearningPage() {
               <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-sm"
+                className="rounded-2xl border border-line bg-white p-8 shadow-sm"
               >
                 <div className="flex flex-col items-center text-center">
-                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500">
+                  <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary">
                     <NotebookPen className="h-10 w-10 text-white" />
                   </div>
-                  <h2 className="mb-2 text-xl font-bold text-[#0F172A]">{lessonTitle}</h2>
-                  <p className="mb-6 text-sm text-[#64748B]">
+                  <h2 className="mb-2 text-xl font-bold text-ink">{lessonTitle}</h2>
+                  <p className="mb-6 text-sm text-soft">
                     {locale === "ar"
                       ? "هذا الدرس يحتوي على واجب. اذهب لصفحة الواجبات لتسليمه."
                       : "This lesson has a homework assignment. Go to the assignments page to submit it."}
                   </p>
                   <Button
                     size="lg"
-                    className="gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-8 font-bold text-white hover:opacity-90"
+                    className="gap-2 rounded-xl bg-primary h-[52px] px-8 font-bold text-white hover:bg-primary-hover"
                     onClick={() => router.push(`/dashboard/assignments?lesson=${encodeURIComponent(currentLesson.id)}`)}
                   >
                     <NotebookPen className="h-4 w-4" />
@@ -831,7 +833,7 @@ export default function LearningPage() {
             </div>
           ) : (
             /* Video Player */
-            <div className="relative w-full bg-[#0a0a0a]">
+            <div className="relative w-full bg-navy">
               <div className="mx-auto max-w-6xl">
                 <LessonVideoPlayer
                   videoUrl={currentLesson.videoUrl}
@@ -848,19 +850,19 @@ export default function LearningPage() {
           )}
 
           {/* Lesson Info Strip */}
-          <div className="border-b border-[#E2E8F0] bg-white">
+          <div className="border-b border-line bg-white">
             <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div className="min-w-0 flex-1">
                 <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">
+                  <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary">
                     {currentSectionName}
                   </span>
-                  <span className="text-[10px] text-[#CBD5E1]">•</span>
-                  <span className="text-[10px] font-medium text-[#94A3B8]">
+                  <span className="text-xs text-soft">•</span>
+                  <span className="text-xs font-medium text-soft">
                     {locale === "ar" ? `الدرس ${currentIndex + 1} من ${allLessons.length}` : `Lesson ${currentIndex + 1} of ${allLessons.length}`}
                   </span>
                 </div>
-                <h1 className="text-lg font-bold text-[#0F172A] sm:text-xl">{lessonTitle}</h1>
+                <h1 className="text-lg font-bold text-ink sm:text-xl">{lessonTitle}</h1>
               </div>
 
               <div className="flex items-center gap-2">
@@ -869,7 +871,7 @@ export default function LearningPage() {
                   onClick={() => setIsLiked(!isLiked)}
                   className={cn(
                     "flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all",
-                    isLiked ? "border-primary bg-primary/10 text-primary" : "border-[#E2E8F0] text-[#94A3B8] hover:border-primary/30 hover:text-primary"
+                    isLiked ? "border-primary bg-primary/10 text-primary" : "border-line text-soft hover:border-primary/30 hover:text-primary"
                   )}
                 >
                   <ThumbsUp className="h-4 w-4" />
@@ -879,7 +881,7 @@ export default function LearningPage() {
                   onClick={() => setIsBookmarked(!isBookmarked)}
                   className={cn(
                     "flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-all",
-                    isBookmarked ? "border-amber-400 bg-amber-50 text-amber-500" : "border-[#E2E8F0] text-[#94A3B8] hover:border-amber-300 hover:text-amber-500"
+                    isBookmarked ? "border-amber-400 bg-amber-50 text-amber-500" : "border-line text-soft hover:border-amber-300 hover:text-amber-500"
                   )}
                 >
                   <Bookmark className="h-4 w-4" fill={isBookmarked ? "currentColor" : "none"} />
@@ -907,10 +909,10 @@ export default function LearningPage() {
           {/* Content Area */}
           <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
             <Tabs value={activeTab} onValueChange={setActiveTab} dir={dir}>
-              <TabsList className="mb-6 w-full justify-start gap-1 overflow-x-auto rounded-2xl bg-[#F1F5F9] p-1.5">
+              <TabsList className="mb-6 w-full justify-start gap-1 overflow-x-auto rounded-2xl bg-tint p-1.5">
                 <TabsTrigger
                   value="description"
-                  className="gap-2 rounded-xl text-xs font-semibold text-[#64748B] data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
+                  className="gap-2 rounded-xl text-xs font-semibold text-soft data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{t("learning.description")}</span>
@@ -918,7 +920,7 @@ export default function LearningPage() {
                 </TabsTrigger>
                 <TabsTrigger
                   value="materials"
-                  className="gap-2 rounded-xl text-xs font-semibold text-[#64748B] data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
+                  className="gap-2 rounded-xl text-xs font-semibold text-soft data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{locale === "ar" ? "المواد التعليمية" : "Materials"}</span>
@@ -926,7 +928,7 @@ export default function LearningPage() {
                 </TabsTrigger>
                 <TabsTrigger
                   value="attachments"
-                  className="gap-2 rounded-xl text-xs font-semibold text-[#64748B] data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
+                  className="gap-2 rounded-xl text-xs font-semibold text-soft data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{t("learning.attachments")}</span>
@@ -934,7 +936,7 @@ export default function LearningPage() {
                 </TabsTrigger>
                 <TabsTrigger
                   value="notes"
-                  className="gap-2 rounded-xl text-xs font-semibold text-[#64748B] data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
+                  className="gap-2 rounded-xl text-xs font-semibold text-soft data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
                 >
                   <StickyNote className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{t("learning.notes")}</span>
@@ -942,7 +944,7 @@ export default function LearningPage() {
                 </TabsTrigger>
                 <TabsTrigger
                   value="quiz"
-                  className="gap-2 rounded-xl text-xs font-semibold text-[#64748B] data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
+                  className="gap-2 rounded-xl text-xs font-semibold text-soft data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
                 >
                   <ClipboardCheck className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{t("learning.quiz")}</span>
@@ -950,7 +952,7 @@ export default function LearningPage() {
                 </TabsTrigger>
                 <TabsTrigger
                   value="ai-tutor"
-                  className="gap-2 rounded-xl text-xs font-semibold text-[#64748B] data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
+                  className="gap-2 rounded-xl text-xs font-semibold text-soft data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">{locale === "ar" ? "المساعد الذكي" : "AI Assistant"}</span>
@@ -965,12 +967,12 @@ export default function LearningPage() {
                   transition={{ duration: 0.3 }}
                   className="space-y-6"
                 >
-                  <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6">
-                    <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-[#0F172A]">
+                  <div className="rounded-2xl border border-line bg-white p-5 sm:p-6">
+                    <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-ink">
                       <MessageSquare className="h-4 w-4 text-primary" />
                       {locale === "ar" ? "عن هذا الدرس" : "About This Lesson"}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#64748B] whitespace-pre-wrap">
+                    <p className="text-sm leading-relaxed text-soft whitespace-pre-wrap">
                       {(currentLesson.type !== "QUIZ" && currentLesson.content) || (locale === "ar" ? course.descriptionAr : course.descriptionEn) || (locale === "ar" ? "لا يوجد وصف" : "No description available")}
                     </p>
                   </div>
@@ -978,7 +980,7 @@ export default function LearningPage() {
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {[
                       { icon: Clock, label: locale === "ar" ? "المدة" : "Duration", value: currentLesson.duration, color: "from-primary to-primary/90" },
-                      { icon: Layers, label: locale === "ar" ? "القسم" : "Section", value: currentSectionName, color: "from-[#8B5CF6] to-[#A78BFA]" },
+                      { icon: Layers, label: locale === "ar" ? "القسم" : "Section", value: currentSectionName, color: "from-primary to-primary" },
                       { icon: BarChart3, label: t("learning.progress"), value: `${progressValue}%`, color: "from-[#06B6D4] to-[#22D3EE]" },
                       { icon: Trophy, label: locale === "ar" ? "مكتمل" : "Done", value: `${completedLessons.size}/${allLessons.length}`, color: "from-[#F59E0B] to-[#FBBF24]" },
                     ].map((stat, i) => (
@@ -987,13 +989,13 @@ export default function LearningPage() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.05 }}
-                        className="rounded-2xl border border-[#E2E8F0] bg-white p-4 transition-shadow hover:shadow-md"
+                        className="rounded-2xl border border-line bg-white p-4 transition-shadow hover:shadow-md"
                       >
                         <div className={cn("mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br shadow-sm", stat.color)}>
                           <stat.icon className="h-4 w-4 text-white" />
                         </div>
-                        <p className="text-[10px] font-medium text-[#94A3B8]">{stat.label}</p>
-                        <p className="mt-0.5 truncate text-sm font-bold text-[#0F172A]">{stat.value}</p>
+                        <p className="text-xs font-medium text-soft">{stat.label}</p>
+                        <p className="mt-0.5 truncate text-sm font-bold text-ink">{stat.value}</p>
                       </m.div>
                     ))}
                   </div>
@@ -1005,13 +1007,13 @@ export default function LearningPage() {
                         "flex items-center gap-2 rounded-xl border-2 px-4 py-2.5 text-xs font-semibold transition-all",
                         isBookmarked
                           ? "border-amber-300 bg-amber-50 text-amber-600"
-                          : "border-[#E2E8F0] text-[#64748B] hover:border-primary/20 hover:bg-primary/5 hover:text-primary"
+                          : "border-line text-soft hover:border-primary/20 hover:bg-primary/5 hover:text-primary"
                       )}
                     >
                       <Bookmark className="h-3.5 w-3.5" fill={isBookmarked ? "currentColor" : "none"} />
                       {locale === "ar" ? "حفظ الدرس" : "Bookmark"}
                     </button>
-                    <button className="flex items-center gap-2 rounded-xl border-2 border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold text-[#64748B] transition-all hover:border-primary/20 hover:bg-primary/5 hover:text-primary">
+                    <button className="flex items-center gap-2 rounded-xl border-2 border-line px-4 py-2.5 text-xs font-semibold text-soft transition-all hover:border-primary/20 hover:bg-primary/5 hover:text-primary">
                       <Share2 className="h-3.5 w-3.5" />
                       {locale === "ar" ? "مشاركة" : "Share"}
                     </button>
@@ -1028,8 +1030,8 @@ export default function LearningPage() {
                       downloadUrl={currentLesson.allowDownload ? getFullUrl(currentLesson.pdfUrl) : undefined}
                     />
                   ) : (
-                    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center">
-                      <p className="text-[#94A3B8]">{locale === "ar" ? "لا توجد مواد PDF لهذا الدرس" : "No PDF materials for this lesson"}</p>
+                    <div className="rounded-2xl border border-line bg-white p-8 text-center">
+                      <p className="text-soft">{locale === "ar" ? "لا توجد مواد PDF لهذا الدرس" : "No PDF materials for this lesson"}</p>
                     </div>
                   )}
                 </m.div>
@@ -1057,26 +1059,26 @@ export default function LearningPage() {
                           initial={{ opacity: 0, x: isRTL ? 10 : -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.05 }}
-                          className="group flex items-center justify-between rounded-2xl border border-[#E2E8F0] bg-white p-4 transition-all hover:border-primary/20 hover:shadow-md"
+                          className="group flex items-center justify-between rounded-2xl border border-line bg-white p-4 transition-all hover:border-primary/20 hover:shadow-md"
                         >
                           <div className="flex items-center gap-3">
                             <div className={cn("flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br shadow-sm", color)}>
-                              <span className="text-[9px] font-black text-white">{ext}</span>
+                              <span className="text-xs font-black text-white">{ext}</span>
                             </div>
                             <div>
-                              <p className="text-sm font-bold text-[#0F172A]">{file.name}</p>
-                              {sizeStr && <p className="text-[11px] text-[#94A3B8]">{sizeStr}</p>}
+                              <p className="text-sm font-bold text-ink">{file.name}</p>
+                              {sizeStr && <p className="text-xs text-soft">{sizeStr}</p>}
                             </div>
                           </div>
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#E2E8F0] text-[#94A3B8] transition-all group-hover:border-primary group-hover:bg-primary/10 group-hover:text-primary">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-line text-soft transition-all group-hover:border-primary group-hover:bg-primary/10 group-hover:text-primary">
                             <Download className="h-4 w-4" />
                           </div>
                         </m.a>
                       )
                     })
                   ) : (
-                    <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center">
-                      <p className="text-[#94A3B8]">{locale === "ar" ? "لا توجد مرفقات لهذا الدرس" : "No attachments for this lesson"}</p>
+                    <div className="rounded-2xl border border-line bg-white p-8 text-center">
+                      <p className="text-soft">{locale === "ar" ? "لا توجد مرفقات لهذا الدرس" : "No attachments for this lesson"}</p>
                     </div>
                   )}
                 </m.div>
@@ -1101,10 +1103,10 @@ export default function LearningPage() {
 
               <TabsContent value="notes" className="mt-0">
                 <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-                  <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+                  <div className="rounded-2xl border border-line bg-white p-5">
                     <div className="mb-3 flex items-center gap-2">
                       <StickyNote className="h-4 w-4 text-primary" />
-                      <h3 className="text-sm font-bold text-[#0F172A]">{locale === "ar" ? "ملاحظاتك على هذا الدرس" : "Your Notes for This Lesson"}</h3>
+                      <h3 className="text-sm font-bold text-ink">{locale === "ar" ? "ملاحظاتك على هذا الدرس" : "Your Notes for This Lesson"}</h3>
                     </div>
                     <Textarea
                       placeholder={t("learning.addNote")}
@@ -1112,7 +1114,7 @@ export default function LearningPage() {
                       onChange={(e) =>
                         setNotes((prev) => ({ ...prev, [currentLessonId]: e.target.value }))
                       }
-                      className="min-h-[200px] resize-none rounded-xl border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] placeholder:text-[#CBD5E1]"
+                      className="min-h-[200px] resize-none rounded-xl border-line bg-mist text-ink placeholder:text-soft"
                       dir={dir}
                     />
                     <div className="mt-3 flex items-center justify-between">
@@ -1136,10 +1138,10 @@ export default function LearningPage() {
             </Tabs>
 
             {/* Bottom Navigation */}
-            <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#E2E8F0] pb-8 pt-6">
+            <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pb-8 pt-6">
               <Button
                 variant="outline"
-                className="gap-2 rounded-xl border-2 border-[#E2E8F0] text-[#64748B] hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                className="gap-2 rounded-xl border-2 border-line text-soft hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
                 disabled={currentIndex === 0}
                 onClick={goPrev}
               >
@@ -1149,8 +1151,8 @@ export default function LearningPage() {
 
               {currentIndex < allLessons.length - 1 && (
                 <div className="hidden text-center sm:block">
-                  <p className="text-[10px] font-medium text-[#94A3B8]">{locale === "ar" ? "الدرس التالي" : "Up Next"}</p>
-                  <p className="mt-0.5 max-w-[200px] truncate text-xs font-semibold text-[#64748B]">
+                  <p className="text-xs font-medium text-soft">{locale === "ar" ? "الدرس التالي" : "Up Next"}</p>
+                  <p className="mt-0.5 max-w-[200px] truncate text-xs font-semibold text-soft">
                     {locale === "ar" ? allLessons[currentIndex + 1].titleAr : allLessons[currentIndex + 1].titleEn}
                   </p>
                 </div>

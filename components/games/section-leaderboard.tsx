@@ -57,7 +57,7 @@ export default function SectionLeaderboard({
 
       {loading ? (
         <div className="flex justify-center py-8">
-          <Loader2 className="h-6 w-6 animate-spin text-purple-500" />
+          <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </div>
       ) : rows.length === 0 ? (
         <p className="py-8 text-center text-sm text-slate-400">
@@ -78,7 +78,7 @@ export default function SectionLeaderboard({
                 </span>
                 <span className="text-sm font-medium text-slate-800">{row.name}</span>
               </div>
-              <span className="text-sm font-bold text-purple-600">
+              <span className="text-sm font-bold text-primary">
                 {row.totalScore} {locale === "ar" ? "نقطة" : "pts"}
               </span>
             </div>

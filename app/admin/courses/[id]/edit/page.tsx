@@ -355,7 +355,7 @@ export default function EditCoursePage() {
                   }`}
                 >
                   <p className="text-sm font-bold text-slate-900">{s.label}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">{s.desc}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{s.desc}</p>
                 </button>
               ))}
             </div>
@@ -374,7 +374,7 @@ export default function EditCoursePage() {
               >
                 <div>
                   <p className="text-sm font-medium text-slate-800">{item.label}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">{item.desc}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
                 </div>
                 <Switch
                   checked={item.checked}

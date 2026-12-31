@@ -85,7 +85,7 @@ export default function AboutPage() {
       titleAr: "أهدافنا",
       descEn: "Help students finish the course able to build real projects — not just pass an exam.",
       descAr: "نخلّي الطالب يخرج من الدورة قادر إنه يعمل مشاريع حقيقية، مش بس ينجح في امتحان.",
-      color: "bg-purple-50 text-purple-600",
+      color: "bg-primary/5 text-primary",
     },
   ]
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-mds-primary to-[#0B2F8C] py-20 sm:py-28 lg:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-mds-primary to-primary-hover py-20 sm:py-28 lg:py-32">
         <div className="absolute inset-0 opacity-[0.05]" style={{
           backgroundImage: "radial-gradient(circle at 1px 1px, white 0.5px, transparent 0)",
           backgroundSize: "24px 24px",
@@ -222,7 +222,7 @@ export default function AboutPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative"
             >
-              <div className="rounded-3xl bg-gradient-to-br from-red-50 to-gray-50 p-8 sm:p-12 border border-gray-200/60">
+              <div className="rounded-3xl bg-tint p-8 sm:p-12 border border-gray-200/60">
                 <div className="text-center mb-8">
                   <div className="relative mx-auto mb-4 h-48 w-full max-w-sm overflow-hidden rounded-2xl shadow-inner">
                     <Image
@@ -362,7 +362,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 className="flex items-start gap-4 rounded-2xl bg-white border border-gray-200/60 p-6 shadow-sm transition-all hover:shadow-lg hover:border-medex-red/20"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-medex-red">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tint text-medex-red">
                   <item.icon className="h-5 w-5" />
                 </div>
                 <div>

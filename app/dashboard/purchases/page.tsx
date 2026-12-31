@@ -99,8 +99,8 @@ export default function PurchasesPage() {
         className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{t("dashboard.purchases")}</h1>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <h1 className="text-2xl font-bold text-ink">{t("dashboard.purchases")}</h1>
+          <p className="mt-1 text-sm text-soft">
             {locale === "ar" ? "عرض جميع طلباتك وحالتها" : "View all your orders and their status"}
           </p>
         </div>
@@ -114,13 +114,13 @@ export default function PurchasesPage() {
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] py-16"
+          className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-mist py-16"
         >
-          <ShoppingBag className="mb-4 h-16 w-16 text-[#94A3B8]" />
-          <h3 className="text-lg font-bold text-[#0F172A]">
+          <ShoppingBag className="mb-4 h-16 w-16 text-soft" />
+          <h3 className="text-lg font-bold text-ink">
             {locale === "ar" ? "لا توجد مشتريات" : "No purchases yet"}
           </h3>
-          <p className="mt-1 text-sm text-[#64748B]">
+          <p className="mt-1 text-sm text-soft">
             {locale === "ar" ? "ستظهر طلباتك هنا بعد إتمام الشراء" : "Your orders will appear here after purchase"}
           </p>
           <Link href="/courses">
@@ -138,16 +138,16 @@ export default function PurchasesPage() {
           {orders.map((order) => (
             <div
               key={order.id}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+              className="rounded-2xl border border-line bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 rounded-xl bg-[#F1F5F9] items-center justify-center">
-                    <ShoppingBag className="h-5 w-5 text-[#64748B]" />
+                  <div className="flex h-10 w-10 rounded-xl bg-tint items-center justify-center">
+                    <ShoppingBag className="h-5 w-5 text-soft" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs text-[#64748B]">#{order.id.slice(0, 8)}</span>
+                      <span className="font-mono text-xs text-soft">#{order.id.slice(0, 8)}</span>
                       <span
                         className={cn(
                           "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
@@ -162,11 +162,11 @@ export default function PurchasesPage() {
                         {statusLabel(order.status)}
                       </span>
                     </div>
-                    <div className="mt-1 flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                    <div className="mt-1 flex items-center gap-1.5 text-xs text-soft">
                       <Calendar className="h-3.5 w-3.5" />
                       {new Date(order.createdAt).toLocaleDateString(locale === "ar" ? "ar-EG" : "en-US")}
                     </div>
-                    <p className="mt-2 font-bold text-[#0F172A]">
+                    <p className="mt-2 font-bold text-ink">
                       {formatCurrency(order.total)}
                     </p>
                   </div>
@@ -180,13 +180,13 @@ export default function PurchasesPage() {
                 </Link>
               </div>
               {order.items && order.items.length > 0 && (
-                <div className="mt-4 border-t border-[#E2E8F0] pt-4">
+                <div className="mt-4 border-t border-line pt-4">
                   {order.billingAddress && order.items.some((i) => i.product?.type !== "DIGITAL") && (
-                    <p className="mb-3 text-xs text-[#64748B]">
+                    <p className="mb-3 text-xs text-soft">
                       {locale === "ar" ? "عنوان الشحن:" : "Shipping:"} {order.billingAddress}
                     </p>
                   )}
-                  <h4 className="mb-2 text-xs font-semibold text-[#64748B]">
+                  <h4 className="mb-2 text-xs font-semibold text-soft">
                     {locale === "ar" ? "العناصر" : "Items"}
                   </h4>
                   <ul className="space-y-2">
@@ -195,19 +195,19 @@ export default function PurchasesPage() {
                       return (
                         <li
                           key={item.id}
-                          className="flex items-center justify-between rounded-lg bg-[#F8FAFC] px-3 py-2"
+                          className="flex items-center justify-between rounded-lg bg-mist px-3 py-2"
                         >
                           <div className="flex items-center gap-2">
                             {item.product ? (
-                              <Package className="h-4 w-4 text-[#94A3B8]" />
+                              <Package className="h-4 w-4 text-soft" />
                             ) : (
-                              <BookOpen className="h-4 w-4 text-[#94A3B8]" />
+                              <BookOpen className="h-4 w-4 text-soft" />
                             )}
-                            <span className="text-sm font-medium text-[#0F172A]">
+                            <span className="text-sm font-medium text-ink">
                               {locale === "ar" && item.product?.titleAr ? item.product.titleAr : item.title}
                             </span>
                             {item.quantity > 1 && (
-                              <span className="text-xs text-[#64748B]">×{item.quantity}</span>
+                              <span className="text-xs text-soft">×{item.quantity}</span>
                             )}
                           </div>
                           {isDigital && (
@@ -236,17 +236,17 @@ export default function PurchasesPage() {
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="rounded-lg border border-[#E2E8F0] px-4 py-2 text-sm font-medium disabled:opacity-50"
+                className="rounded-lg border border-line px-4 py-2 text-sm font-medium disabled:opacity-50"
               >
                 {locale === "ar" ? "السابق" : "Previous"}
               </button>
-              <span className="text-sm text-[#64748B]">
+              <span className="text-sm text-soft">
                 {page} / {pagination.totalPages}
               </span>
               <button
                 onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
                 disabled={page >= pagination.totalPages}
-                className="rounded-lg border border-[#E2E8F0] px-4 py-2 text-sm font-medium disabled:opacity-50"
+                className="rounded-lg border border-line px-4 py-2 text-sm font-medium disabled:opacity-50"
               >
                 {locale === "ar" ? "التالي" : "Next"}
               </button>

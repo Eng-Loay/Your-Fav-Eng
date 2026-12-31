@@ -13,8 +13,8 @@ export interface PlatformAppearance {
 }
 
 const DEFAULTS: PlatformAppearance = {
-  primary_color: '#000000',
-  secondary_color: '#ffffff',
+  primary_color: '#1345D6',
+  secondary_color: '#0B1E5B',
   font: 'Inter',
   button_style: 'rounded-xl',
 };
@@ -70,6 +70,16 @@ export function applyAppearanceToDocument(app: PlatformAppearance) {
   root.style.setProperty('--color-secondary-hover', darkenHex(secondary, 8));
   root.style.setProperty('--color-primary-rgb', hexToRgb(primary));
   root.style.setProperty('--color-secondary-rgb', hexToRgb(secondary));
+  root.style.setProperty('--color-primary-ch', hexToRgb(primary).replace(/,/g, ''));
+  root.style.setProperty('--color-secondary-ch', hexToRgb(secondary).replace(/,/g, ''));
+  root.style.setProperty('--primary-foreground', readableOn(primary));
+  root.style.setProperty('--secondary-foreground', readableOn(secondary));
+}
+
+/** Dark or white text (HSL channels), whichever reads better on the given colour. */
+function readableOn(hex: string): string {
+  const [r, g, b] = hexToRgb(hex).split(',').map(Number);
+  return r * 0.299 + g * 0.587 + b * 0.114 > 160 ? '226 59% 15%' : '0 0% 100%';
 }
 
 function hexToRgb(hex: string): string {

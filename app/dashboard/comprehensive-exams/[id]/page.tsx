@@ -122,7 +122,7 @@ export default function TakeComprehensiveExamPage() {
   if (exam.existingResult) {
     return (
       <div dir={dir} className="max-w-2xl mx-auto text-center py-12">
-        <p className="text-[#64748B] mb-4">
+        <p className="text-soft mb-4">
           {isAr ? "لقد أديت هذا الامتحان مسبقاً." : "You have already taken this exam."}
         </p>
         <p className="text-xl font-bold text-primary mb-2">
@@ -143,7 +143,7 @@ export default function TakeComprehensiveExamPage() {
   return (
     <div dir={dir} className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between gap-4">
-        <Link href="/dashboard/comprehensive-exams" className="inline-flex items-center gap-2 text-sm text-[#64748B] hover:text-primary">
+        <Link href="/dashboard/comprehensive-exams" className="inline-flex items-center gap-2 text-sm text-soft hover:text-primary">
           <ChevronLeft className="w-4 h-4" /> {isAr ? "العودة" : "Back"}
         </Link>
         <div className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-4 py-2">
@@ -154,7 +154,7 @@ export default function TakeComprehensiveExamPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
+      <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
         <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
           {questions.map((_, i) => (
             <button
@@ -165,7 +165,7 @@ export default function TakeComprehensiveExamPage() {
                   ? "bg-primary text-white"
                   : answers[questions[i]?.id]
                     ? "bg-emerald-100 text-emerald-700"
-                    : "bg-[#F1F5F9] text-[#64748B]"
+                    : "bg-tint text-soft"
               }`}
             >
               {i + 1}
@@ -180,7 +180,7 @@ export default function TakeComprehensiveExamPage() {
             animate={{ opacity: 1, x: 0 }}
             className="space-y-4"
           >
-            <h3 className="text-lg font-bold text-[#0F172A]">
+            <h3 className="text-lg font-bold text-ink">
               {locale === "ar" ? (currentQ.questionAr ?? currentQ.question) : (currentQ.question ?? currentQ.questionAr)}
             </h3>
 
@@ -197,7 +197,7 @@ export default function TakeComprehensiveExamPage() {
                       className={`w-full text-start rounded-xl border-2 px-4 py-3 transition-all ${
                         isSelected
                           ? "border-primary bg-primary/5"
-                          : "border-[#E2E8F0] hover:border-[#94A3B8]"
+                          : "border-line hover:border-soft"
                       }`}
                     >
                       <span className="font-medium">{optId.toUpperCase()}.</span> {safeStr(optText)}
@@ -210,7 +210,7 @@ export default function TakeComprehensiveExamPage() {
                 value={answers[currentQ.id] ?? ""}
                 onChange={(e) => setAnswers((a) => ({ ...a, [currentQ.id]: e.target.value }))}
                 placeholder={isAr ? "اكتب إجابتك..." : "Type your answer..."}
-                className="w-full rounded-xl border border-[#E2E8F0] px-4 py-3 min-h-[100px] focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="w-full rounded-xl border border-line px-4 py-3 min-h-[100px] focus:ring-2 focus:ring-primary focus:border-transparent"
               />
             )}
           </m.div>
@@ -221,7 +221,7 @@ export default function TakeComprehensiveExamPage() {
         <button
           onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
           disabled={currentIndex === 0}
-          className="rounded-xl px-4 py-2 text-sm font-semibold border border-[#E2E8F0] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#F1F5F9]"
+          className="rounded-xl px-4 py-2 text-sm font-semibold border border-line disabled:opacity-50 disabled:cursor-not-allowed hover:bg-tint"
         >
           {isAr ? "السابق" : "Previous"}
         </button>

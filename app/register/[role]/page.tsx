@@ -4,18 +4,12 @@
 import { useParams, useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { m } from "framer-motion"
+import { AuthError, AuthMethodToggle, AuthShell } from "@/components/auth/auth-shell"
 import {
   GraduationCap,
-  Mail,
-  Lock,
   Eye,
   EyeOff,
   User,
-  ArrowRight,
-  ArrowLeft,
-  Users,
-  Phone,
   School,
   Baby,
 } from "lucide-react"
@@ -41,9 +35,8 @@ export default function RegisterRolePage() {
   const params = useParams()
   const router = useRouter()
   const role = (params.role as string)?.toLowerCase() as UserRole
-  const { locale, dir, t } = useI18n()
+  const { locale, t } = useI18n()
   const { register: registerUser, isLoggedIn, user } = useStore()
-  const isRTL = dir === "rtl"
 
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -121,94 +114,52 @@ export default function RegisterRolePage() {
 
   if (!isValidRole) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0a12]">
-        <div className="text-center text-white">
-          <p className="mb-4">{locale === "ar" ? "نوع الحساب غير صالح" : "Invalid account type"}</p>
-          <Link href="/register" className="text-[#EB2D3C] hover:underline">
-            {locale === "ar" ? "العودة للتسجيل" : "Back to register"}
-          </Link>
-        </div>
-      </div>
+      <AuthShell title={locale === "ar" ? "نوع الحساب غير صالح" : "Invalid account type"}>
+        <Link href="/register" className="font-bold text-primary hover:underline">
+          {locale === "ar" ? "العودة للتسجيل" : "Back to register"}
+        </Link>
+      </AuthShell>
     )
   }
 
-  const Icon = config?.icon || User
-
   return (
-    <div dir={dir} className="min-h-screen bg-[#0a0a12] flex items-center justify-center p-6">
-      <m.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
-      >
-        <Link href="/register" className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-6">
-          {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
-          {locale === "ar" ? "العودة" : "Back"}
-        </Link>
-
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1a1a2e]/30">
-              <Icon className="h-6 w-6 text-[#EB2D3C]" />
-            </div>
+    <AuthShell
+      title={locale === "ar" ? `تسجيل ${config?.labelAr}` : `Register as ${config?.labelEn}`}
+      subtitle={locale === "ar" ? "أكمل البيانات لإنشاء حسابك" : "Complete the form to create your account"}
+    >
+          <form onSubmit={handleRegister} className="space-y-5">
             <div>
-              <h1 className="text-xl font-bold text-white">
-                {locale === "ar" ? `تسجيل ${config?.labelAr}` : `Register as ${config?.labelEn}`}
-              </h1>
-              <p className="text-sm text-white/50">
-                {locale === "ar" ? "أكمل البيانات لإنشاء حسابك" : "Complete the form to create your account"}
-              </p>
-            </div>
-          </div>
-
-          <form onSubmit={handleRegister} className="space-y-4">
-            <div>
-              <Label className="text-white/70 text-sm">{t("auth.register.name")}</Label>
+              <Label className="text-sm font-semibold text-ink">{t("auth.register.name")}</Label>
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t("auth.register.name")}
-                className="mt-1 h-11 border-white/10 bg-white/5 text-white placeholder:text-white/30"
+                className="mt-2 h-12 rounded-xl border-line bg-white text-base"
               />
             </div>
 
-            <div className="flex rounded-xl border border-white/10 bg-white/5 p-1">
-              <button
-                type="button"
-                onClick={() => setAuthMethod("email")}
-                className={`flex-1 py-2 rounded-lg text-sm font-medium ${authMethod === "email" ? "bg-[#1a1a2e]/30 text-white" : "text-white/50"}`}
-              >
-                {locale === "ar" ? "البريد" : "Email"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setAuthMethod("phone")}
-                className={`flex-1 py-2 rounded-lg text-sm font-medium ${authMethod === "phone" ? "bg-[#1a1a2e]/30 text-white" : "text-white/50"}`}
-              >
-                {locale === "ar" ? "الهاتف" : "Phone"}
-              </button>
-            </div>
+            <AuthMethodToggle value={authMethod} onChange={setAuthMethod} />
 
             {authMethod === "email" ? (
               <div>
-                <Label className="text-white/70 text-sm">{t("auth.register.email")}</Label>
+                <Label className="text-sm font-semibold text-ink">{t("auth.register.email")}</Label>
                 <Input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t("auth.register.email")}
-                  className="mt-1 h-11 border-white/10 bg-white/5 text-white placeholder:text-white/30"
+                  className="mt-2 h-12 rounded-xl border-line bg-white text-base"
                 />
               </div>
             ) : (
               <div>
-                <Label className="text-white/70 text-sm">{locale === "ar" ? "رقم الهاتف" : "Phone"}</Label>
+                <Label className="text-sm font-semibold text-ink">{locale === "ar" ? "رقم الهاتف" : "Phone"}</Label>
                 <Input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+966 5XX XXX XXXX"
-                  className="mt-1 h-11 border-white/10 bg-white/5 text-white placeholder:text-white/30"
+                  placeholder="01xxxxxxxxx"
+                  className="mt-2 h-12 rounded-xl border-line bg-white text-base"
                   dir="ltr"
                 />
               </div>
@@ -216,47 +167,47 @@ export default function RegisterRolePage() {
 
             {role === "parent" && (
               <div>
-                <Label className="text-white/70 text-sm">{locale === "ar" ? "بريد أو هاتف الطالب (الابن)" : "Student's Email or Phone"}</Label>
+                <Label className="text-sm font-semibold text-ink">{locale === "ar" ? "بريد أو هاتف الطالب (الابن)" : "Student's Email or Phone"}</Label>
                 <Input
                   value={childContact}
                   onChange={(e) => setChildContact(e.target.value)}
                   placeholder={locale === "ar" ? "البريد أو الهاتف" : "Email or phone"}
-                  className="mt-1 h-11 border-white/10 bg-white/5 text-white placeholder:text-white/30"
+                  className="mt-2 h-12 rounded-xl border-line bg-white text-base"
                 />
                 {childLookup && (
-                  <p className="text-xs text-emerald-400 mt-1">{locale === "ar" ? `تم العثور على: ${childLookup.name}` : `Found: ${childLookup.name}`}</p>
+                  <p className="text-xs text-emerald-700 mt-1">{locale === "ar" ? `تم العثور على: ${childLookup.name}` : `Found: ${childLookup.name}`}</p>
                 )}
               </div>
             )}
 
             <div>
-              <Label className="text-white/70 text-sm">{t("auth.register.password")}</Label>
-              <div className="relative mt-1">
+              <Label className="text-sm font-semibold text-ink">{t("auth.register.password")}</Label>
+              <div className="relative mt-2">
                 <Input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••"
-                  className="h-11 border-white/10 bg-white/5 text-white pe-10"
+                  className="h-12 rounded-xl border-line bg-white text-base pe-12"
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute end-3 top-1/2 -translate-y-1/2 text-white/25">
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute end-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-soft hover:text-ink">
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
 
             <div>
-              <Label className="text-white/70 text-sm">{t("auth.register.confirmPassword")}</Label>
-              <div className="relative mt-1">
+              <Label className="text-sm font-semibold text-ink">{t("auth.register.confirmPassword")}</Label>
+              <div className="relative mt-2">
                 <Input
                   type={showConfirm ? "text" : "password"}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••"
-                  className="h-11 border-white/10 bg-white/5 text-white pe-10"
+                  className="h-12 rounded-xl border-line bg-white text-base pe-12"
                 />
-                <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute end-3 top-1/2 -translate-y-1/2 text-white/25">
-                  {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute end-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-soft hover:text-ink">
+                  {showConfirm ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
@@ -266,28 +217,24 @@ export default function RegisterRolePage() {
                 id="terms"
                 checked={agreed}
                 onCheckedChange={(c) => setAgreed(c === true)}
-                className="border-white/20 data-[state=checked]:bg-[#1a1a2e]"
+                className="mt-0.5"
               />
-              <Label htmlFor="terms" className="text-sm text-white/50 cursor-pointer">
+              <Label htmlFor="terms" className="text-sm leading-relaxed text-soft cursor-pointer">
                 {t("auth.register.agree")}{" "}
-                <Link href="#" className="text-[#EB2D3C] hover:underline">{t("auth.register.terms")}</Link>
+                <Link href="#" className="text-primary hover:underline">{t("auth.register.terms")}</Link>
               </Label>
             </div>
 
-            {error && <p className="text-sm text-red-400">{error}</p>}
+            {error && <AuthError>{error}</AuthError>}
 
-            <Button type="submit" className="w-full h-12 bg-gradient-to-r from-[#1a1a2e] to-[#EB2D3C] text-white font-semibold">
+            <Button type="submit" className="h-[52px] w-full rounded-xl text-base font-bold">
               {t("auth.register.button")}
-              {isRTL ? <ArrowLeft className="w-4 h-4 ms-2" /> : <ArrowRight className="w-4 h-4 me-2" />}
             </Button>
           </form>
-
-          <p className="mt-4 text-center text-sm text-white/40">
-            {t("auth.register.hasAccount")}{" "}
-            <Link href="/login" className="text-[#EB2D3C] hover:underline">{t("auth.register.login")}</Link>
-          </p>
-        </div>
-      </m.div>
-    </div>
+      <p className="mt-7 text-center text-soft">
+        {t("auth.register.hasAccount")}{" "}
+        <Link href="/login" className="font-bold text-primary hover:underline">{t("auth.register.login")}</Link>
+      </p>
+    </AuthShell>
   )
 }

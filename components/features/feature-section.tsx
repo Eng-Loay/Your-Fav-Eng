@@ -12,7 +12,7 @@ const featuresData = [
     titleAr: "وصول متعدد القنوات",
     descEn: "TikTok & Instagram for discovery; WhatsApp & Telegram for depth, files, and community announcements.",
     descAr: "تيك توك وإنستغرام للاكتشاف؛ واتساب وتيليغرام للعمق والملفات وإعلانات المجتمع.",
-    color: "bg-red-50 text-medex-red",
+    color: "bg-tint text-medex-red",
   },
   {
     key: "quality",
@@ -39,7 +39,7 @@ const featuresData = [
     titleAr: "تفاعل مباشر",
     descEn: "Real-time updates and two-way energy on the channels your followers already use daily.",
     descAr: "تحديثات فورية وتفاعل على القنوات التي يستخدمها متابعوك يومياً.",
-    color: "bg-purple-50 text-purple-600",
+    color: "bg-primary/5 text-primary",
   },
   {
     key: "prices",

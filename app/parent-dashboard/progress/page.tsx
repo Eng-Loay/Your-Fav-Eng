@@ -43,7 +43,7 @@ export default function ParentProgressPage() {
 
   const courseProgress = useMemo(() => {
     if (progressData && Array.isArray(progressData) && progressData.length > 0) {
-      const colors = ["bg-[#059669]", "bg-primary", "bg-[#8B5CF6]", "bg-[#F59E0B]", "bg-[#EC4899]"]
+      const colors = ["bg-[#059669]", "bg-primary", "bg-primary", "bg-[#F59E0B]", "bg-primary"]
       return progressData.map((p: { course?: { title?: string }; totalLessons?: number; completedLessons?: number; progressPercent?: number }, i: number) => ({
         courseEn: p.course?.title || "Course",
         courseAr: p.course?.title || "دورة",
@@ -94,7 +94,7 @@ export default function ParentProgressPage() {
       }
     }
     if (achs.length === 0) {
-      achs.push({ titleEn: "Keep learning!", titleAr: "استمر في التعلم!", descEn: "Complete lessons and exams to earn achievements", descAr: "أكمل الدروس والاختبارات للحصول على إنجازات", icon: Zap, color: "text-[#EC4899]" })
+      achs.push({ titleEn: "Keep learning!", titleAr: "استمر في التعلم!", descEn: "Complete lessons and exams to earn achievements", descAr: "أكمل الدروس والاختبارات للحصول على إنجازات", icon: Zap, color: "text-primary" })
     }
     return achs
   }, [achievementsData])
@@ -105,26 +105,26 @@ export default function ParentProgressPage() {
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "متابعة التقدم" : "Progress Tracking"}</h2>
-          <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "تابع تقدم أبنائك الدراسي" : "Track your children's learning progress"}</p>
+          <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "متابعة التقدم" : "Progress Tracking"}</h2>
+          <p className="text-sm text-soft mt-1">{locale === "ar" ? "تابع تقدم أبنائك الدراسي" : "Track your children's learning progress"}</p>
         </div>
         <div className="relative">
           <select
             value={selectedChild}
             onChange={(e) => setSelectedChild(Number(e.target.value))}
-            className="appearance-none px-4 pe-10 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#EC4899]/20 focus:border-[#EC4899] cursor-pointer"
+            className="appearance-none px-4 pe-10 py-2.5 rounded-xl border border-line bg-white text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary cursor-pointer"
           >
             {children.map((child, i) => (
               <option key={child.id} value={i}>{locale === "ar" ? child.nameAr : child.nameEn}</option>
             ))}
           </select>
-          <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8] pointer-events-none" />
+          <ChevronDown className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-soft pointer-events-none" />
         </div>
       </m.div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-        <h3 className="font-bold text-[#0F172A] mb-4 flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-[#EC4899]" />
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+        <h3 className="font-bold text-ink mb-4 flex items-center gap-2">
+          <BookOpen className="w-5 h-5 text-primary" />
           {locale === "ar" ? "تقدم الدورات" : "Course Progress"}
         </h3>
         <div className="space-y-4">
@@ -136,15 +136,15 @@ export default function ParentProgressPage() {
               transition={{ delay: 0.15 + i * 0.05 }}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold text-[#0F172A]">{locale === "ar" ? course.courseAr : course.courseEn}</span>
+                <span className="text-sm font-semibold text-ink">{locale === "ar" ? course.courseAr : course.courseEn}</span>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#64748B]">
+                  <span className="text-xs text-soft">
                     {course.lessonsCompleted}/{course.totalLessons} {locale === "ar" ? "درس" : "lessons"}
                   </span>
-                  <span className="text-xs font-bold text-[#EC4899]">{course.progress}%</span>
+                  <span className="text-xs font-bold text-primary">{course.progress}%</span>
                 </div>
               </div>
-              <div className="h-2.5 rounded-full bg-[#E2E8F0] overflow-hidden">
+              <div className="h-2.5 rounded-full bg-line overflow-hidden">
                 <m.div
                   initial={{ width: 0 }}
                   animate={{ width: `${course.progress}%` }}
@@ -158,20 +158,20 @@ export default function ParentProgressPage() {
       </m.div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-          <h3 className="font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+          <h3 className="font-bold text-ink mb-4 flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-[#059669]" />
             {locale === "ar" ? "الدروس المكتملة" : "Completed Lessons"}
           </h3>
           <div className="space-y-3">
             {completedLessons.map((lesson, i) => (
-              <div key={i} className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#F8FAFC] transition-colors">
+              <div key={i} className="flex items-center gap-3 p-3 rounded-xl hover:bg-mist transition-colors">
                 <div className="flex-shrink-0 h-9 w-9 rounded-lg bg-[#059669]/10 flex items-center justify-center">
                   <CheckCircle2 className="w-4 h-4 text-[#059669]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#0F172A] truncate">{locale === "ar" ? lesson.titleAr : lesson.titleEn}</p>
-                  <p className="text-xs text-[#94A3B8]">{locale === "ar" ? lesson.courseAr : lesson.courseEn} • {locale === "ar" ? lesson.dateAr : lesson.dateEn}</p>
+                  <p className="text-sm font-semibold text-ink truncate">{locale === "ar" ? lesson.titleAr : lesson.titleEn}</p>
+                  <p className="text-xs text-soft">{locale === "ar" ? lesson.courseAr : lesson.courseEn} • {locale === "ar" ? lesson.dateAr : lesson.dateEn}</p>
                 </div>
                 {lesson.score > 0 && <span className={`text-sm font-bold ${lesson.score >= 90 ? "text-[#059669]" : "text-primary"}`}>{lesson.score}%</span>}
               </div>
@@ -179,32 +179,32 @@ export default function ParentProgressPage() {
           </div>
         </m.div>
 
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-          <h3 className="font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+          <h3 className="font-bold text-ink mb-4 flex items-center gap-2">
             <Clock className="w-5 h-5 text-primary" />
             {locale === "ar" ? "وقت الدراسة الأسبوعي" : "Weekly Study Time"}
           </h3>
           <div className="flex items-end justify-between gap-2 h-48">
             {weeklyHours.map((day, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-2">
-                <span className="text-[10px] font-semibold text-[#64748B]">{day.hours}h</span>
+                <span className="text-xs font-semibold text-soft">{day.hours}h</span>
                 <div className="w-full relative" style={{ height: "140px" }}>
                   <m.div
                     initial={{ height: 0 }}
                     animate={{ height: `${(day.hours / maxHours) * 100}%` }}
                     transition={{ duration: 0.8, delay: 0.3 + i * 0.05 }}
-                    className="absolute bottom-0 w-full rounded-t-lg bg-gradient-to-t from-[#EC4899] to-[#F472B6]"
+                    className="absolute bottom-0 w-full rounded-t-lg bg-primary"
                   />
                 </div>
-                <span className="text-[10px] font-medium text-[#94A3B8]">{locale === "ar" ? day.dayAr : day.dayEn}</span>
+                <span className="text-xs font-medium text-soft">{locale === "ar" ? day.dayAr : day.dayEn}</span>
               </div>
             ))}
           </div>
         </m.div>
       </div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-        <h3 className="font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+        <h3 className="font-bold text-ink mb-4 flex items-center gap-2">
           <Trophy className="w-5 h-5 text-[#F59E0B]" />
           {locale === "ar" ? "الإنجازات الأخيرة" : "Recent Achievements"}
         </h3>
@@ -215,11 +215,11 @@ export default function ParentProgressPage() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4 + i * 0.1 }}
-              className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]/60 text-center hover:shadow-sm transition-shadow"
+              className="p-4 rounded-xl bg-mist border border-line/60 text-center hover:shadow-sm transition-shadow"
             >
               <achievement.icon className={`w-8 h-8 mx-auto mb-2 ${achievement.color}`} />
-              <p className="text-sm font-bold text-[#0F172A]">{locale === "ar" ? achievement.titleAr : achievement.titleEn}</p>
-              <p className="text-xs text-[#64748B] mt-1">{locale === "ar" ? achievement.descAr : achievement.descEn}</p>
+              <p className="text-sm font-bold text-ink">{locale === "ar" ? achievement.titleAr : achievement.titleEn}</p>
+              <p className="text-xs text-soft mt-1">{locale === "ar" ? achievement.descAr : achievement.descEn}</p>
             </m.div>
           ))}
         </div>

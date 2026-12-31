@@ -29,7 +29,7 @@ import {
 import { useI18n } from "@/lib/i18n"
 import { useStore } from "@/lib/store"
 import { usePlatformCurrency } from "@/hooks/use-platform-currency"
-import { cn, resolveImageUrl } from "@/lib/utils"
+import { cn, resolveImageUrl, lessonsLabel } from "@/lib/utils"
 import { Navbar } from "@/components/navbar/navbar"
 import { Footer } from "@/components/footer/footer"
 import { Button } from "@/components/ui/button"
@@ -103,7 +103,7 @@ export default function SingleCoursePage() {
         instructorAr: toStringOrName(c.instructorAr) || toStringOrName(inst?.name) || toStringOrName(c.instructor) || "",
         instructorEn: toStringOrName(c.instructorEn) || toStringOrName(inst?.name) || toStringOrName(c.instructor) || "",
         instructorAvatar: (c.instructorAvatar as string) || (inst?.avatar as string) || "/user-avatar.png",
-        rating: Number(c.averageRating ?? c.rating ?? 4.5),
+        rating: Number(c.averageRating ?? c.rating ?? 0),
         students: Number(c.totalStudents ?? c.students ?? c.enrollmentCount ?? 0),
         price: Number((c.discountPrice ?? c.price) ?? 0),
         originalPrice: Number(c.originalPrice ?? c.price ?? 0),
@@ -252,32 +252,26 @@ export default function SingleCoursePage() {
         subtitle={description}
         dark
       >
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-5 text-sm text-white/80">
-          <div className="flex items-center gap-2">
-            <Avatar className="h-9 w-9 border-2 border-white/30">
-              <AvatarImage src={course.instructorAvatar} />
-              <AvatarFallback>{typeof instructor === "string" ? instructor[0] : ""}</AvatarFallback>
-            </Avatar>
-            <span className="font-semibold text-white">{typeof instructor === "string" ? instructor : String((instructor as { name?: string })?.name ?? "")}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-            <span className="font-bold text-white">{course.rating}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Users className="h-4 w-4" />
-            <span>{course.students.toLocaleString()} {t("bestCourses.students")}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Clock className="h-4 w-4" />
-            <span>{course.hours} {t("singleCourse.totalHours")}</span>
-          </div>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-white/85">
+          <span className="font-semibold text-white">{typeof instructor === "string" ? instructor : String((instructor as { name?: string })?.name ?? "")}</span>
+          {course.rating > 0 && (
+            <span className="flex items-center gap-1.5">
+              <Star className="h-4 w-4 fill-sun text-sun" />
+              <span className="font-bold text-white">{course.rating}</span>
+            </span>
+          )}
+          {course.students > 0 && (
+            <span className="flex items-center gap-1.5">
+              <Users className="h-4 w-4" />
+              {course.students.toLocaleString()} {t("bestCourses.students")}
+            </span>
+          )}
         </div>
       </AnimatedPageHero>
 
       {/* Content - RTL-aware layout */}
-      <div className="container mx-auto px-4 py-10">
-        <div className={`flex flex-col gap-8 lg:flex-row ${dir === "rtl" ? "lg:flex-row-reverse" : ""}`}>
+      <div className="mx-auto max-w-6xl px-4 pb-28 pt-8 sm:px-6 lg:px-8 lg:pb-20 lg:pt-12">
+        <div className="flex flex-col gap-8 lg:flex-row">
           {/* Main content - first on desktop for LTR, second for RTL */}
           <m.div
             initial={{ opacity: 0, y: 20 }}
@@ -286,7 +280,7 @@ export default function SingleCoursePage() {
             className="flex-1 min-w-0 order-2 lg:order-1"
           >
             {/* Stats bar */}
-            <div className="mb-6 flex flex-wrap items-center gap-6 rounded-[20px] border border-gray-100 bg-white p-5 shadow-sm" dir={dir}>
+            <div className="mb-6 flex flex-wrap items-center gap-6 rounded-2xl bg-tint p-5" dir={dir}>
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <BookOpen className="h-5 w-5 shrink-0 text-medex-red" />
                 <span className="font-bold text-gray-800">
@@ -296,14 +290,14 @@ export default function SingleCoursePage() {
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <PlayCircle className="h-5 w-5 text-medex-red" />
-                <span className="font-bold text-gray-800">{totalLessons}</span>{" "}
-                {t("singleCourse.lessons")}
+                <span className="font-bold text-gray-800">{lessonsLabel(totalLessons, locale)}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-gray-600">
-                <Clock className="h-5 w-5 text-medex-red" />
-                <span className="font-bold text-gray-800">{course.hours}</span>{" "}
-                {t("singleCourse.totalHours")}
-              </div>
+              {course.hours > 0 && (
+                <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <Clock className="h-5 w-5 text-primary" />
+                  <span className="font-bold text-gray-800">{course.hours}</span> {t("singleCourse.totalHours")}
+                </div>
+              )}
             </div>
 
             <Tabs
@@ -312,28 +306,28 @@ export default function SingleCoursePage() {
               className="w-full"
               dir={dir}
             >
-              <TabsList className="mb-6 h-auto w-full justify-start gap-1 rounded-[20px] bg-white p-1.5 shadow-sm">
+              <TabsList className="mb-6 h-auto w-full justify-start gap-1 overflow-x-auto rounded-xl bg-tint p-1">
                 <TabsTrigger
                   value="content"
-                  className="rounded-2xl px-5 py-2.5 text-sm font-semibold data-[state=active]:bg-medex-red data-[state=active]:text-white"
+                  className="shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold text-soft data-[state=active]:bg-primary data-[state=active]:text-white sm:px-5"
                 >
                   {t("singleCourse.courseContent")}
                 </TabsTrigger>
                 <TabsTrigger
                   value="about"
-                  className="rounded-2xl px-5 py-2.5 text-sm font-semibold data-[state=active]:bg-medex-red data-[state=active]:text-white"
+                  className="shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold text-soft data-[state=active]:bg-primary data-[state=active]:text-white sm:px-5"
                 >
                   {t("singleCourse.aboutCourse")}
                 </TabsTrigger>
                 <TabsTrigger
                   value="instructor"
-                  className="rounded-2xl px-5 py-2.5 text-sm font-semibold data-[state=active]:bg-medex-red data-[state=active]:text-white"
+                  className="shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold text-soft data-[state=active]:bg-primary data-[state=active]:text-white sm:px-5"
                 >
                   {t("singleCourse.instructor")}
                 </TabsTrigger>
                 <TabsTrigger
                   value="reviews"
-                  className="rounded-2xl px-5 py-2.5 text-sm font-semibold data-[state=active]:bg-medex-red data-[state=active]:text-white"
+                  className="shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold text-soft data-[state=active]:bg-primary data-[state=active]:text-white sm:px-5"
                 >
                   {t("singleCourse.reviews")}
                 </TabsTrigger>
@@ -341,7 +335,7 @@ export default function SingleCoursePage() {
 
               {/* Course Content Tab */}
               <TabsContent value="content">
-                <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-sm" dir={dir}>
+                <div className="rounded-2xl border border-line bg-white p-4 sm:p-6" dir={dir}>
                   <Accordion
                     type="multiple"
                     defaultValue={["section-0"]}
@@ -351,7 +345,7 @@ export default function SingleCoursePage() {
                       <AccordionItem
                         key={sIdx}
                         value={`section-${sIdx}`}
-                        className="overflow-hidden rounded-2xl border border-gray-100"
+                        className="overflow-hidden rounded-2xl border border-line"
                       >
                         <AccordionTrigger className="px-5 py-4 hover:no-underline">
                           <div className="flex w-full items-center justify-between gap-4">
@@ -361,8 +355,7 @@ export default function SingleCoursePage() {
                                 : section.titleEn}
                             </span>
                             <span className="shrink-0 text-xs text-gray-400">
-                              {section.lessons.length + section.subsections.reduce((a, sub) => a + sub.lessons.length, 0)}{" "}
-                              {t("singleCourse.lessons")}
+                              {lessonsLabel(section.lessons.length + section.subsections.reduce((a, sub) => a + sub.lessons.length, 0), locale)}
                             </span>
                           </div>
                         </AccordionTrigger>
@@ -380,19 +373,19 @@ export default function SingleCoursePage() {
                                   ) : (
                                     <Lock className="h-4 w-4 shrink-0 text-gray-400" />
                                   )}
-                                  <span className="text-sm font-medium text-gray-700 truncate">
+                                  <span className="text-sm font-medium leading-relaxed text-gray-700">
                                     {locale === "ar"
                                       ? lesson.titleAr
                                       : lesson.titleEn}
                                   </span>
                                   {lesson.free && (
-                                    <Badge className="border-0 bg-emerald-50 text-[10px] font-bold text-emerald-600 shrink-0">
+                                    <Badge className="border-0 bg-emerald-50 text-xs font-bold text-emerald-600 shrink-0">
                                       {t("bestCourses.free")}
                                     </Badge>
                                   )}
                                 </div>
                                 <span className="text-xs text-gray-400 shrink-0 tabular-nums">
-                                  {lesson.duration}
+                                  {/[1-9]/.test(String(lesson.duration ?? "")) ? lesson.duration : null}
                                 </span>
                               </li>
                             ))}
@@ -414,17 +407,17 @@ export default function SingleCoursePage() {
                                       ) : (
                                         <Lock className="h-4 w-4 shrink-0 text-gray-400" />
                                       )}
-                                      <span className="text-sm font-medium text-gray-700 truncate">
+                                      <span className="text-sm font-medium leading-relaxed text-gray-700">
                                         {locale === "ar" ? lesson.titleAr : lesson.titleEn}
                                       </span>
                                       {lesson.free && (
-                                        <Badge className="border-0 bg-emerald-50 text-[10px] font-bold text-emerald-600 shrink-0">
+                                        <Badge className="border-0 bg-emerald-50 text-xs font-bold text-emerald-600 shrink-0">
                                           {t("bestCourses.free")}
                                         </Badge>
                                       )}
                                     </div>
                                     <span className="text-xs text-gray-400 shrink-0 tabular-nums">
-                                      {lesson.duration}
+                                      {/[1-9]/.test(String(lesson.duration ?? "")) ? lesson.duration : null}
                                     </span>
                                   </li>
                                 ))}
@@ -440,7 +433,7 @@ export default function SingleCoursePage() {
 
               {/* About Tab */}
               <TabsContent value="about">
-                <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-sm">
+                <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
                   <h3 className="mb-4 text-xl font-bold text-gray-800">
                     {t("singleCourse.aboutCourse")}
                   </h3>
@@ -480,7 +473,7 @@ export default function SingleCoursePage() {
 
               {/* Instructor Tab */}
               <TabsContent value="instructor">
-                <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-sm">
+                <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
                   <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                     <Avatar className="h-20 w-20 border-4 border-medex-red/20">
                       <AvatarImage src={course.instructorAvatar} />
@@ -532,7 +525,7 @@ export default function SingleCoursePage() {
 
               {/* Reviews Tab */}
               <TabsContent value="reviews">
-                <div className="rounded-[20px] border border-gray-100 bg-white p-6 shadow-sm">
+                <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
                   <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <div className="mb-1 flex items-center gap-3">
@@ -547,7 +540,7 @@ export default function SingleCoursePage() {
                         </div>
                       </div>
                     </div>
-                    <Button onClick={handleOpenReviewModal} className="rounded-[20px] bg-medex-red font-bold hover:bg-medex-red-dark">
+                    <Button onClick={handleOpenReviewModal} className="rounded-xl bg-medex-red font-bold hover:bg-medex-red-dark">
                       {t("singleCourse.writeReview")}
                     </Button>
                   </div>
@@ -630,10 +623,7 @@ export default function SingleCoursePage() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="w-full lg:w-[380px] shrink-0 order-1 lg:order-2"
           >
-            <div className="sticky top-24 overflow-hidden rounded-[24px] border border-[#E2E8F0] bg-white shadow-xl">
-              <div className="relative aspect-video overflow-hidden lg:hidden">
-                <Image src={course.thumbnail} alt={title} fill className="object-cover" sizes="100vw" />
-              </div>
+            <div className="sticky top-24 overflow-hidden rounded-2xl bg-navy text-white">
               <div className="p-6">
                 <div className="mb-5 flex items-baseline gap-3">
                   {isFree ? (
@@ -642,11 +632,11 @@ export default function SingleCoursePage() {
                     </Badge>
                   ) : (
                     <>
-                      <span className="text-3xl font-extrabold text-medex-red">
+                      <span className="text-4xl font-extrabold text-white">
                         {formatCurrency(course.price)}
                       </span>
                       {isDiscounted && (
-                        <span className="text-lg text-gray-400 line-through">
+                        <span className="text-lg text-white/70 line-through">
                           {formatCurrency(course.originalPrice)}
                         </span>
                       )}
@@ -655,7 +645,7 @@ export default function SingleCoursePage() {
                 </div>
                 {purchased ? (
                   <Link href={`/learning/${course.id}`}>
-                    <Button className="mb-3 h-13 w-full rounded-2xl bg-emerald-500 text-base font-bold hover:bg-emerald-600">
+                    <Button className="mb-3 h-[52px] w-full rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover">
                       {locale === "ar" ? "ابدأ التعلم" : "Start Learning"}
                     </Button>
                   </Link>
@@ -671,13 +661,13 @@ export default function SingleCoursePage() {
                       const ok = await enrollFree(id)
                       if (ok) router.push(`/learning/${course.id}`)
                     }}
-                    className="mb-3 h-13 w-full rounded-2xl bg-emerald-500 text-base font-bold hover:bg-emerald-600"
+                    className="mb-3 h-[52px] w-full rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover"
                   >
                     {locale === "ar" ? "سجّل مجاناً" : "Enroll Free"}
                   </Button>
                 ) : (
                   <Link href="/contact">
-                    <Button className="mb-3 h-13 w-full rounded-2xl bg-mds-primary text-base font-bold hover:opacity-90">
+                    <Button className="mb-3 h-[52px] w-full rounded-xl bg-sun text-base font-bold text-navy hover:bg-sun-hover">
                       {locale === "ar" ? "تواصل للتسجيل" : "Contact to Enroll"}
                     </Button>
                   </Link>
@@ -685,32 +675,30 @@ export default function SingleCoursePage() {
                 <Button
                   variant="ghost"
                   onClick={() => toggleWishlist(course.id)}
-                  className={cn("h-13 w-full rounded-2xl text-base font-semibold", wishlisted ? "text-rose-500" : "text-gray-600 hover:text-rose-500")}
+                  className={cn("h-12 w-full rounded-xl text-base font-semibold text-white hover:bg-white/10 hover:text-white", wishlisted && "text-sun hover:text-sun")}
                 >
-                  <Heart className={cn("me-2 h-5 w-5", wishlisted && "fill-rose-500")} />
-                  {wishlisted ? (locale === "ar" ? "في المفضلة ♥" : "Wishlisted ♥") : t("singleCourse.addToWishlist")}
+                  <Heart className={cn("me-2 h-5 w-5", wishlisted && "fill-sun")} />
+                  {wishlisted ? (locale === "ar" ? "في المفضلة" : "Wishlisted") : t("singleCourse.addToWishlist")}
                 </Button>
-                <Separator className="my-5" />
-                <h4 className="mb-4 text-sm font-bold text-gray-800">{t("singleCourse.includes")}</h4>
-                <ul className="space-y-3 text-sm text-gray-600">
+                <Separator className="my-5 bg-white/15" />
+                <h4 className="mb-4 text-base font-bold">{t("singleCourse.includes")}</h4>
+                <ul className="space-y-3 text-sm text-white/85">
                   <li className="flex items-center gap-3">
-                    <PlayCircle className="h-5 w-5 shrink-0 text-medex-red" />
-                    <span>{course.hours} {t("singleCourse.videoHours")}</span>
+                    <PlayCircle className="h-5 w-5 shrink-0 text-sun" />
+                    <span>{lessonsLabel(totalLessons, locale)}</span>
                   </li>
+                  {course.hours > 0 && (
+                    <li className="flex items-center gap-3">
+                      <Clock className="h-5 w-5 shrink-0 text-sun" />
+                      <span>{course.hours} {t("singleCourse.videoHours")}</span>
+                    </li>
+                  )}
                   <li className="flex items-center gap-3">
-                    <FileText className="h-5 w-5 shrink-0 text-medex-red" />
-                    <span>12 {t("singleCourse.articles")}</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Download className="h-5 w-5 shrink-0 text-medex-red" />
-                    <span>8 {t("singleCourse.resources")}</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <Award className="h-5 w-5 shrink-0 text-medex-red" />
+                    <Award className="h-5 w-5 shrink-0 text-sun" />
                     <span>{t("singleCourse.certificate")}</span>
                   </li>
                   <li className="flex items-center gap-3">
-                    <InfinityIcon className="h-5 w-5 shrink-0 text-medex-red" />
+                    <InfinityIcon className="h-5 w-5 shrink-0 text-sun" />
                     <span>{t("singleCourse.lifetimeAccess")}</span>
                   </li>
                 </ul>

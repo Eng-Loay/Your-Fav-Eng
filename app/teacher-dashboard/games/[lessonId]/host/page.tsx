@@ -20,7 +20,7 @@ export default function TeacherGameHostPage() {
           العودة للدورات
         </Link>
         <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Gamepad2 className="w-5 h-5 text-pink-500" />
+          <Gamepad2 className="w-5 h-5 text-primary" />
           استضافة اللعبة الحية
         </h1>
       </div>

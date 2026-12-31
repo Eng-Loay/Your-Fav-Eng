@@ -27,13 +27,13 @@ const stagger = { animate: { transition: { staggerChildren: 0.05 } } }
 const reportTypes = [
   { key: "financial-detail", icon: DollarSign, en: "Financial Reports", ar: "التقارير المالية", color: "bg-[#059669]/10 text-[#059669]" },
   { key: "students-detail", icon: GraduationCap, en: "Students", ar: "الطلاب", color: "bg-primary/10 text-primary" },
-  { key: "teachers-detail", icon: UserCheck, en: "Teachers", ar: "المعلمون", color: "bg-[#8B5CF6]/10 text-[#8B5CF6]" },
+  { key: "teachers-detail", icon: UserCheck, en: "Teachers", ar: "المعلمون", color: "bg-primary/10 text-primary" },
   { key: "courses-detail", icon: BookOpen, en: "Courses", ar: "الدورات", color: "bg-[#14B8A6]/10 text-[#14B8A6]" },
   { key: "orders-detail", icon: ShoppingCart, en: "Orders & Revenue", ar: "الطلبات والإيرادات", color: "bg-[#F59E0B]/10 text-[#F59E0B]" },
   { key: "enrollments-detail", icon: Users, en: "Enrollments", ar: "التسجيلات", color: "bg-[#0EA5E9]/10 text-[#0EA5E9]" },
-  { key: "exams-detail", icon: FileText, en: "Exam Results", ar: "نتائج الاختبارات", color: "bg-[#EC4899]/10 text-[#EC4899]" },
+  { key: "exams-detail", icon: FileText, en: "Exam Results", ar: "نتائج الاختبارات", color: "bg-primary/10 text-primary" },
   { key: "reviews-detail", icon: Star, en: "Reviews", ar: "التقييمات", color: "bg-[#14B8A6]/10 text-[#14B8A6]" },
-  { key: "certificates-detail", icon: Award, en: "Certificates", ar: "الشهادات", color: "bg-[#6366F1]/10 text-[#6366F1]" },
+  { key: "certificates-detail", icon: Award, en: "Certificates", ar: "الشهادات", color: "bg-primary/10 text-primary" },
 ]
 
 export default function ReportsPage() {
@@ -87,8 +87,8 @@ export default function ReportsPage() {
   return (
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp}>
-        <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "التقارير الشاملة" : "Comprehensive Reports"}</h1>
-        <p className="text-sm text-[#64748B] mt-1">
+        <h1 className="text-2xl font-bold text-ink">{isAr ? "التقارير الشاملة" : "Comprehensive Reports"}</h1>
+        <p className="text-sm text-soft mt-1">
           {isAr ? "تقارير تفصيلية لكل جوانب المنصة مع إمكانية تصدير Excel" : "Detailed reports for all platform aspects with Excel export"}
         </p>
       </m.div>
@@ -101,19 +101,19 @@ export default function ReportsPage() {
             whileHover={{ y: -2 }}
             onClick={() => setActiveReport(rt.key)}
             className={`bg-white rounded-2xl p-4 border-2 shadow-sm cursor-pointer transition-all ${
-              activeReport === rt.key ? "border-primary shadow-md" : "border-[#E2E8F0]/60 hover:border-primary/30"
+              activeReport === rt.key ? "border-primary shadow-md" : "border-line/60 hover:border-primary/30"
             }`}
           >
             <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${rt.color} mb-2`}>
               <rt.icon className="w-5 h-5" />
             </div>
-            <p className="text-sm font-bold text-[#0F172A]">{isAr ? rt.ar : rt.en}</p>
+            <p className="text-sm font-bold text-ink">{isAr ? rt.ar : rt.en}</p>
           </m.div>
         ))}
       </m.div>
 
       <m.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
-        <div className="flex gap-1 bg-[#F1F5F9] rounded-xl p-1">
+        <div className="flex gap-1 bg-tint rounded-xl p-1">
           {[
             { key: "30days", en: "30 Days", ar: "30 يوم" },
             { key: "6months", en: "6 Months", ar: "6 أشهر" },
@@ -122,7 +122,7 @@ export default function ReportsPage() {
             <button
               key={range.key}
               onClick={() => setDateRange(range.key)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${dateRange === range.key ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B]"}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${dateRange === range.key ? "bg-white text-ink shadow-sm" : "text-soft"}`}
             >
               {isAr ? range.ar : range.en}
             </button>
@@ -156,24 +156,24 @@ export default function ReportsPage() {
         </m.div>
       ) : (
         <>
-          <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-5">
+          <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm p-5">
             <div className="flex gap-6 mb-4">
               <div>
-                <p className="text-[10px] text-[#94A3B8] uppercase tracking-wider">{isAr ? "الإجمالي" : "Total Records"}</p>
-                <p className="text-2xl font-bold text-[#0F172A]">{summary.total?.toLocaleString() ?? 0}</p>
+                <p className="text-xs text-soft uppercase tracking-wider">{isAr ? "الإجمالي" : "Total Records"}</p>
+                <p className="text-2xl font-bold text-ink">{summary.total?.toLocaleString() ?? 0}</p>
               </div>
               {summary.totalRevenue != null && (
                 <div>
-                  <p className="text-[10px] text-[#94A3B8] uppercase tracking-wider">{isAr ? "إجمالي الإيرادات" : "Total Revenue"}</p>
+                  <p className="text-xs text-soft uppercase tracking-wider">{isAr ? "إجمالي الإيرادات" : "Total Revenue"}</p>
                   <p className="text-2xl font-bold text-[#059669]">${(summary.totalRevenue ?? 0).toLocaleString()}</p>
                 </div>
               )}
             </div>
           </m.div>
 
-          <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-[#E2E8F0]/60 flex justify-between items-center">
-              <h3 className="text-sm font-bold text-[#0F172A]">
+          <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-line/60 flex justify-between items-center">
+              <h3 className="text-sm font-bold text-ink">
                 {isAr ? "البيانات التفصيلية" : "Detailed Data"} • {reportTypes.find(r => r.key === activeReport)?.[isAr ? "ar" : "en"]}
               </h3>
               <Button variant="outline" size="sm" disabled={!!exportingFormat} onClick={() => handleExport("excel")} className="gap-1.5 rounded-lg text-xs h-8">
@@ -183,11 +183,11 @@ export default function ReportsPage() {
             </div>
             <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
               {detailedData.length === 0 ? (
-                <div className="p-12 text-center text-[#64748B] text-sm">{isAr ? "لا توجد بيانات" : "No data"}</div>
+                <div className="p-12 text-center text-soft text-sm">{isAr ? "لا توجد بيانات" : "No data"}</div>
               ) : (
                 <table className="w-full min-w-[600px]">
                   <thead className="sticky top-0 bg-white">
-                    <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                    <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                       {columns.map(col => (
                         <th key={col} className="text-start px-4 py-3 font-semibold whitespace-nowrap">
                           {col.replace(/([A-Z])/g, " $1").replace(/^./, s => s.toUpperCase())}
@@ -197,7 +197,7 @@ export default function ReportsPage() {
                   </thead>
                   <tbody>
                     {detailedData.map((row, i) => (
-                      <tr key={i} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
+                      <tr key={i} className="border-t border-line/40 hover:bg-mist transition-colors">
                         {columns.map(col => {
                           const val = (row as Record<string, unknown>)[col]
                           const display =
@@ -207,7 +207,7 @@ export default function ReportsPage() {
                                 ? JSON.stringify(val)
                                 : String(val ?? "")
                           return (
-                            <td key={col} className="px-4 py-3 text-sm text-[#64748B] max-w-[200px] truncate" title={display}>
+                            <td key={col} className="px-4 py-3 text-sm text-soft max-w-[200px] truncate" title={display}>
                               {display}
                             </td>
                           )

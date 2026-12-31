@@ -66,7 +66,7 @@ function CheckoutSuccessContent() {
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight
 
   return (
-    <div dir={dir} className="min-h-screen bg-[#F8FAFC]">
+    <div dir={dir} className="min-h-screen bg-mist">
       <Navbar />
       <AnimatedPageHero
         badge={locale === "ar" ? "تم التأكيد" : "Order Confirmed"}
@@ -78,12 +78,12 @@ function CheckoutSuccessContent() {
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl border border-[#E2E8F0] bg-white p-8 shadow-sm"
+          className="rounded-3xl border border-line bg-white p-8 shadow-sm"
         >
           {loading ? (
             <div className="flex flex-col items-center py-12">
               <div className="h-12 w-12 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-              <p className="mt-4 text-[#64748B]">{locale === "ar" ? "جاري التحميل..." : "Loading..."}</p>
+              <p className="mt-4 text-soft">{locale === "ar" ? "جاري التحميل..." : "Loading..."}</p>
             </div>
           ) : (
             <>
@@ -92,25 +92,25 @@ function CheckoutSuccessContent() {
                   <CheckCircle2 className="h-10 w-10 text-white" />
                 </div>
               </div>
-              <h2 className="mb-2 text-center text-xl font-bold text-[#0F172A]">
+              <h2 className="mb-2 text-center text-xl font-bold text-ink">
                 {locale === "ar" ? "تم تأكيد الطلب!" : "Order Confirmed!"}
               </h2>
               {order && (
-                <p className="mb-6 text-center text-[#64748B]">
+                <p className="mb-6 text-center text-soft">
                   {locale === "ar" ? "رقم الطلب:" : "Order #"}{order.id.slice(0, 8)}
                 </p>
               )}
 
               {digitalProducts.length > 0 && (
-                <div className="mb-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                  <h3 className="mb-3 flex items-center gap-2 font-semibold text-[#0F172A]">
+                <div className="mb-6 rounded-xl border border-line bg-mist p-4">
+                  <h3 className="mb-3 flex items-center gap-2 font-semibold text-ink">
                     <Download className="h-4 w-4" />
                     {locale === "ar" ? "تحميل ملفات المنتجات الرقمية" : "Download Digital Products"}
                   </h3>
                   <ul className="space-y-2">
                     {digitalProducts.map((item) => (
                       <li key={item.id} className="flex items-center justify-between rounded-lg bg-white p-3">
-                        <span className="text-sm font-medium text-[#0F172A]"
+                        <span className="text-sm font-medium text-ink"
                           >{locale === "ar" && item.product?.titleAr ? item.product.titleAr : item.title}</span>
                         <a
                           href={getProductFileUrl(item.product?.fileUrl)}
@@ -162,7 +162,7 @@ function CheckoutSuccessContent() {
 export default function CheckoutSuccessPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="min-h-screen bg-mist">
         <Navbar />
         <div className="flex min-h-[60vh] items-center justify-center">
           <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />

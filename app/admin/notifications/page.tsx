@@ -129,33 +129,33 @@ export default function NotificationsPage() {
   return (
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp}>
-        <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "إدارة الإشعارات" : "Notifications Management"}</h1>
-        <p className="text-sm text-[#64748B] mt-1">{isAr ? "إرسال وإدارة الإشعارات للمستخدمين" : "Send and manage notifications to users"}</p>
+        <h1 className="text-2xl font-bold text-ink">{isAr ? "إدارة الإشعارات" : "Notifications Management"}</h1>
+        <p className="text-sm text-soft mt-1">{isAr ? "إرسال وإدارة الإشعارات للمستخدمين" : "Send and manage notifications to users"}</p>
       </m.div>
 
       <m.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
+        <div className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary mb-3"><Bell className="w-5 h-5" /></div>
-          <p className="text-2xl font-bold text-[#0F172A]">{notificationStats.totalSent || notificationHistory.length}</p>
-          <p className="text-xs text-[#94A3B8]">{isAr ? "إشعارات مرسلة" : "Notifications Sent"}</p>
+          <p className="text-2xl font-bold text-ink">{notificationStats.totalSent || notificationHistory.length}</p>
+          <p className="text-xs text-soft">{isAr ? "إشعارات مرسلة" : "Notifications Sent"}</p>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
+        <div className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#059669]/10 text-[#059669] mb-3"><CheckCircle className="w-5 h-5" /></div>
-          <p className="text-2xl font-bold text-[#0F172A]">{notificationStats.readRate || 0}%</p>
-          <p className="text-xs text-[#94A3B8]">{isAr ? "معدل القراءة" : "Read Rate"}</p>
+          <p className="text-2xl font-bold text-ink">{notificationStats.readRate || 0}%</p>
+          <p className="text-xs text-soft">{isAr ? "معدل القراءة" : "Read Rate"}</p>
         </div>
-        <div className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#8B5CF6]/10 text-[#8B5CF6] mb-3"><Send className="w-5 h-5" /></div>
-          <p className="text-2xl font-bold text-[#0F172A]">{(notificationStats.totalRecipients || 0).toLocaleString()}</p>
-          <p className="text-xs text-[#94A3B8]">{isAr ? "إجمالي المستلمين" : "Total Recipients"}</p>
+        <div className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary mb-3"><Send className="w-5 h-5" /></div>
+          <p className="text-2xl font-bold text-ink">{(notificationStats.totalRecipients || 0).toLocaleString()}</p>
+          <p className="text-xs text-soft">{isAr ? "إجمالي المستلمين" : "Total Recipients"}</p>
         </div>
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-5">
-        <h3 className="text-sm font-bold text-[#0F172A] mb-4">{isAr ? "إرسال إشعار جديد" : "Send New Notification"}</h3>
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm p-5">
+        <h3 className="text-sm font-bold text-ink mb-4">{isAr ? "إرسال إشعار جديد" : "Send New Notification"}</h3>
         <div className="space-y-4">
           <div>
-            <label className="text-sm font-medium text-[#0F172A] block mb-2">{isAr ? "المستهدفون" : "Target Audience"}</label>
+            <label className="text-sm font-medium text-ink block mb-2">{isAr ? "المستهدفون" : "Target Audience"}</label>
             <div className="flex flex-wrap gap-2">
               {targets.map(t => (
                 <button
@@ -164,7 +164,7 @@ export default function NotificationsPage() {
                   className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                     target === t.key
                       ? "bg-primary text-white shadow-sm"
-                      : "bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]"
+                      : "bg-tint text-soft hover:bg-line"
                   }`}
                 >
                   <t.icon className="w-3.5 h-3.5" /> {t.label}
@@ -175,18 +175,18 @@ export default function NotificationsPage() {
 
           {target === "specific" && (
             <div>
-              <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "البريد الإلكتروني" : "User Email"}</label>
+              <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "البريد الإلكتروني" : "User Email"}</label>
               <input 
                 value={targetEmail}
                 onChange={(e) => setTargetEmail(e.target.value)}
                 placeholder={isAr ? "أدخل البريد الإلكتروني..." : "Enter user email..."} 
-                className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" 
+                className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" 
               />
             </div>
           )}
 
           <div>
-            <label className="text-sm font-medium text-[#0F172A] block mb-2">{isAr ? "قنوات الإرسال" : "Channels"}</label>
+            <label className="text-sm font-medium text-ink block mb-2">{isAr ? "قنوات الإرسال" : "Channels"}</label>
             <div className="flex gap-2">
               {channelOptions.map(ch => (
                 <button
@@ -195,7 +195,7 @@ export default function NotificationsPage() {
                   className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all border ${
                     channels.includes(ch.key)
                       ? "bg-primary/10 text-primary border-primary/30"
-                      : "bg-white text-[#64748B] border-[#E2E8F0]/60 hover:border-primary/20"
+                      : "bg-white text-soft border-line/60 hover:border-primary/20"
                   }`}
                 >
                   <ch.icon className="w-3.5 h-3.5" /> {ch.label}
@@ -205,21 +205,21 @@ export default function NotificationsPage() {
           </div>
 
           <div>
-            <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "العنوان" : "Title"}</label>
+            <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "العنوان" : "Title"}</label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
+              className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary"
             />
           </div>
 
           <div>
-            <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الرسالة" : "Message"}</label>
+            <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الرسالة" : "Message"}</label>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={3}
-              className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
+              className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none"
             />
           </div>
 
@@ -233,9 +233,9 @@ export default function NotificationsPage() {
         </div>
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-        <div className="p-4 border-b border-[#E2E8F0]/60">
-          <h3 className="text-sm font-bold text-[#0F172A]">{isAr ? "سجل الإشعارات" : "Notification History"}</h3>
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm">
+        <div className="p-4 border-b border-line/60">
+          <h3 className="text-sm font-bold text-ink">{isAr ? "سجل الإشعارات" : "Notification History"}</h3>
         </div>
 
         {notificationHistory.length === 0 ? (
@@ -243,15 +243,15 @@ export default function NotificationsPage() {
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 mb-4">
               <Inbox className="w-7 h-7 text-primary" />
             </div>
-            <p className="text-sm font-semibold text-[#0F172A] mb-1">{isAr ? "لا توجد إشعارات" : "No notifications yet"}</p>
-            <p className="text-xs text-[#94A3B8]">{isAr ? "ستظهر الإشعارات المرسلة هنا" : "Sent notifications will appear here"}</p>
+            <p className="text-sm font-semibold text-ink mb-1">{isAr ? "لا توجد إشعارات" : "No notifications yet"}</p>
+            <p className="text-xs text-soft">{isAr ? "ستظهر الإشعارات المرسلة هنا" : "Sent notifications will appear here"}</p>
           </div>
         ) : (
           <>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px]">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                  <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                     <th className="text-start px-5 py-3 font-semibold">{isAr ? "العنوان" : "Title"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "المستهدفون" : "Target"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "القنوات" : "Channels"}</th>
@@ -262,9 +262,9 @@ export default function NotificationsPage() {
                 </thead>
                 <tbody>
                   {paginated.map((n) => (
-                    <tr key={n.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
-                      <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{isAr ? (n.titleAr || n.title) : n.title}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">
+                    <tr key={n.id} className="border-t border-line/40 hover:bg-mist transition-colors">
+                      <td className="px-5 py-3 text-sm font-medium text-ink">{isAr ? (n.titleAr || n.title) : n.title}</td>
+                      <td className="px-3 py-3 text-sm text-soft">
                         {n.target === "all" ? (isAr ? "الجميع" : "All") :
                          n.target === "students" ? (isAr ? "الطلاب" : "Students") :
                          n.target === "teachers" ? (isAr ? "المعلمين" : "Teachers") :
@@ -274,13 +274,13 @@ export default function NotificationsPage() {
                          n.target === "specific" ? (isAr ? "مستخدم محدد" : "Specific") :
                          n.target}
                       </td>
-                      <td className="px-3 py-3 text-xs text-[#64748B]">{isAr ? "داخل التطبيق" : "In-App"}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{n.sentAt}</td>
-                      <td className="px-3 py-3 text-sm text-[#0F172A]">
+                      <td className="px-3 py-3 text-xs text-soft">{isAr ? "داخل التطبيق" : "In-App"}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{n.sentAt}</td>
+                      <td className="px-3 py-3 text-sm text-ink">
                         {(n.read ?? 0).toLocaleString()} / {(n.total ?? 0).toLocaleString()}
                       </td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${
                           n.status === "delivered" ? "bg-green-100 text-green-700" :
                           n.status === "pending" ? "bg-yellow-100 text-yellow-700" :
                           "bg-red-100 text-red-700"
@@ -297,8 +297,8 @@ export default function NotificationsPage() {
             </div>
 
             {notificationHistory.length > PAGE_SIZE && (
-              <div className="flex items-center justify-between px-5 py-3 border-t border-[#E2E8F0]/40">
-                <p className="text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between px-5 py-3 border-t border-line/40">
+                <p className="text-xs text-soft">
                   {isAr
                     ? `عرض ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, notificationHistory.length)} من ${notificationHistory.length}`
                     : `Showing ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, notificationHistory.length)} of ${notificationHistory.length}`}
@@ -307,17 +307,17 @@ export default function NotificationsPage() {
                   <button
                     onClick={() => setPage(p => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 text-[#64748B] hover:bg-[#F1F5F9] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 text-soft hover:bg-tint transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="text-xs font-medium text-[#0F172A] min-w-[60px] text-center">
+                  <span className="text-xs font-medium text-ink min-w-[60px] text-center">
                     {currentPage} / {totalPages}
                   </span>
                   <button
                     onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 text-[#64748B] hover:bg-[#F1F5F9] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 text-soft hover:bg-tint transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

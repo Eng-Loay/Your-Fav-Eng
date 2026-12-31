@@ -65,7 +65,7 @@ export function MedexHeroSection() {
           <m.div
             variants={textReveal}
             custom={0}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-medex-red/20 bg-red-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-medex-red sm:text-sm"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-medex-red/20 bg-tint px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-medex-red sm:text-sm"
           >
             <Shield className="h-3.5 w-3.5" aria-hidden />
             {isAr ? "حلول طب الأسنان الرائدة منذ 2011" : "Leading Dental Solutions Since 2011"}
@@ -99,7 +99,7 @@ export function MedexHeroSection() {
             <Button
               asChild
               size="lg"
-              className="group relative h-12 w-full overflow-hidden rounded-xl bg-medex-red px-6 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition hover:bg-medex-red-dark sm:h-14 sm:w-auto sm:px-8 sm:text-base"
+              className="group relative h-12 w-full overflow-hidden rounded-xl bg-medex-red px-6 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:bg-medex-red-dark sm:h-14 sm:w-auto sm:px-8 sm:text-base"
             >
               <Link href="/store" className="flex items-center justify-center gap-2">
                 <ShoppingBag className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden />
@@ -114,7 +114,7 @@ export function MedexHeroSection() {
               asChild
               variant="outline"
               size="lg"
-              className="h-12 w-full rounded-xl border-2 border-gray-200 bg-white px-6 text-sm font-semibold text-medex-dark transition hover:border-medex-red/30 hover:bg-red-50 sm:h-14 sm:w-auto sm:px-8 sm:text-base"
+              className="h-12 w-full rounded-xl border-2 border-gray-200 bg-white px-6 text-sm font-semibold text-medex-dark transition hover:border-medex-red/30 hover:bg-tint sm:h-14 sm:w-auto sm:px-8 sm:text-base"
             >
               <Link href="/courses" className="flex items-center justify-center gap-2">
                 <GraduationCap className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden />
@@ -123,7 +123,7 @@ export function MedexHeroSection() {
             </Button>
             <Link
               href="/dashboard/communities"
-              className="inline-flex h-12 w-full items-center justify-center rounded-xl border-2 border-gray-100 bg-gray-50 px-4 text-sm font-semibold text-medex-red transition hover:bg-red-50 hover:border-medex-red/20 sm:h-auto sm:w-auto sm:border-0 sm:bg-transparent sm:text-base sm:underline-offset-4 sm:hover:underline sm:hover:bg-transparent"
+              className="inline-flex h-12 w-full items-center justify-center rounded-xl border-2 border-gray-100 bg-gray-50 px-4 text-sm font-semibold text-medex-red transition hover:bg-tint hover:border-medex-red/20 sm:h-auto sm:w-auto sm:border-0 sm:bg-transparent sm:text-base sm:underline-offset-4 sm:hover:underline sm:hover:bg-transparent"
             >
               <Users className="h-4 w-4 mr-1.5" />
               {isAr ? "انضم للمجتمع" : "Join Community"}
@@ -161,7 +161,7 @@ export function MedexHeroSection() {
           <div className="relative w-full max-w-[480px]">
             {/* Main card */}
             <m.div
-              className="relative rounded-3xl bg-gradient-to-br from-medex-red to-red-700 p-8 shadow-2xl shadow-red-500/20"
+              className="relative rounded-3xl bg-gradient-to-br from-medex-red to-red-700 p-8 shadow-2xl shadow-primary/20"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.5 }}
@@ -192,7 +192,7 @@ export function MedexHeroSection() {
                     >
                       <item.icon className="h-5 w-5 mb-2 text-white/80" />
                       <p className="text-sm font-semibold">{item.label}</p>
-                      <p className="text-[11px] text-white/60 mt-0.5">{item.sub}</p>
+                      <p className="text-xs text-white/60 mt-0.5">{item.sub}</p>
                     </m.div>
                   ))}
                 </div>
@@ -228,7 +228,7 @@ export function MedexHeroSection() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-medex-dark">{isAr ? "معتمد الجودة" : "Quality Certified"}</p>
-                  <p className="text-[10px] text-gray-400">{isAr ? "معايير ISO" : "ISO Standards"}</p>
+                  <p className="text-xs text-gray-400">{isAr ? "معايير ISO" : "ISO Standards"}</p>
                 </div>
               </div>
             </m.div>
@@ -245,7 +245,7 @@ export function MedexHeroSection() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-medex-dark">{isAr ? "تدريب مهني" : "Professional Training"}</p>
-                  <p className="text-[10px] text-gray-400">{isAr ? "دورات بإشراف خبراء" : "Expert-Led Courses"}</p>
+                  <p className="text-xs text-gray-400">{isAr ? "دورات بإشراف خبراء" : "Expert-Led Courses"}</p>
                 </div>
               </div>
             </m.div>

@@ -84,19 +84,19 @@ export default function TeacherSettingsPage() {
   return (
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الإعدادات" : "Settings"}</h2>
-        <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "إدارة ملفك الشخصي وتفضيلاتك" : "Manage your profile and preferences"}</p>
+        <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الإعدادات" : "Settings"}</h2>
+        <p className="text-sm text-soft mt-1">{locale === "ar" ? "إدارة ملفك الشخصي وتفضيلاتك" : "Manage your profile and preferences"}</p>
       </m.div>
 
-      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex gap-2 border-b border-[#E2E8F0]/60 pb-0">
+      <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex gap-2 border-b border-line/60 pb-0">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 transition-all ${
               activeTab === tab.key
-                ? "border-[#059669] text-[#059669]"
-                : "border-transparent text-[#64748B] hover:text-[#0F172A]"
+                ? "border-primary text-primary"
+                : "border-transparent text-soft hover:text-ink"
             }`}
           >
             <tab.icon className="w-4 h-4" />
@@ -106,70 +106,70 @@ export default function TeacherSettingsPage() {
       </m.div>
 
       {activeTab === "profile" && (
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
           <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleAvatarUpload} />
           <div className="flex flex-col sm:flex-row items-start gap-6 mb-8">
             <div className="relative">
-              <div className="relative h-24 w-24 overflow-hidden rounded-2xl ring-4 ring-[#059669]/10">
+              <div className="relative h-24 w-24 overflow-hidden rounded-2xl ring-4 ring-primary/10">
                 <Image src={avatarPreview || user?.avatar || "/user-avatar.png"} alt="" fill className="object-cover" />
               </div>
-              <button onClick={() => fileInputRef.current?.click()} className="absolute -bottom-2 -end-2 h-8 w-8 rounded-full bg-[#059669] text-white flex items-center justify-center shadow-lg">
+              <button onClick={() => fileInputRef.current?.click()} className="absolute -bottom-2 -end-2 h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center shadow-lg">
                 <Camera className="w-3.5 h-3.5" />
               </button>
             </div>
             <div>
-              <h3 className="font-bold text-lg text-[#0F172A]">{safeStr(user?.name, locale === "ar" ? "المعلم" : "Teacher")}</h3>
-              <p className="text-sm text-[#64748B]">{user?.email || "teacher@example.com"}</p>
-              <p className="text-xs text-[#059669] font-semibold mt-1">{locale === "ar" ? "معلم" : "Teacher"}</p>
+              <h3 className="font-bold text-lg text-ink">{safeStr(user?.name, locale === "ar" ? "المعلم" : "Teacher")}</h3>
+              <p className="text-sm text-soft">{user?.email || "teacher@example.com"}</p>
+              <p className="text-xs text-primary font-semibold mt-1">{locale === "ar" ? "معلم" : "Teacher"}</p>
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "الاسم الكامل" : "Full Name"}</label>
+              <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "الاسم الكامل" : "Full Name"}</label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
+                className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "البريد الإلكتروني" : "Email"}</label>
+              <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "البريد الإلكتروني" : "Email"}</label>
               <input
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
+                className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "رقم الهاتف" : "Phone"}</label>
+              <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "رقم الهاتف" : "Phone"}</label>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
+                className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "التخصص" : "Subject"}</label>
+              <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "التخصص" : "Subject"}</label>
               <input
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669]"
+                className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#64748B] mb-1.5">{locale === "ar" ? "نبذة عني" : "Bio"}</label>
+              <label className="block text-xs font-semibold text-soft mb-1.5">{locale === "ar" ? "نبذة عني" : "Bio"}</label>
               <textarea
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#059669]/20 focus:border-[#059669] resize-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none"
               />
             </div>
           </div>
 
           <div className="flex justify-end mt-6">
-            <Button onClick={handleSaveProfile} className="bg-[#059669] hover:bg-[#047857] text-white rounded-xl gap-2">
+            <Button onClick={handleSaveProfile} className="bg-primary hover:bg-primary-hover text-white rounded-xl gap-2">
               <Save className="w-4 h-4" />
               {locale === "ar" ? "حفظ التغييرات" : "Save Changes"}
             </Button>
@@ -178,28 +178,28 @@ export default function TeacherSettingsPage() {
       )}
 
       {activeTab === "payment" && (
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-          <h3 className="font-bold text-lg text-[#0F172A] mb-6">{locale === "ar" ? "إعدادات الدفع" : "Payment Settings"}</h3>
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+          <h3 className="font-bold text-lg text-ink mb-6">{locale === "ar" ? "إعدادات الدفع" : "Payment Settings"}</h3>
 
           {/* Commission / Revenue Share - Read-only */}
-          <div className="rounded-xl bg-gradient-to-br from-[#059669]/5 to-[#047857]/5 border border-[#059669]/10 p-4">
+          <div className="rounded-xl bg-gradient-to-br from-primary/5 to-primary/5 border border-primary/10 p-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#059669]/10">
-                <Percent className="w-5 h-5 text-[#059669]" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                <Percent className="w-5 h-5 text-primary" />
               </div>
               <div className="flex-1">
-                <p className="text-sm font-bold text-[#0F172A]">
+                <p className="text-sm font-bold text-ink">
                   {locale === "ar" ? "نسبة العمولة" : "Commission Rate"}
                 </p>
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-soft">
                   {locale === "ar"
                     ? `حصتك من إيرادات الدورات: ${revenueShare}% • عمولة المنصة: ${100 - revenueShare}%`
                     : `Your share of course revenue: ${revenueShare}% • Platform fee: ${100 - revenueShare}%`}
                 </p>
               </div>
-              <span className="text-xl font-extrabold text-[#059669]">{revenueShare}%</span>
+              <span className="text-xl font-extrabold text-primary">{revenueShare}%</span>
             </div>
-            <p className="text-[11px] text-[#94A3B8] mt-2">
+            <p className="text-xs text-soft mt-2">
               {locale === "ar" ? "يتم تحديد النسبة من قبل إدارة المنصة. للاستفسار تواصل مع الدعم." : "This rate is set by the platform. Contact support for inquiries."}
             </p>
           </div>
@@ -207,15 +207,15 @@ export default function TeacherSettingsPage() {
       )}
 
       {activeTab === "notifications" && (
-        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm p-6">
-          <h3 className="font-bold text-[#0F172A] mb-4">{locale === "ar" ? "تفضيلات الإشعارات" : "Notification Preferences"}</h3>
+        <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-line/60 shadow-sm p-6">
+          <h3 className="font-bold text-ink mb-4">{locale === "ar" ? "تفضيلات الإشعارات" : "Notification Preferences"}</h3>
           <div className="space-y-4">
             {notificationSettings.map((setting) => (
-              <div key={setting.key} className="flex items-center justify-between p-4 rounded-xl hover:bg-[#F8FAFC] transition-colors">
-                <span className="text-sm font-medium text-[#0F172A]">{locale === "ar" ? setting.labelAr : setting.labelEn}</span>
+              <div key={setting.key} className="flex items-center justify-between p-4 rounded-xl hover:bg-mist transition-colors">
+                <span className="text-sm font-medium text-ink">{locale === "ar" ? setting.labelAr : setting.labelEn}</span>
                 <button
                   className={`relative w-11 h-6 rounded-full transition-colors ${
-                    setting.enabled ? "bg-[#059669]" : "bg-[#E2E8F0]"
+                    setting.enabled ? "bg-primary" : "bg-line"
                   }`}
                 >
                   <div
@@ -228,7 +228,7 @@ export default function TeacherSettingsPage() {
             ))}
           </div>
           <div className="flex justify-end mt-6">
-            <Button className="bg-[#059669] hover:bg-[#047857] text-white rounded-xl gap-2">
+            <Button className="bg-primary hover:bg-primary-hover text-white rounded-xl gap-2">
               <Save className="w-4 h-4" />
               {locale === "ar" ? "حفظ التفضيلات" : "Save Preferences"}
             </Button>

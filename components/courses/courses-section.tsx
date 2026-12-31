@@ -34,7 +34,7 @@ export default function CoursesSection() {
       instructorAr: toStringOrName(c.instructorAr) || toStringOrName(c.instructor) || "",
       instructorEn: toStringOrName(c.instructorEn) || toStringOrName(c.instructor) || "",
       instructorAvatar: (c.instructorAvatar as string) || "/user-avatar.png",
-      rating: Number(c.averageRating ?? c.rating ?? 4.5),
+      rating: Number(c.averageRating ?? c.rating ?? 0),
       students: Number(c.totalStudents ?? c.students ?? 0),
       price: Number(c.discountPrice ?? c.price ?? 0),
       originalPrice: Number(c.price ?? 0),
@@ -92,7 +92,7 @@ export default function CoursesSection() {
           >
             <Button
               asChild
-              className="group h-12 rounded-xl bg-medex-red px-7 text-sm font-semibold text-white shadow-lg shadow-red-500/20 transition-all hover:bg-medex-red-dark"
+              className="group h-12 rounded-xl bg-medex-red px-7 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all hover:bg-medex-red-dark"
             >
               <Link href="/courses" className="flex items-center gap-2">
                 {isAr ? "عرض جميع الدورات" : "View All Courses"}
@@ -141,7 +141,7 @@ export default function CoursesSection() {
           <Button
             asChild
             variant="outline"
-            className="group h-12 rounded-xl border border-gray-200 px-8 text-sm font-semibold text-medex-dark transition-all hover:border-medex-red/30 hover:bg-red-50 hover:text-medex-red bg-white"
+            className="group h-12 rounded-xl border border-gray-200 px-8 text-sm font-semibold text-medex-dark transition-all hover:border-medex-red/30 hover:bg-tint hover:text-medex-red bg-white"
           >
             <Link href="/courses" className="flex items-center gap-2">
               {isAr ? "استكشف جميع الدورات" : "Explore All Courses"}

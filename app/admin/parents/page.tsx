@@ -82,7 +82,7 @@ export default function ParentsPage() {
   }
 
   const stats = [
-    { label: isAr ? "إجمالي أولياء الأمور" : "Total Parents", value: parentsList.length, icon: Heart, color: "bg-[#EC4899]/10 text-[#EC4899]" },
+    { label: isAr ? "إجمالي أولياء الأمور" : "Total Parents", value: parentsList.length, icon: Heart, color: "bg-primary/10 text-primary" },
     { label: isAr ? "أولياء الأمور النشطون" : "Active Parents", value: activeParents, icon: Users, color: "bg-[#059669]/10 text-[#059669]" },
     { label: isAr ? "إجمالي الأبناء المرتبطين" : "Linked Children", value: totalChildren, icon: Link2, color: "bg-primary/10 text-primary" },
   ]
@@ -108,8 +108,8 @@ export default function ParentsPage() {
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "إدارة أولياء الأمور" : "Parents Management"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "إدارة أولياء الأمور وربطهم بالطلاب" : "Manage parents and link them to students"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "إدارة أولياء الأمور" : "Parents Management"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "إدارة أولياء الأمور وربطهم بالطلاب" : "Manage parents and link them to students"}</p>
         </div>
         <Button onClick={() => setShowLink(true)} className="gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white">
           <Link2 className="w-4 h-4" /> {isAr ? "ربط ولي أمر بطالب" : "Link Parent to Student"}
@@ -118,44 +118,44 @@ export default function ParentsPage() {
 
       <m.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {stats.map((s, i) => (
-          <m.div key={i} variants={fadeUp} className="bg-white rounded-2xl p-5 border border-[#E2E8F0]/60 shadow-sm">
+          <m.div key={i} variants={fadeUp} className="bg-white rounded-2xl p-5 border border-line/60 shadow-sm">
             <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${s.color} mb-3`}>
               <s.icon className="w-5 h-5" />
             </div>
-            <p className="text-2xl font-bold text-[#0F172A]">{s.value}</p>
-            <p className="text-xs text-[#94A3B8] mt-0.5">{s.label}</p>
+            <p className="text-2xl font-bold text-ink">{s.value}</p>
+            <p className="text-xs text-soft mt-0.5">{s.label}</p>
           </m.div>
         ))}
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-        <div className="p-4 border-b border-[#E2E8F0]/60">
-          <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2 max-w-md">
-            <Search className="w-4 h-4 text-[#94A3B8]" />
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm">
+        <div className="p-4 border-b border-line/60">
+          <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2 max-w-md">
+            <Search className="w-4 h-4 text-soft" />
             <input
               type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1) }}
               placeholder={isAr ? "بحث عن ولي أمر..." : "Search parents..."}
-              className="bg-transparent text-sm outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]"
+              className="bg-transparent text-sm outline-none w-full text-ink placeholder:text-soft"
             />
           </div>
         </div>
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EC4899]/10 mb-4">
-              <Heart className="w-7 h-7 text-[#EC4899]" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 mb-4">
+              <Heart className="w-7 h-7 text-primary" />
             </div>
-            <p className="text-sm font-semibold text-[#0F172A] mb-1">{isAr ? "لا يوجد أولياء أمور" : "No parents found"}</p>
-            <p className="text-xs text-[#94A3B8]">{isAr ? "حاول تعديل معايير البحث" : "Try adjusting your search criteria"}</p>
+            <p className="text-sm font-semibold text-ink mb-1">{isAr ? "لا يوجد أولياء أمور" : "No parents found"}</p>
+            <p className="text-xs text-soft">{isAr ? "حاول تعديل معايير البحث" : "Try adjusting your search criteria"}</p>
           </div>
         ) : (
           <>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px]">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                  <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                     <th className="text-start px-5 py-3 font-semibold">{isAr ? "ولي الأمر" : "Parent"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "البريد" : "Email"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الهاتف" : "Phone"}</th>
@@ -166,24 +166,24 @@ export default function ParentsPage() {
                 </thead>
                 <tbody>
                   {paginated.map((parent) => (
-                    <tr key={parent.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
+                    <tr key={parent.id} className="border-t border-line/40 hover:bg-mist transition-colors">
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           <div className="relative h-9 w-9 overflow-hidden rounded-lg shrink-0">
                             <Image src={resolveImageUrl(parent.avatar, "/user-avatar.png")} alt={parent.name} fill className="object-cover" />
                           </div>
-                          <span className="text-sm font-medium text-[#0F172A]">{parent.name}</span>
+                          <span className="text-sm font-medium text-ink">{parent.name}</span>
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{parent.email}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B] font-mono">{parent.phone || "—"}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{parent.email}</td>
+                      <td className="px-3 py-3 text-sm text-soft font-mono">{parent.phone || "—"}</td>
                       <td className="px-3 py-3">
                         {(!parent.children || parent.children.length === 0) ? (
-                          <span className="text-xs text-[#94A3B8]">{isAr ? "لا يوجد أبناء" : "No children linked"}</span>
+                          <span className="text-xs text-soft">{isAr ? "لا يوجد أبناء" : "No children linked"}</span>
                         ) : (
                           <div className="flex flex-wrap gap-1.5">
                             {parent.children.map((child, ci) => (
-                              <span key={ci} className="inline-flex px-2 py-0.5 rounded-md bg-primary/10 text-primary text-[11px] font-medium">
+                              <span key={ci} className="inline-flex px-2 py-0.5 rounded-md bg-primary/10 text-primary text-xs font-medium">
                                 {child.name}{child.grade ? ` (${child.grade})` : ""}
                               </span>
                             ))}
@@ -191,7 +191,7 @@ export default function ParentsPage() {
                         )}
                       </td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${parent.status === "active" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${parent.status === "active" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
                           {parent.status === "active" ? (isAr ? "نشط" : "Active") : (isAr ? "غير نشط" : "Inactive")}
                         </span>
                       </td>
@@ -213,8 +213,8 @@ export default function ParentsPage() {
             </div>
 
             {filtered.length > PAGE_SIZE && (
-              <div className="flex items-center justify-between px-5 py-3 border-t border-[#E2E8F0]/40">
-                <p className="text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between px-5 py-3 border-t border-line/40">
+                <p className="text-xs text-soft">
                   {isAr
                     ? `عرض ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, filtered.length)} من ${filtered.length}`
                     : `Showing ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, filtered.length)} of ${filtered.length}`}
@@ -223,17 +223,17 @@ export default function ParentsPage() {
                   <button
                     onClick={() => setPage(p => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 text-[#64748B] hover:bg-[#F1F5F9] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 text-soft hover:bg-tint transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="text-xs font-medium text-[#0F172A] min-w-[60px] text-center">
+                  <span className="text-xs font-medium text-ink min-w-[60px] text-center">
                     {currentPage} / {totalPages}
                   </span>
                   <button
                     onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 text-[#64748B] hover:bg-[#F1F5F9] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 text-soft hover:bg-tint transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -247,37 +247,37 @@ export default function ParentsPage() {
       {showLink && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl shadow-xl w-full max-w-md">
-            <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-              <h3 className="text-lg font-bold text-[#0F172A]">{isAr ? "ربط ولي أمر بطالب" : "Link Parent to Student"}</h3>
-              <button onClick={() => setShowLink(false)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9]">
-                <X className="w-4 h-4 text-[#64748B]" />
+            <div className="flex items-center justify-between p-5 border-b border-line/60">
+              <h3 className="text-lg font-bold text-ink">{isAr ? "ربط ولي أمر بطالب" : "Link Parent to Student"}</h3>
+              <button onClick={() => setShowLink(false)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint">
+                <X className="w-4 h-4 text-soft" />
               </button>
             </div>
             <div className="p-5 space-y-4">
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "ولي الأمر" : "Parent"}</label>
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "ولي الأمر" : "Parent"}</label>
                 <select 
                   value={selectedParentId}
                   onChange={(e) => setSelectedParentId(e.target.value)}
-                  className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white"
+                  className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white"
                 >
                   <option value="">{isAr ? "اختر ولي أمر" : "Select Parent"}</option>
                   {parentsList.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الطالب" : "Student"}</label>
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الطالب" : "Student"}</label>
                 <select 
                   value={studentSearch}
                   onChange={(e) => setStudentSearch(e.target.value)}
-                  className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white"
+                  className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white"
                 >
                   <option value="">{isAr ? "اختر طالب" : "Select Student"}</option>
                   {(students || []).map((s: { id: string; name: string }) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </div>
             </div>
-            <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end">
+            <div className="p-5 border-t border-line/60 flex gap-3 justify-end">
               <Button variant="outline" onClick={() => setShowLink(false)} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button 
                 onClick={handleLinkParentStudent} 

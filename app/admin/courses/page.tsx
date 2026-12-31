@@ -372,7 +372,7 @@ export default function CoursesPage() {
 
                 {/* Status Badge */}
                 <div className="absolute top-3 start-3">
-                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold backdrop-blur-sm ${statusConfig[course.status]?.bg}`}>
+                  <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold backdrop-blur-sm ${statusConfig[course.status]?.bg}`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${statusConfig[course.status]?.dot}`} />
                     {statusConfig[course.status]?.label}
                   </span>
@@ -381,7 +381,7 @@ export default function CoursesPage() {
                 {/* Featured */}
                 {course.featured && (
                   <div className="absolute top-3 end-3">
-                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/90 text-white text-[10px] font-semibold backdrop-blur-sm">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/90 text-white text-xs font-semibold backdrop-blur-sm">
                       <Crown className="w-3 h-3" /> مميز
                     </span>
                   </div>
@@ -510,12 +510,12 @@ export default function CoursesPage() {
                 {/* Category + Level */}
                 <div className="flex items-center gap-2 mb-3">
                   {course.category && (
-                    <Badge variant="secondary" className="text-[10px] bg-slate-100 text-slate-600 hover:bg-slate-100">
+                    <Badge variant="secondary" className="text-xs bg-slate-100 text-slate-600 hover:bg-slate-100">
                       {course.category}
                     </Badge>
                   )}
                   {course.level && (
-                    <Badge variant="secondary" className="text-[10px] bg-primary/10 text-primary hover:bg-primary/10">
+                    <Badge variant="secondary" className="text-xs bg-primary/10 text-primary hover:bg-primary/10">
                       {course.level === "beginner" ? "مبتدئ" : course.level === "intermediate" ? "متوسط" : "متقدم"}
                     </Badge>
                   )}
@@ -552,7 +552,7 @@ export default function CoursesPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px]">
               <thead>
-                <tr className="text-[11px] text-slate-400 uppercase tracking-wider border-b border-slate-100">
+                <tr className="text-xs text-slate-400 uppercase tracking-wider border-b border-slate-100">
                   <th className="text-start px-5 py-3.5 font-semibold">الدورة</th>
                   <th className="text-start px-3 py-3.5 font-semibold">المدرب</th>
                   <th className="text-start px-3 py-3.5 font-semibold">الطلاب</th>
@@ -580,10 +580,10 @@ export default function CoursesPage() {
                           </Link>
                           <div className="flex items-center gap-2 mt-0.5">
                             {course.category && (
-                              <span className="text-[10px] text-slate-400">{course.category}</span>
+                              <span className="text-xs text-slate-400">{course.category}</span>
                             )}
                             {course.featured && (
-                              <span className="text-[10px] text-amber-500 flex items-center gap-0.5">
+                              <span className="text-xs text-amber-500 flex items-center gap-0.5">
                                 <Crown className="w-2.5 h-2.5" /> مميز
                               </span>
                             )}
@@ -615,7 +615,7 @@ export default function CoursesPage() {
                       </span>
                     </td>
                     <td className="px-3 py-3.5">
-                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${statusConfig[course.status]?.bg}`}>
+                      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${statusConfig[course.status]?.bg}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${statusConfig[course.status]?.dot}`} />
                         {statusConfig[course.status]?.label}
                       </span>

@@ -50,7 +50,7 @@ export default function InstructorsPage() {
       role: (i.role as string) || "INSTRUCTOR",
       courses: Number(i.courses ?? 0),
       students: Number(i.students ?? 0),
-      rating: Number(i.rating ?? 4.5),
+      rating: Number(i.rating ?? 0),
     }))
   })()
 
@@ -63,11 +63,11 @@ export default function InstructorsPage() {
   if (!instructorsEnabled) return null
 
   return (
-    <div dir={dir} className="min-h-screen bg-[#F8FAFC]">
+    <div dir={dir} className="min-h-screen bg-mist">
       <Navbar />
 
       <section className="relative overflow-hidden pt-28 pb-16">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1d2856]/5 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent" />
         <div className="container relative mx-auto px-4">
           <m.div
             initial={{ opacity: 0, y: 20 }}
@@ -78,13 +78,13 @@ export default function InstructorsPage() {
               <Sparkles className="h-4 w-4" />
               {locale === "ar" ? "المدربون والمدرسون" : "Instructors & Teachers"}
             </div>
-            <h1 className="mb-4 text-4xl font-extrabold text-[#1d2856]">
-              {locale === "ar" ? "تعرف على خبرائنا" : "Meet Our Experts"}
+            <h1 className="mb-4 text-4xl font-extrabold text-primary">
+              {locale === "ar" ? "المدرسون" : "Teachers"}
             </h1>
-            <p className="mx-auto max-w-xl text-lg text-[#64748B]">
+            <p className="mx-auto max-w-xl text-lg text-soft">
               {locale === "ar"
-                ? "خبراء ميكانيكا يتحدثون الفرنسية ويقدمون أمثلة من الواقع العملي"
-                : "Mechanics experts who speak French and provide real-world examples"}
+                ? "مدرسو البرمجة والذكاء الاصطناعي على المنصة"
+                : "The programming and AI teachers on the platform"}
             </p>
           </m.div>
         </div>
@@ -106,8 +106,8 @@ export default function InstructorsPage() {
                 whileTap={{ scale: 0.98 }}
                 className={`rounded-2xl px-6 py-3 text-sm font-bold transition-all ${
                   active
-                    ? "bg-[#1d2856] text-white shadow-lg"
-                    : "bg-white text-[#64748B] border border-[#E2E8F0] hover:border-[#1d2856]/35 hover:text-[#1d2856]"
+                    ? "bg-primary text-white shadow-lg"
+                    : "bg-white text-soft border border-line hover:border-primary/35 hover:text-primary"
                 }`}
               >
                 {locale === "ar" ? f.labelAr : f.labelEn}
@@ -119,17 +119,17 @@ export default function InstructorsPage() {
         <AnimatePresence mode="wait">
           {loading ? (
             <div key="loading" className="flex justify-center py-16">
-              <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#1d2856] border-t-transparent" />
+              <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
             </div>
           ) : instructors.length === 0 ? (
             <m.div
               key="empty"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="flex flex-col items-center justify-center py-24 rounded-3xl bg-white border border-[#E2E8F0]"
+              className="flex flex-col items-center justify-center py-24 rounded-3xl bg-white border border-line"
             >
-              <GraduationCap className="h-16 w-16 text-[#94A3B8] mb-4" />
-              <p className="text-xl font-bold text-[#0F172A]">
+              <GraduationCap className="h-16 w-16 text-soft mb-4" />
+              <p className="text-xl font-bold text-ink">
                 {locale === "ar" ? "لا يوجد مدربون أو مدرسون" : "No instructors or teachers found"}
               </p>
             </m.div>
@@ -151,7 +151,7 @@ export default function InstructorsPage() {
                     transition={{ delay: i * 0.05 }}
                   >
                     <Link href={`/instructors/${instructor.id}`}>
-                      <div className="group rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition-all hover:border-primary/20 hover:shadow-lg cursor-pointer">
+                      <div className="group rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:border-primary/20 hover:shadow-lg cursor-pointer">
                         <div className="flex items-start gap-4">
                           <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
                             <Image
@@ -170,20 +170,20 @@ export default function InstructorsPage() {
                             </div>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <h3 className="font-bold text-[#0F172A] group-hover:text-primary transition-colors truncate">
+                            <h3 className="font-bold text-ink group-hover:text-primary transition-colors truncate">
                               {name}
                             </h3>
-                            <p className="text-sm text-[#64748B] truncate">{title}</p>
-                            <div className="mt-2 flex items-center gap-3 text-xs text-[#94A3B8]">
+                            <p className="text-sm text-soft truncate">{title}</p>
+                            <div className="mt-2 flex items-center gap-3 text-xs text-soft">
                               <span className="flex items-center gap-1">
                                 <BookOpen className="h-3.5 w-3.5" /> {instructor.courses}
                               </span>
                               <span className="flex items-center gap-1">
                                 <Users className="h-3.5 w-3.5" /> {instructor.students}
                               </span>
-                              <span className="flex items-center gap-1">
+                              {instructor.rating > 0 && <span className="flex items-center gap-1">
                                 <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {instructor.rating}
-                              </span>
+                              </span>}
                             </div>
                           </div>
                         </div>

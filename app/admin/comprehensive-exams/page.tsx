@@ -206,24 +206,24 @@ export default function ComprehensiveExamsPage() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "امتحانات شاملة" : "Comprehensive Exams"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "امتحانات للطلاب المسجلين في دورات معينة" : "Exams for students enrolled in specific courses"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "امتحانات شاملة" : "Comprehensive Exams"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "امتحانات للطلاب المسجلين في دورات معينة" : "Exams for students enrolled in specific courses"}</p>
         </div>
         <Button onClick={() => setShowCreate(true)} className="gap-2 rounded-xl bg-primary">
           <Plus className="w-4 h-4" /> {isAr ? "إنشاء امتحان" : "Create Exam"}
         </Button>
       </div>
 
-      <div className="flex gap-1 bg-[#F1F5F9] rounded-xl p-1 w-fit">
+      <div className="flex gap-1 bg-tint rounded-xl p-1 w-fit">
         <button
           onClick={() => setActiveTab("exams")}
-          className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "exams" ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B]"}`}
+          className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "exams" ? "bg-white text-ink shadow-sm" : "text-soft"}`}
         >
           {isAr ? "الامتحانات" : "Exams"}
         </button>
         <button
           onClick={() => setActiveTab("results")}
-          className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "results" ? "bg-white text-[#0F172A] shadow-sm" : "text-[#64748B]"}`}
+          className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "results" ? "bg-white text-ink shadow-sm" : "text-soft"}`}
         >
           {isAr ? "نتائج الطلاب" : "Student Results"}
         </button>
@@ -235,19 +235,19 @@ export default function ComprehensiveExamsPage() {
             <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center"
+              className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center"
             >
-              <FileText className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-              <p className="text-sm font-medium text-[#64748B]">{isAr ? "لا توجد امتحانات شاملة" : "No comprehensive exams yet"}</p>
+              <FileText className="w-12 h-12 text-soft mx-auto mb-4" />
+              <p className="text-sm font-medium text-soft">{isAr ? "لا توجد امتحانات شاملة" : "No comprehensive exams yet"}</p>
               <Button onClick={() => setShowCreate(true)} className="mt-4 gap-2 rounded-xl">
                 <Plus className="w-4 h-4" /> {isAr ? "إنشاء امتحان" : "Create Exam"}
               </Button>
             </m.div>
           ) : (
-            <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <div className="bg-white rounded-2xl border border-line overflow-hidden">
               <table className="w-full">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase border-b border-[#E2E8F0]">
+                  <tr className="text-xs text-soft uppercase border-b border-line">
                     <th className="text-start px-5 py-3 font-semibold">{isAr ? "الامتحان" : "Exam"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الدورة" : "Course"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الأسئلة" : "Questions"}</th>
@@ -257,9 +257,9 @@ export default function ComprehensiveExamsPage() {
                 </thead>
                 <tbody>
                   {exams.map((exam) => (
-                    <tr key={exam.id} className="border-t border-[#E2E8F0] hover:bg-[#F8FAFC]">
-                      <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{exam.titleAr || exam.title}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">
+                    <tr key={exam.id} className="border-t border-line hover:bg-mist">
+                      <td className="px-5 py-3 text-sm font-medium text-ink">{exam.titleAr || exam.title}</td>
+                      <td className="px-3 py-3 text-sm text-soft">
                         {(exam.course as { titleAr?: string; title?: string })?.titleAr ?? (exam.course as { title?: string })?.title ?? ""}
                       </td>
                       <td className="px-3 py-3 text-sm">{exam.questions ?? 0}</td>
@@ -275,7 +275,7 @@ export default function ComprehensiveExamsPage() {
                           </Link>
                           <button
                             onClick={() => openEditExam(exam)}
-                            className="p-1.5 rounded-lg hover:bg-[#64748B]/10 text-[#64748B]"
+                            className="p-1.5 rounded-lg hover:bg-soft/10 text-soft"
                             title={isAr ? "إعدادات الامتحان" : "Exam settings"}
                           >
                             <Settings className="w-3.5 h-3.5" />
@@ -308,16 +308,16 @@ export default function ComprehensiveExamsPage() {
             <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] p-12 text-center"
+              className="rounded-2xl border border-dashed border-line bg-mist p-12 text-center"
             >
-              <BarChart2 className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-              <p className="text-sm font-medium text-[#64748B]">{isAr ? "لا توجد نتائج بعد" : "No results yet"}</p>
+              <BarChart2 className="w-12 h-12 text-soft mx-auto mb-4" />
+              <p className="text-sm font-medium text-soft">{isAr ? "لا توجد نتائج بعد" : "No results yet"}</p>
             </m.div>
           ) : (
-            <div className="bg-white rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <div className="bg-white rounded-2xl border border-line overflow-hidden">
               <table className="w-full">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase border-b border-[#E2E8F0]">
+                  <tr className="text-xs text-soft uppercase border-b border-line">
                     <th className="text-start px-5 py-3 font-semibold">{isAr ? "الطالب" : "Student"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الامتحان" : "Exam"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الدرجة" : "Score"}</th>
@@ -327,13 +327,13 @@ export default function ComprehensiveExamsPage() {
                 </thead>
                 <tbody>
                   {results.map((r) => (
-                    <tr key={r.id} className="border-t border-[#E2E8F0] hover:bg-[#F8FAFC]">
-                      <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{r.student ?? r.studentEmail ?? "—"}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{(r.comprehensiveExam as { titleAr?: string; title?: string })?.titleAr ?? (r.comprehensiveExam as { title?: string })?.title ?? "—"}</td>
+                    <tr key={r.id} className="border-t border-line hover:bg-mist">
+                      <td className="px-5 py-3 text-sm font-medium text-ink">{r.student ?? r.studentEmail ?? "—"}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{(r.comprehensiveExam as { titleAr?: string; title?: string })?.titleAr ?? (r.comprehensiveExam as { title?: string })?.title ?? "—"}</td>
                       <td className="px-3 py-3 text-sm font-bold">{r.score.toFixed(0)}%</td>
                       <td className="px-3 py-3 text-sm">{r.attempts}</td>
                       <td className="px-3 py-3">
-                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${r.passed ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
+                        <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${r.passed ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}>
                           {r.passed ? (isAr ? "ناجح" : "Passed") : (isAr ? "راسب" : "Failed")}
                         </span>
                       </td>
@@ -476,7 +476,7 @@ export default function ComprehensiveExamsPage() {
                   <option value="archived">{isAr ? "مؤرشف" : "Archived"}</option>
                 </select>
               </div>
-              <div className="border-t border-[#E2E8F0] pt-4 space-y-3">
+              <div className="border-t border-line pt-4 space-y-3">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -499,7 +499,7 @@ export default function ComprehensiveExamsPage() {
                         min={0}
                         max={100}
                       />
-                      <p className="text-[11px] text-[#64748B] mt-0.5">{isAr ? "اختياري: إذا تركت فارغاً تُمنح الشهادة عند النجاح العادي" : "Optional: if empty, certificate is granted on normal pass"}</p>
+                      <p className="text-xs text-soft mt-0.5">{isAr ? "اختياري: إذا تركت فارغاً تُمنح الشهادة عند النجاح العادي" : "Optional: if empty, certificate is granted on normal pass"}</p>
                     </div>
                     <div>
                       <label className="text-sm font-medium block mb-1">{isAr ? "قالب الشهادة" : "Certificate template"}</label>

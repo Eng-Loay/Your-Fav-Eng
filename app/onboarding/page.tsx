@@ -88,7 +88,7 @@ export default function OnboardingPage() {
   if (!hydrated || !isLoggedIn || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#030712]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#f65404]" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     )
   }
@@ -108,8 +108,8 @@ export default function OnboardingPage() {
       >
         <div className="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-xl">
           <div className="flex items-center gap-3 mb-6">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1d2856]/30">
-              <Icon className="h-6 w-6 text-[#f65404]" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/30">
+              <Icon className="h-6 w-6 text-primary" />
             </div>
             <div>
               <h1 className="text-xl font-bold text-white">
@@ -142,7 +142,7 @@ export default function OnboardingPage() {
                   ? "سيتم إشعارك فور اعتماد حسابك."
                   : "You'll be notified once your account is approved."}
               </p>
-              <Loader2 className="w-8 h-8 animate-spin text-[#f65404] mx-auto mt-6" />
+              <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mt-6" />
             </m.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -156,7 +156,7 @@ export default function OnboardingPage() {
                   onChange={(e) => setBio(e.target.value)}
                   placeholder={locale === "ar" ? "اكتب نبذة مختصرة عنك وخبراتك..." : "Write a short bio about yourself..."}
                   rows={4}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[#f65404]/50"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
 
@@ -235,7 +235,7 @@ export default function OnboardingPage() {
               <Button
                 type="submit"
                 disabled={saving}
-                className="w-full h-12 bg-gradient-to-r from-[#1d2856] to-[#f65404] text-white font-semibold mt-4"
+                className="w-full h-12 bg-primary text-white font-semibold mt-4"
               >
                 {saving ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -254,7 +254,7 @@ export default function OnboardingPage() {
               {locale === "ar" ? "يمكنك تخطي هذا الآن" : "You can skip this for now"}{" "}
               <Link
                 href="/teacher-dashboard"
-                className="text-[#f65404] hover:underline"
+                className="text-primary hover:underline"
               >
                 {locale === "ar" ? "الذهاب للوحة التحكم" : "Go to dashboard"}
               </Link>

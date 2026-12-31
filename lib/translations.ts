@@ -311,8 +311,8 @@ export const translations: Record<string, any> = {
     },
     coursesPage: {
       title: "جميع الدورات",
-      pageTitle: "استكشف دورات العلامة والمحتوى",
-      subtitle: "دورات في التسويق الرقمي، التصميم، وإدارة الحملات لدعم تعلمك أو علامتك",
+      pageTitle: "دورات البرمجة والذكاء الاصطناعي",
+      subtitle: "دورات البرمجة والذكاء الاصطناعي لطلاب الصف الثاني الثانوي (بكالوريا)",
       stats: {
         courses: "دورة تعليمية",
         instructors: "مدرب خبير",
@@ -570,6 +570,10 @@ export const translations: Record<string, any> = {
       footerTag1: "البرمجة",
       footerTag2: "الذكاء الاصطناعي",
       footerCopyright: "المهندس لؤي عصام. جميع الحقوق محفوظة.",
+      newsTitle: "آخر الأخبار",
+      newsSubtitle: "تابع أحدث الدورات والإعلانات.",
+      noNews: "لا توجد أخبار حتى الآن.",
+      readMore: "اقرأ المزيد",
       ctaBadge: "المهندس لؤي عصام",
       ctaTitle: "ابدأ رحلتك في البرمجة والذكاء الاصطناعي",
       ctaSubtitle: "دورات، موارد، ومتابعة مباشرة مع مهندسك المفضل — كل ما تحتاجه في مكان واحد",
@@ -935,8 +939,8 @@ export const translations: Record<string, any> = {
     },
     coursesPage: {
       title: "All Courses",
-      pageTitle: "Explore brand & content courses",
-      subtitle: "Digital marketing, design, and campaign skills to grow you or your brand",
+      pageTitle: "Programming and AI courses",
+      subtitle: "Programming and AI for second-year secondary (baccalaureate) students",
       stats: {
         courses: "Courses",
         instructors: "Expert Instructors",

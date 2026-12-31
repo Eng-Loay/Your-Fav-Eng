@@ -62,7 +62,7 @@ export default function LatestProductsSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <Badge className="mb-4 border-medex-red/20 bg-red-50 text-medex-red hover:bg-red-50 px-4 py-1.5 text-sm font-semibold">
+          <Badge className="mb-4 border-medex-red/20 bg-tint text-medex-red hover:bg-tint px-4 py-1.5 text-sm font-semibold">
             <ShoppingBag className="w-4 h-4 mr-1.5" />
             {isAr ? "المتجر" : "Store"}
           </Badge>
@@ -119,7 +119,7 @@ export default function LatestProductsSection() {
                           </div>
                         )}
                         {product.category && (
-                          <span className="absolute top-2 start-2 rounded-lg bg-medex-red/90 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm uppercase">
+                          <span className="absolute top-2 start-2 rounded-lg bg-medex-red/90 px-2 py-0.5 text-xs font-semibold text-white backdrop-blur-sm uppercase">
                             {product.category}
                           </span>
                         )}
@@ -133,7 +133,7 @@ export default function LatestProductsSection() {
                             {formatCurrency(product.price)}
                           </span>
                           {product.stock != null && product.stock <= 10 && product.stock > 0 && (
-                            <span className="text-[10px] font-medium text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">
+                            <span className="text-xs font-medium text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">
                               {isAr ? `${product.stock} متبقي` : `${product.stock} left`}
                             </span>
                           )}
@@ -157,7 +157,7 @@ export default function LatestProductsSection() {
           <Link href="/store">
             <Button
               size="lg"
-              className="rounded-xl bg-medex-red text-white hover:bg-medex-red-dark font-semibold px-8 h-12 gap-2 shadow-lg shadow-red-500/20"
+              className="rounded-xl bg-medex-red text-white hover:bg-medex-red-dark font-semibold px-8 h-12 gap-2 shadow-lg shadow-primary/20"
             >
               <ShoppingBag className="w-4 h-4" />
               {isAr ? "تصفح كل المنتجات" : "Browse All Products"}

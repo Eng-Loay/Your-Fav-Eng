@@ -130,7 +130,7 @@ export default function VerifyMembershipPage() {
           </div>
         ) : (
           <>
-            <div className="bg-gradient-to-r from-primary to-primary/90 p-8 text-center">
+            <div className="bg-primary p-8 text-center">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 text-white text-sm font-medium mb-4">
                 <Shield className="w-4 h-4" />
                 {isAr ? "عضوية موثقة" : "Verified Membership"}

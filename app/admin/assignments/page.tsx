@@ -21,14 +21,14 @@ export default function AdminAssignmentsPage() {
     <div className="space-y-6">
       <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#0F172A]">{locale === "ar" ? "الواجبات" : "Assignments"}</h2>
-          <p className="text-sm text-[#64748B] mt-1">{locale === "ar" ? "عرض جميع الواجبات في النظام" : "View all assignments in the system"}</p>
+          <h2 className="text-2xl font-bold text-ink">{locale === "ar" ? "الواجبات" : "Assignments"}</h2>
+          <p className="text-sm text-soft mt-1">{locale === "ar" ? "عرض جميع الواجبات في النظام" : "View all assignments in the system"}</p>
         </div>
         <div className="flex gap-2">
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm"
+            className="px-4 py-2 rounded-xl border border-line bg-white text-sm"
           >
             <option value="all">{locale === "ar" ? "الكل" : "All"}</option>
             <option value="teacher">{locale === "ar" ? "صفوف" : "Classes"}</option>
@@ -42,9 +42,9 @@ export default function AdminAssignmentsPage() {
           <div className="animate-spin h-8 w-8 border-2 border-primary border-t-transparent rounded-full" />
         </div>
       ) : list.length === 0 ? (
-        <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-white rounded-2xl border border-[#E2E8F0]/60 p-12 text-center">
-          <FileText className="w-12 h-12 text-[#94A3B8] mx-auto mb-4" />
-          <p className="text-[#64748B]">{locale === "ar" ? "لا توجد واجبات بعد" : "No assignments yet"}</p>
+        <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-white rounded-2xl border border-line/60 p-12 text-center">
+          <FileText className="w-12 h-12 text-soft mx-auto mb-4" />
+          <p className="text-soft">{locale === "ar" ? "لا توجد واجبات بعد" : "No assignments yet"}</p>
         </m.div>
       ) : (
         <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid gap-4">
@@ -54,22 +54,22 @@ export default function AdminAssignmentsPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.03 }}
-              className="bg-white rounded-2xl border border-[#E2E8F0]/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="bg-white rounded-2xl border border-line/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="flex items-start gap-4">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${a.type === "instructor" ? "bg-[#8B5CF6]/10" : "bg-[#059669]/10"}`}>
-                  {a.type === "instructor" ? <BookOpen className="w-6 h-6 text-[#8B5CF6]" /> : <GraduationCap className="w-6 h-6 text-[#059669]" />}
+                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${a.type === "instructor" ? "bg-primary/10" : "bg-[#059669]/10"}`}>
+                  {a.type === "instructor" ? <BookOpen className="w-6 h-6 text-primary" /> : <GraduationCap className="w-6 h-6 text-[#059669]" />}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#0F172A]">{locale === "ar" && a.titleAr ? a.titleAr : a.title}</h3>
-                  <p className="text-sm text-[#64748B] mt-0.5">{locale === "ar" && a.contextAr ? a.contextAr : a.context}</p>
-                  <div className="flex items-center gap-4 mt-2 text-xs text-[#94A3B8]">
+                  <h3 className="font-semibold text-ink">{locale === "ar" && a.titleAr ? a.titleAr : a.title}</h3>
+                  <p className="text-sm text-soft mt-0.5">{locale === "ar" && a.contextAr ? a.contextAr : a.context}</p>
+                  <div className="flex items-center gap-4 mt-2 text-xs text-soft">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5" />
                       {a.dueDate ? new Date(a.dueDate).toLocaleDateString(locale === "ar" ? "ar-SA" : "en-US") : "—"}
                     </span>
                     <span>{a.creator}</span>
-                    <span className="px-2 py-0.5 rounded-lg bg-[#F1F5F9]">{a.type === "instructor" ? (locale === "ar" ? "دورة" : "Course") : (locale === "ar" ? "صف" : "Class")}</span>
+                    <span className="px-2 py-0.5 rounded-lg bg-tint">{a.type === "instructor" ? (locale === "ar" ? "دورة" : "Course") : (locale === "ar" ? "صف" : "Class")}</span>
                   </div>
                 </div>
               </div>

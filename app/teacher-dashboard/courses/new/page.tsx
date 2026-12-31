@@ -312,7 +312,7 @@ export default function TeacherNewCoursePage() {
                       >
                         {level.label}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{level.desc}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{level.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -450,7 +450,7 @@ export default function TeacherNewCoursePage() {
                       }`}
                     >
                       <p className="text-sm font-bold text-slate-900">{s.label}</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{s.desc}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{s.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -490,7 +490,7 @@ export default function TeacherNewCoursePage() {
                   >
                     <div>
                       <p className="text-sm font-medium text-slate-800">{item.label}</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">{item.desc}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{item.desc}</p>
                     </div>
                     <Switch
                       checked={item.checked}
@@ -549,7 +549,7 @@ export default function TeacherNewCoursePage() {
                   >
                     {step.title}
                   </p>
-                  <p className="text-[10px] text-slate-400">خطوة {step.id}</p>
+                  <p className="text-xs text-slate-400">خطوة {step.id}</p>
                 </div>
               </div>
               {idx < STEPS.length - 1 && (

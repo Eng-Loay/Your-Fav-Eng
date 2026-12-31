@@ -107,7 +107,7 @@ export default function InstructorApprovalsPage() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="w-8 h-8 text-primary animate-spin" />
-          <p className="text-sm text-[#64748B]">{isAr ? "جاري التحميل..." : "Loading..."}</p>
+          <p className="text-sm text-soft">{isAr ? "جاري التحميل..." : "Loading..."}</p>
         </div>
       </div>
     )
@@ -116,39 +116,39 @@ export default function InstructorApprovalsPage() {
   return (
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-8">
       <m.div variants={fadeUp}>
-        <h1 className="text-2xl font-bold text-[#0F172A]">
+        <h1 className="text-2xl font-bold text-ink">
           {isAr ? "موافقات المدرسين" : "Teacher Approvals"}
         </h1>
-        <p className="text-sm text-[#64748B] mt-1">
+        <p className="text-sm text-soft mt-1">
           {isAr ? "مراجعة طلبات الانضمام والموافقة أو الرفض" : "Review join requests and approve or reject"}
         </p>
       </m.div>
 
       {/* جدول تسجيلات المدرسين */}
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-        <div className="p-4 border-b border-[#E2E8F0]/60 flex items-center gap-2">
-          <GraduationCap className="w-5 h-5 text-[#8B5CF6]" />
-          <h2 className="text-base font-bold text-[#0F172A]">
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm">
+        <div className="p-4 border-b border-line/60 flex items-center gap-2">
+          <GraduationCap className="w-5 h-5 text-primary" />
+          <h2 className="text-base font-bold text-ink">
             {isAr ? "تسجيلات المدرسين" : "Teacher Registrations"}
           </h2>
-          <span className="ms-auto bg-[#8B5CF6]/10 text-[#8B5CF6] px-2.5 py-1 rounded-lg text-xs font-bold">
+          <span className="ms-auto bg-primary/10 text-primary px-2.5 py-1 rounded-lg text-xs font-bold">
             {pendingTeachers.length}
           </span>
         </div>
         <div className="overflow-x-auto">
           {pendingTeachers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 px-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F1F5F9] mb-3">
-                <GraduationCap className="w-6 h-6 text-[#94A3B8]" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-tint mb-3">
+                <GraduationCap className="w-6 h-6 text-soft" />
               </div>
-              <p className="text-sm font-medium text-[#64748B]">
+              <p className="text-sm font-medium text-soft">
                 {isAr ? "لا توجد طلبات معلقة للمدرسين" : "No pending teacher requests"}
               </p>
             </div>
           ) : (
             <table className="w-full min-w-[600px]">
               <thead>
-                <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                   <th className="text-start px-5 py-3 font-semibold">{isAr ? "المدرس" : "Teacher"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "التخصص" : "Specialty"}</th>
                   <th className="text-start px-3 py-3 font-semibold">{isAr ? "المادة" : "Subject"}</th>
@@ -157,20 +157,20 @@ export default function InstructorApprovalsPage() {
               </thead>
               <tbody>
                 {pendingTeachers.map((t) => (
-                  <tr key={t.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors">
+                  <tr key={t.id} className="border-t border-line/40 hover:bg-mist transition-colors">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
                         <div className="relative h-10 w-10 overflow-hidden rounded-lg shrink-0">
                           <Image src={resolveImageUrl(t.avatar, "/user-avatar.png")} alt={t.name!} fill className="object-cover" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-[#0F172A]">{t.name}</p>
-                          <p className="text-[11px] text-[#94A3B8]">{t.email}</p>
+                          <p className="text-sm font-medium text-ink">{t.name}</p>
+                          <p className="text-xs text-soft">{t.email}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-3 text-sm text-[#64748B]">{t.specialty || "-"}</td>
-                    <td className="px-3 py-3 text-sm text-[#64748B]">{t.subject || "-"}</td>
+                    <td className="px-3 py-3 text-sm text-soft">{t.specialty || "-"}</td>
+                    <td className="px-3 py-3 text-sm text-soft">{t.subject || "-"}</td>
                     <td className="px-3 py-3">
                       <div className="flex items-center gap-2">
                         <Link
@@ -214,11 +214,11 @@ export default function InstructorApprovalsPage() {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 shrink-0">
                 <AlertTriangle className="w-5 h-5 text-red-500" />
               </div>
-              <h3 className="font-bold text-[#0F172A]">
+              <h3 className="font-bold text-ink">
                 {isAr ? "رفض الطلب" : "Reject Request"}
               </h3>
             </div>
-            <p className="text-sm text-[#64748B] mb-5">
+            <p className="text-sm text-soft mb-5">
               {isAr
                 ? `هل أنت متأكد من رفض طلب "${confirmModal.name}"؟`
                 : `Are you sure you want to reject "${confirmModal.name}"'s request?`}

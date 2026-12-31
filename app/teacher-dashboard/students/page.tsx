@@ -65,7 +65,7 @@ export default function TeacherStudentsPage() {
   const statusColors: Record<string, string> = {
     active: "bg-emerald-50 text-emerald-700 border-emerald-200",
     inactive: "bg-amber-50 text-amber-700 border-amber-200",
-    completed: "bg-[#8B5CF6]/10 text-[#8B5CF6] border-[#8B5CF6]/20",
+    completed: "bg-primary/10 text-primary border-primary/20",
   }
 
   return (
@@ -76,10 +76,10 @@ export default function TeacherStudentsPage() {
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div>
-          <h1 className="text-2xl font-extrabold text-[#0F172A]">
+          <h1 className="text-2xl font-extrabold text-ink">
             {locale === "ar" ? "الطلاب" : "Students"}
           </h1>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {locale === "ar" ? `${studentsDisplay.length} طلاب` : `${studentsDisplay.length} students`}
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function TeacherStudentsPage() {
             a.click()
             URL.revokeObjectURL(url)
           }}
-          className="flex items-center gap-2 rounded-xl bg-white text-[#0F172A] px-5 py-3 text-sm font-bold border border-[#E2E8F0]/60 shadow-sm hover:shadow-md transition-all"
+          className="flex items-center gap-2 rounded-xl bg-white text-ink px-5 py-3 text-sm font-bold border border-line/60 shadow-sm hover:shadow-md transition-all"
         >
           <Download className="w-4 h-4" />
           {locale === "ar" ? "تصدير البيانات" : "Export Data"}
@@ -126,10 +126,10 @@ export default function TeacherStudentsPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 + i * 0.05 }}
-            className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-line/60 bg-white p-4 shadow-sm"
           >
-            <p className="text-2xl font-extrabold text-[#0F172A]">{stat.value}</p>
-            <p className="text-xs text-[#94A3B8] mt-1">{locale === "ar" ? stat.labelAr : stat.labelEn}</p>
+            <p className="text-2xl font-extrabold text-ink">{stat.value}</p>
+            <p className="text-xs text-soft mt-1">{locale === "ar" ? stat.labelAr : stat.labelEn}</p>
           </m.div>
         ))}
       </m.div>
@@ -140,14 +140,14 @@ export default function TeacherStudentsPage() {
         transition={{ delay: 0.15 }}
         className="flex flex-col sm:flex-row gap-3"
       >
-        <div className="flex items-center gap-2 bg-white rounded-xl px-4 py-2.5 border border-[#E2E8F0]/60 flex-1">
-          <Search className="w-4 h-4 text-[#94A3B8]" />
+        <div className="flex items-center gap-2 bg-white rounded-xl px-4 py-2.5 border border-line/60 flex-1">
+          <Search className="w-4 h-4 text-soft" />
           <input
             type="text"
             placeholder={locale === "ar" ? "بحث بالاسم أو البريد..." : "Search by name or email..."}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-transparent text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none flex-1"
+            className="bg-transparent text-sm text-ink placeholder:text-soft outline-none flex-1"
           />
         </div>
         <div className="flex gap-2">
@@ -157,8 +157,8 @@ export default function TeacherStudentsPage() {
               onClick={() => setStatusFilter(status)}
               className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                 statusFilter === status
-                  ? "bg-[#8B5CF6] text-white shadow-md shadow-[#8B5CF6]/20"
-                  : "bg-white text-[#64748B] border border-[#E2E8F0]/60 hover:border-[#8B5CF6]/20"
+                  ? "bg-primary text-white shadow-md shadow-primary/20"
+                  : "bg-white text-soft border border-line/60 hover:border-primary/20"
               }`}
             >
               {status === "all" ? (locale === "ar" ? "الكل" : "All")
@@ -174,25 +174,25 @@ export default function TeacherStudentsPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm overflow-hidden"
+        className="rounded-2xl border border-line/60 bg-white shadow-sm overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-[#E2E8F0]/60">
-                <th className="text-start px-6 py-4 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
+              <tr className="border-b border-line/60">
+                <th className="text-start px-6 py-4 text-xs font-semibold text-soft uppercase tracking-wider">
                   {locale === "ar" ? "الطالب" : "Student"}
                 </th>
-                <th className="text-start px-6 py-4 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden md:table-cell">
+                <th className="text-start px-6 py-4 text-xs font-semibold text-soft uppercase tracking-wider hidden md:table-cell">
                   {locale === "ar" ? "الدورة / الصف" : "Course / Class"}
                 </th>
-                <th className="text-start px-6 py-4 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden lg:table-cell">
+                <th className="text-start px-6 py-4 text-xs font-semibold text-soft uppercase tracking-wider hidden lg:table-cell">
                   {locale === "ar" ? "التقدم" : "Progress"}
                 </th>
-                <th className="text-start px-6 py-4 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden sm:table-cell">
+                <th className="text-start px-6 py-4 text-xs font-semibold text-soft uppercase tracking-wider hidden sm:table-cell">
                   {locale === "ar" ? "الحالة" : "Status"}
                 </th>
-                <th className="text-start px-6 py-4 text-xs font-semibold text-[#94A3B8] uppercase tracking-wider hidden lg:table-cell">
+                <th className="text-start px-6 py-4 text-xs font-semibold text-soft uppercase tracking-wider hidden lg:table-cell">
                   {locale === "ar" ? "آخر نشاط" : "Last Active"}
                 </th>
                 <th className="px-6 py-4"></th>
@@ -201,13 +201,13 @@ export default function TeacherStudentsPage() {
             <tbody>
               {studentsLoading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-[#94A3B8]">
+                  <td colSpan={6} className="px-6 py-12 text-center text-soft">
                     {locale === "ar" ? "جاري التحميل..." : "Loading..."}
                   </td>
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-[#94A3B8]">
+                  <td colSpan={6} className="px-6 py-12 text-center text-soft">
                     {locale === "ar" ? "لا يوجد طلاب" : "No students yet"}
                   </td>
                 </tr>
@@ -217,7 +217,7 @@ export default function TeacherStudentsPage() {
                   initial={{ opacity: 0, x: isRTL ? 10 : -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.25 + i * 0.04 }}
-                  className="border-b border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors"
+                  className="border-b border-line/40 hover:bg-mist transition-colors"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
@@ -225,48 +225,48 @@ export default function TeacherStudentsPage() {
                         <Image src={student.avatar} alt="" fill className="object-cover" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#0F172A] truncate">
+                        <p className="text-sm font-bold text-ink truncate">
                           {locale === "ar" ? student.nameAr : student.nameEn}
                         </p>
-                        <p className="text-xs text-[#94A3B8] truncate">{student.email}</p>
+                        <p className="text-xs text-soft truncate">{student.email}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4 hidden md:table-cell">
-                    <span className="text-sm text-[#64748B] font-medium">
+                    <span className="text-sm text-soft font-medium">
                       {locale === "ar" ? student.courseAr : student.courseEn}
                     </span>
                   </td>
                   <td className="px-6 py-4 hidden lg:table-cell">
                     <div className="flex items-center gap-3 min-w-[150px]">
-                      <div className="h-2 flex-1 rounded-full bg-[#F1F5F9] overflow-hidden">
+                      <div className="h-2 flex-1 rounded-full bg-tint overflow-hidden">
                         <m.div
                           initial={{ width: 0 }}
                           animate={{ width: `${student.progress}%` }}
                           transition={{ delay: 0.4 + i * 0.05, duration: 0.8 }}
                           className={`h-full rounded-full ${
-                            student.progress >= 80 ? "bg-emerald-500" : student.progress >= 50 ? "bg-[#8B5CF6]" : "bg-amber-500"
+                            student.progress >= 80 ? "bg-emerald-500" : student.progress >= 50 ? "bg-primary" : "bg-amber-500"
                           }`}
                         />
                       </div>
-                      <span className="text-xs font-bold text-[#0F172A] w-8">{student.progress}%</span>
+                      <span className="text-xs font-bold text-ink w-8">{student.progress}%</span>
                     </div>
                   </td>
                   <td className="px-6 py-4 hidden sm:table-cell">
-                    <span className={`inline-flex items-center px-2.5 py-1 rounded-lg border text-[10px] font-bold ${statusColors[student.status]}`}>
+                    <span className={`inline-flex items-center px-2.5 py-1 rounded-lg border text-xs font-bold ${statusColors[student.status]}`}>
                       {student.status === "active" ? (locale === "ar" ? "نشط" : "Active")
                         : student.status === "inactive" ? (locale === "ar" ? "غير نشط" : "Inactive")
                         : (locale === "ar" ? "مكتمل" : "Completed")}
                     </span>
                   </td>
                   <td className="px-6 py-4 hidden lg:table-cell">
-                    <span className="text-xs text-[#94A3B8]">
+                    <span className="text-xs text-soft">
                       {locale === "ar" ? student.lastActiveAr : student.lastActiveEn}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <button className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[#F1F5F9] transition-colors">
-                      <Mail className="w-4 h-4 text-[#94A3B8]" />
+                    <button className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-tint transition-colors">
+                      <Mail className="w-4 h-4 text-soft" />
                     </button>
                   </td>
                 </m.tr>

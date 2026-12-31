@@ -194,7 +194,7 @@ export default function GameBuilder({ questions, settings, onQuestionsChange, on
       {/* Game Settings */}
       <div className="bg-slate-50 rounded-xl p-5 border border-slate-200/60 space-y-3">
         <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-          <Timer className="w-4 h-4 text-purple-500" />
+          <Timer className="w-4 h-4 text-primary" />
           إعدادات اللعبة
         </h4>
         <div>
@@ -212,7 +212,7 @@ export default function GameBuilder({ questions, settings, onQuestionsChange, on
               </option>
             ))}
           </select>
-          <p className="text-[10px] text-slate-400 mt-1">
+          <p className="text-xs text-slate-400 mt-1">
             كل الطلاب هياخدوا نفس الوقت لكل سؤال، والإجابة الأسرع تاخد نقاط إضافية
           </p>
         </div>
@@ -229,7 +229,7 @@ export default function GameBuilder({ questions, settings, onQuestionsChange, on
                 onClick={() => setExpandedQuestion(expandedQuestion === q.id ? null : q.id)}
               >
                 <GripVertical className="w-4 h-4 text-slate-300 shrink-0" />
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-purple-50 text-purple-600 text-xs font-bold shrink-0">
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary/5 text-primary text-xs font-bold shrink-0">
                   {idx + 1}
                 </span>
                 <config.icon className="w-4 h-4 text-slate-400 shrink-0" />
@@ -237,7 +237,7 @@ export default function GameBuilder({ questions, settings, onQuestionsChange, on
                   <p className="text-sm font-medium text-slate-900 truncate">
                     {q.question || "سؤال بدون عنوان"}
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     {config.label} — {summarizeQuestion(q)} — {q.points} نقطة
                   </p>
                 </div>
@@ -440,7 +440,7 @@ function TagInput({
         {values.map((v, i) => (
           <span
             key={i}
-            className="inline-flex items-center gap-1 bg-purple-50 text-purple-700 text-xs rounded-full px-2.5 py-1"
+            className="inline-flex items-center gap-1 bg-primary/5 text-primary text-xs rounded-full px-2.5 py-1"
           >
             {v}
             <button type="button" onClick={() => onChange(values.filter((_, idx) => idx !== i))}>
@@ -662,7 +662,7 @@ function FillEditor({
           {blanks.map((b) => (
             <div key={b.key} className="bg-slate-50 rounded-lg p-2.5 space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono bg-purple-100 text-purple-700 rounded px-1.5 py-0.5">
+                <span className="text-xs font-mono bg-primary/10 text-primary rounded px-1.5 py-0.5">
                   {b.key}
                 </span>
                 <Input

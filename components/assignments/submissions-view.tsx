@@ -84,25 +84,25 @@ export function SubmissionsView({ assignment }: { assignment: SubmissionsAssignm
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-4">
+        <div className="rounded-2xl border border-line/60 bg-white p-4">
           <Users className="mb-2 h-5 w-5 text-[#059669]" />
-          <p className="text-xl font-bold text-[#0F172A]">{assignment.submissions.length}</p>
-          <p className="text-xs text-[#64748B]">{ar ? "سلّموا" : "Submitted"}</p>
+          <p className="text-xl font-bold text-ink">{assignment.submissions.length}</p>
+          <p className="text-xs text-soft">{ar ? "سلّموا" : "Submitted"}</p>
         </div>
-        <div className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-4">
+        <div className="rounded-2xl border border-line/60 bg-white p-4">
           <UserX className="mb-2 h-5 w-5 text-[#F59E0B]" />
-          <p className="text-xl font-bold text-[#0F172A]">{notSubmitted.length}</p>
-          <p className="text-xs text-[#64748B]">{ar ? "لسه ما سلّموش" : "Not yet"}</p>
+          <p className="text-xl font-bold text-ink">{notSubmitted.length}</p>
+          <p className="text-xs text-soft">{ar ? "لسه ما سلّموش" : "Not yet"}</p>
         </div>
-        <div className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-4">
-          <Trophy className="mb-2 h-5 w-5 text-[#8B5CF6]" />
-          <p className="text-xl font-bold text-[#0F172A]">{average != null ? `${Math.round(average * 10) / 10}/${total}` : "—"}</p>
-          <p className="text-xs text-[#64748B]">{ar ? "متوسط الدرجات" : "Average"}</p>
+        <div className="rounded-2xl border border-line/60 bg-white p-4">
+          <Trophy className="mb-2 h-5 w-5 text-primary" />
+          <p className="text-xl font-bold text-ink">{average != null ? `${Math.round(average * 10) / 10}/${total}` : "—"}</p>
+          <p className="text-xs text-soft">{ar ? "متوسط الدرجات" : "Average"}</p>
         </div>
       </div>
 
       {assignment.submissions.length === 0 ? (
-        <div className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-10 text-center text-[#64748B]">
+        <div className="rounded-2xl border border-line/60 bg-white p-10 text-center text-soft">
           {ar ? "لسه محدش سلّم الواجب ده" : "No one has submitted this assignment yet"}
         </div>
       ) : (
@@ -111,35 +111,35 @@ export function SubmissionsView({ assignment }: { assignment: SubmissionsAssignm
             const answers = parseAnswers(s.content)
             const correctCount = questions.filter((q) => isCorrect(q, answers[q.id])).length
             return (
-              <details key={s.id} className="group rounded-2xl border border-[#E2E8F0]/60 bg-white">
+              <details key={s.id} className="group rounded-2xl border border-line/60 bg-white">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-[#0F172A]">{s.student?.name ?? "—"}</p>
-                    <p className="truncate text-xs text-[#94A3B8]">
+                    <p className="truncate text-sm font-semibold text-ink">{s.student?.name ?? "—"}</p>
+                    <p className="truncate text-xs text-soft">
                       {s.student?.email ? `${s.student.email} · ` : ""}
                       {fmtDate(s.submittedAt, ar)}
                     </p>
                   </div>
                   <div className="shrink-0 text-end">
-                    <p className="text-sm font-bold text-[#8B5CF6]">
+                    <p className="text-sm font-bold text-primary">
                       {s.grade != null ? `${Math.round(s.grade * 10) / 10}/${total}` : ar ? "بدون درجة" : "Not graded"}
                     </p>
                     {questions.length > 0 && (
-                      <p className="text-xs text-[#64748B]">
+                      <p className="text-xs text-soft">
                         {correctCount}/{questions.length} {ar ? "صح" : "correct"}
                       </p>
                     )}
                   </div>
                 </summary>
 
-                <div className="space-y-3 border-t border-[#E2E8F0]/60 p-4">
+                <div className="space-y-3 border-t border-line/60 p-4">
                   {questions.length > 0 ? (
                     questions.map((q, idx) => {
                       const picked = selectedIds(answers[q.id])
                       const ok = isCorrect(q, answers[q.id])
                       return (
-                        <div key={q.id} className="rounded-xl bg-[#F8FAFC] p-3">
-                          <p className="mb-2 flex items-start gap-2 text-sm font-medium text-[#0F172A]">
+                        <div key={q.id} className="rounded-xl bg-mist p-3">
+                          <p className="mb-2 flex items-start gap-2 text-sm font-medium text-ink">
                             {ok ? (
                               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
                             ) : (
@@ -156,7 +156,7 @@ export function SubmissionsView({ assignment }: { assignment: SubmissionsAssignm
                                 ? "bg-[#059669]/10 text-[#047857]"
                                 : chosen
                                   ? "bg-[#EF4444]/10 text-[#B91C1C]"
-                                  : "text-[#64748B]"
+                                  : "text-soft"
                               return (
                                 <li key={o.id} className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs ${tone}`}>
                                   <span>{o.text}</span>
@@ -170,14 +170,14 @@ export function SubmissionsView({ assignment }: { assignment: SubmissionsAssignm
                             })}
                           </ul>
                           {picked.length === 0 && (
-                            <p className="mt-1 text-xs text-[#94A3B8]">{ar ? "ما جاوبش على السؤال ده" : "No answer"}</p>
+                            <p className="mt-1 text-xs text-soft">{ar ? "ما جاوبش على السؤال ده" : "No answer"}</p>
                           )}
                         </div>
                       )
                     })
                   ) : (
                     <>
-                      {s.content && <p className="whitespace-pre-wrap rounded-xl bg-[#F8FAFC] p-3 text-sm text-[#334155]">{s.content}</p>}
+                      {s.content && <p className="whitespace-pre-wrap rounded-xl bg-mist p-3 text-sm text-ink">{s.content}</p>}
                       {s.fileUrl && (
                         <a href={s.fileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline">
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -194,8 +194,8 @@ export function SubmissionsView({ assignment }: { assignment: SubmissionsAssignm
       )}
 
       {notSubmitted.length > 0 && (
-        <div className="rounded-2xl border border-[#E2E8F0]/60 bg-white p-4">
-          <h3 className="mb-3 text-sm font-bold text-[#0F172A]">{ar ? "لسه ما سلّموش" : "Haven't submitted yet"}</h3>
+        <div className="rounded-2xl border border-line/60 bg-white p-4">
+          <h3 className="mb-3 text-sm font-bold text-ink">{ar ? "لسه ما سلّموش" : "Haven't submitted yet"}</h3>
           <div className="flex flex-wrap gap-2">
             {notSubmitted.map((u) => (
               <span key={u.id} className="rounded-full bg-[#FEF3C7] px-3 py-1.5 text-xs font-medium text-[#92400E]">

@@ -276,8 +276,8 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
   if (phase === "loading") {
     return (
       <div className="flex flex-col items-center justify-center min-h-[300px] gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
-        <p className="text-sm text-slate-400">جاري تجهيز اللعبة...</p>
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <p className="text-sm text-soft">جاري تجهيز اللعبة...</p>
       </div>
     )
   }
@@ -292,14 +292,14 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
 
   return (
     <div className="max-w-2xl mx-auto space-y-5">
-      <div className="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-2.5 border border-slate-200/60">
+      <div className="flex items-center justify-between bg-slate-50 rounded-xl px-4 py-2.5 border border-line">
         <span className="text-sm font-medium text-slate-600">حالة الاتصال</span>
         <div className="flex items-center gap-3">
           {(phase === "lobby" || phase === "live") && (
             <button
               type="button"
               onClick={() => setMusicOn((v) => !v)}
-              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:text-slate-600"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-soft hover:text-slate-600"
               aria-label="كتم/تشغيل الموسيقى"
             >
               {musicOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -314,19 +314,19 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
 
       {phase === "lobby" && (
         <div className="space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200/60 p-5 space-y-4">
+          <div className="bg-white rounded-2xl border border-line p-5 space-y-4">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-purple-500" />
-              <h3 className="text-sm font-bold text-slate-900">الطلاب في الانتظار ({participants.length})</h3>
+              <Users className="w-4 h-4 text-primary" />
+              <h3 className="text-base font-bold text-ink">الطلاب في الانتظار ({participants.length})</h3>
             </div>
             {participants.length === 0 ? (
-              <p className="text-sm text-slate-400 text-center py-6">لسه محدش دخل... استنى الطلاب يضغطوا "انضم"</p>
+              <p className="text-sm text-soft text-center py-6">لسه محدش دخل... استنى الطلاب يضغطوا "انضم"</p>
             ) : (
               <div className="flex flex-wrap gap-2">
                 {participants.map((p) => (
                   <span
                     key={p.userId}
-                    className="inline-flex items-center gap-1.5 bg-purple-50 text-purple-700 text-xs font-medium rounded-full px-3 py-1.5"
+                    className="inline-flex items-center gap-1.5 bg-primary/5 text-primary text-xs font-medium rounded-full px-3 py-1.5"
                   >
                     {p.name}
                   </span>
@@ -335,7 +335,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
             )}
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/60 p-5 space-y-3">
+          <div className="bg-white rounded-2xl border border-line p-5 space-y-3">
             <label className="text-xs font-medium text-slate-600 block">الوقت لكل سؤال</label>
             <select
               value={timerSeconds}
@@ -353,7 +353,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
           <Button
             onClick={handleStart}
             disabled={!connected || starting}
-            className="w-full gap-2 rounded-xl h-12 text-base font-bold bg-emerald-500 hover:bg-emerald-600"
+            className="w-full gap-2 rounded-xl h-12 text-base font-bold bg-sun text-navy hover:bg-sun-hover"
           >
             {starting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Play className="w-5 h-5" />}
             {starting ? "جاري البدء..." : "ابدأ اللعبة"}
@@ -363,10 +363,10 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
 
       {phase === "live" && (
         <div className="space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200/60 p-5 space-y-3">
-            <h3 className="text-sm font-bold text-slate-900">متابعة حية</h3>
+          <div className="bg-white rounded-2xl border border-line p-5 space-y-3">
+            <h3 className="text-base font-bold text-ink">متابعة حية</h3>
             {participants.length === 0 ? (
-              <p className="text-sm text-slate-400 text-center py-6">لا يوجد طلاب</p>
+              <p className="text-sm text-soft text-center py-6">لا يوجد طلاب</p>
             ) : (
               <div className="space-y-2">
                 {participants.map((p) => {
@@ -384,11 +384,11 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
                           <div className="mt-1.5 flex items-center gap-2">
                             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
                               <div
-                                className="h-full rounded-full bg-purple-500 transition-all duration-300"
+                                className="h-full rounded-full bg-primary transition-all duration-300"
                                 style={{ width: `${Math.min(100, ((row?.answeredCount ?? 0) / totalQuestions) * 100)}%` }}
                               />
                             </div>
-                            <span className="shrink-0 text-[11px] font-medium text-slate-500">
+                            <span className="shrink-0 text-xs font-medium text-slate-500">
                               {row?.completed
                                 ? `${totalQuestions} من ${totalQuestions}`
                                 : `سؤال ${Math.min((row?.answeredCount ?? 0) + 1, totalQuestions)} من ${totalQuestions}`}
@@ -402,7 +402,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
                             <Flame className="w-3.5 h-3.5" /> {row.streak}
                           </span>
                         )}
-                        <span className="text-sm font-bold text-purple-600">{row?.score ?? 0} نقطة</span>
+                        <span className="text-sm font-bold text-primary">{row?.score ?? 0} نقطة</span>
                         {row?.completed && <span className="text-xs text-emerald-600 font-medium">انتهى</span>}
                       </div>
                     </div>
@@ -423,10 +423,10 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
       )}
 
       {phase === "ended" && (
-        <div className="bg-white rounded-2xl border border-slate-200/60 p-5 space-y-3">
+        <div className="bg-white rounded-2xl border border-line p-5 space-y-3">
           <div className="flex items-center gap-2">
             <Trophy className="w-5 h-5 text-amber-500" />
-            <h3 className="text-sm font-bold text-slate-900">النتيجة النهائية</h3>
+            <h3 className="text-base font-bold text-ink">النتيجة النهائية</h3>
           </div>
           <div className="space-y-2">
             {leaderboard.map((row, idx) => (
@@ -440,7 +440,7 @@ export default function GameHostConsole({ lessonId }: { lessonId: string }) {
                   </span>
                   <span className="text-sm font-medium text-slate-800">{row.name}</span>
                 </div>
-                <span className="text-sm font-bold text-purple-600">{row.score} نقطة</span>
+                <span className="text-sm font-bold text-primary">{row.score} نقطة</span>
               </div>
             ))}
           </div>

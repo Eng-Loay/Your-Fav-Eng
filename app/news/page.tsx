@@ -40,7 +40,6 @@ export default function NewsPage() {
       <section className="mds-tonal-layering-1 pt-28 pb-16">
         <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
           <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-mds-tertiary">News</p>
             <h1 className="mb-4 font-display text-4xl font-bold text-mds-on-background md:text-5xl">
               {t("marketing.newsTitle")}
             </h1>

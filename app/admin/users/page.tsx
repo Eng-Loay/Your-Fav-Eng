@@ -115,7 +115,7 @@ export default function UsersPage() {
   const roleColors: Record<string, string> = {
     student: "bg-primary/10 text-primary",
     teacher: "bg-cyan-100 text-cyan-700",
-    parent: "bg-pink-100 text-pink-700",
+    parent: "bg-sun-soft text-navy",
     admin: "bg-orange-100 text-orange-700",
   }
 
@@ -128,7 +128,7 @@ export default function UsersPage() {
   const roleStats = [
     { role: isAr ? "الطلاب" : "Students", count: roleCounts.student, icon: GraduationCap, color: "bg-primary/10 text-primary", filterRole: "student" },
     { role: isAr ? "المعلمون" : "Teachers", count: roleCounts.teacher, icon: Users, color: "bg-primary/10 text-primary", filterRole: "teacher" },
-    { role: isAr ? "أولياء الأمور" : "Parents", count: roleCounts.parent, icon: Heart, color: "bg-[#EC4899]/10 text-[#EC4899]", filterRole: "parent" },
+    { role: isAr ? "أولياء الأمور" : "Parents", count: roleCounts.parent, icon: Heart, color: "bg-primary/10 text-primary", filterRole: "parent" },
     { role: isAr ? "المسؤولون" : "Admins", count: roleCounts.admin, icon: Shield, color: "bg-[#F59E0B]/10 text-[#F59E0B]", filterRole: "admin" },
   ]
 
@@ -308,11 +308,11 @@ export default function UsersPage() {
     <m.div variants={stagger} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#0F172A]">{isAr ? "إدارة المستخدمين" : "Users Management"}</h1>
-          <p className="text-sm text-[#64748B] mt-1">{isAr ? "إدارة جميع مستخدمي المنصة" : "Manage all platform users"}</p>
+          <h1 className="text-2xl font-bold text-ink">{isAr ? "إدارة المستخدمين" : "Users Management"}</h1>
+          <p className="text-sm text-soft mt-1">{isAr ? "إدارة جميع مستخدمي المنصة" : "Manage all platform users"}</p>
         </div>
         <div className="flex gap-2">
-          <Button onClick={handleExportExcel} disabled={filtered.length === 0} variant="outline" className="gap-2 rounded-xl border-[#E2E8F0]/60">
+          <Button onClick={handleExportExcel} disabled={filtered.length === 0} variant="outline" className="gap-2 rounded-xl border-line/60">
             <FileDown className="w-4 h-4" /> {isAr ? "تصدير Excel" : "Export Excel"}
           </Button>
           <Button onClick={() => setShowAddModal(true)} className="gap-2 rounded-xl bg-primary hover:bg-primary-hover text-white">
@@ -327,32 +327,32 @@ export default function UsersPage() {
             key={i}
             variants={fadeUp}
             onClick={() => setRoleFilter(roleFilter === s.filterRole ? "all" : s.filterRole)}
-            className={`bg-white rounded-2xl p-4 border border-[#E2E8F0]/60 shadow-sm cursor-pointer transition-all hover:shadow-md hover:border-primary/30 ${roleFilter === s.filterRole ? "ring-2 ring-primary/50" : ""}`}
+            className={`bg-white rounded-2xl p-4 border border-line/60 shadow-sm cursor-pointer transition-all hover:shadow-md hover:border-primary/30 ${roleFilter === s.filterRole ? "ring-2 ring-primary/50" : ""}`}
           >
             <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${s.color} mb-2`}>
               <s.icon className="w-5 h-5" />
             </div>
-            <p className="text-xl font-bold text-[#0F172A]">{s.count}</p>
-            <p className="text-xs text-[#94A3B8]">{s.role}</p>
+            <p className="text-xl font-bold text-ink">{s.count}</p>
+            <p className="text-xs text-soft">{s.role}</p>
           </m.div>
         ))}
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-        <div className="p-4 border-b border-[#E2E8F0]/60 flex flex-col sm:flex-row gap-3">
-          <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2 flex-1">
-            <Search className="w-4 h-4 text-[#94A3B8]" />
-            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={isAr ? "بحث بالاسم أو البريد..." : "Search by name or email..."} className="bg-transparent text-sm outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]" />
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm">
+        <div className="p-4 border-b border-line/60 flex flex-col sm:flex-row gap-3">
+          <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2 flex-1">
+            <Search className="w-4 h-4 text-soft" />
+            <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={isAr ? "بحث بالاسم أو البريد..." : "Search by name or email..."} className="bg-transparent text-sm outline-none w-full text-ink placeholder:text-soft" />
           </div>
           <div className="flex gap-2">
-            <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="text-sm border border-[#E2E8F0]/60 rounded-xl px-3 py-2 bg-white text-[#0F172A] outline-none">
+            <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="text-sm border border-line/60 rounded-xl px-3 py-2 bg-white text-ink outline-none">
               <option value="all">{isAr ? "كل الأدوار" : "All Roles"}</option>
               <option value="student">{isAr ? "طالب" : "Student"}</option>
               <option value="teacher">{isAr ? "معلم" : "Teacher"}</option>
               <option value="parent">{isAr ? "ولي أمر" : "Parent"}</option>
               <option value="admin">{isAr ? "مسؤول" : "Admin"}</option>
             </select>
-            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="text-sm border border-[#E2E8F0]/60 rounded-xl px-3 py-2 bg-white text-[#0F172A] outline-none">
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="text-sm border border-line/60 rounded-xl px-3 py-2 bg-white text-ink outline-none">
               <option value="all">{isAr ? "كل الحالات" : "All Status"}</option>
               <option value="active">{isAr ? "نشط" : "Active"}</option>
               <option value="inactive">{isAr ? "غير نشط" : "Inactive"}</option>
@@ -396,7 +396,7 @@ export default function UsersPage() {
             </button>
             <button
               onClick={() => setSelectedIds(new Set())}
-              className="ms-auto text-sm text-[#64748B] hover:text-[#0F172A]"
+              className="ms-auto text-sm text-soft hover:text-ink"
             >
               {isAr ? "إلغاء التحديد" : "Clear selection"}
             </button>
@@ -407,21 +407,21 @@ export default function UsersPage() {
           <div className="flex items-center justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <Users className="w-12 h-12 text-[#E2E8F0] mb-3" />
-            <p className="text-sm font-semibold text-[#94A3B8]">{isAr ? "لا يوجد مستخدمون" : "No users found"}</p>
-            <p className="text-xs text-[#C0C9D4] mt-1">{isAr ? "جرب تغيير معايير البحث" : "Try adjusting your search criteria"}</p>
+            <Users className="w-12 h-12 text-soft mb-3" />
+            <p className="text-sm font-semibold text-soft">{isAr ? "لا يوجد مستخدمون" : "No users found"}</p>
+            <p className="text-xs text-soft mt-1">{isAr ? "جرب تغيير معايير البحث" : "Try adjusting your search criteria"}</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px]">
               <thead>
-                <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                   <th className="text-start px-3 py-3 w-10">
-                    <button onClick={toggleSelectAll} className="p-1 rounded hover:bg-[#F1F5F9]">
+                    <button onClick={toggleSelectAll} className="p-1 rounded hover:bg-tint">
                       {selectedIds.size === filtered.length && filtered.length > 0 ? (
                         <CheckSquare className="w-4 h-4 text-primary" />
                       ) : (
-                        <Square className="w-4 h-4 text-[#94A3B8]" />
+                        <Square className="w-4 h-4 text-soft" />
                       )}
                     </button>
                   </th>
@@ -434,13 +434,13 @@ export default function UsersPage() {
               </thead>
               <tbody>
                 {filtered.map((user) => (
-                  <tr key={user.id} className={`border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC] transition-colors ${selectedIds.has(user.id) ? "bg-primary/5" : ""}`}>
+                  <tr key={user.id} className={`border-t border-line/40 hover:bg-mist transition-colors ${selectedIds.has(user.id) ? "bg-primary/5" : ""}`}>
                     <td className="px-3 py-3">
-                      <button onClick={() => toggleSelect(user.id)} className="p-1 rounded hover:bg-[#F1F5F9]">
+                      <button onClick={() => toggleSelect(user.id)} className="p-1 rounded hover:bg-tint">
                         {selectedIds.has(user.id) ? (
                           <CheckSquare className="w-4 h-4 text-primary" />
                         ) : (
-                          <Square className="w-4 h-4 text-[#94A3B8]" />
+                          <Square className="w-4 h-4 text-soft" />
                         )}
                       </button>
                     </td>
@@ -449,33 +449,33 @@ export default function UsersPage() {
                         <div className="relative h-9 w-9 overflow-hidden rounded-lg shrink-0">
                           <Image src={resolveImageUrl(user.avatar, "/user-avatar.png")} alt={safeStr(user.name)} fill className="object-cover" sizes="36px" />
                         </div>
-                        <span className="text-sm font-medium text-[#0F172A]">{safeStr(user.name)}</span>
+                        <span className="text-sm font-medium text-ink">{safeStr(user.name)}</span>
                       </Link>
                     </td>
-                    <td className="px-3 py-3 text-sm text-[#64748B]">{user.email}</td>
+                    <td className="px-3 py-3 text-sm text-soft">{user.email}</td>
                     <td className="px-3 py-3">
-                      <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${roleColors[user.role] || "bg-gray-100 text-gray-700"}`}>{user.role}</span>
+                      <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${roleColors[user.role] || "bg-gray-100 text-gray-700"}`}>{user.role}</span>
                     </td>
                     <td className="px-3 py-3">
-                      <span className={`inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold ${statusColors[user.status] || "bg-gray-100 text-gray-700"}`}>{user.status}</span>
+                      <span className={`inline-flex px-2.5 py-1 rounded-lg text-xs font-semibold ${statusColors[user.status] || "bg-gray-100 text-gray-700"}`}>{user.status}</span>
                     </td>
                     <td className="px-3 py-3">
                       <div className="relative" ref={openAction === user.id ? actionRef : undefined}>
-                        <button onClick={() => setOpenAction(openAction === user.id ? null : user.id)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9] transition-colors">
-                          <MoreHorizontal className="w-4 h-4 text-[#64748B]" />
+                        <button onClick={() => setOpenAction(openAction === user.id ? null : user.id)} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint transition-colors">
+                          <MoreHorizontal className="w-4 h-4 text-soft" />
                         </button>
                         {openAction === user.id && (
-                          <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="absolute end-0 top-full mt-1 w-48 bg-white rounded-xl shadow-lg border border-[#E2E8F0]/60 py-1 z-20">
-                            <button onClick={() => { setEditUser({ ...user }); setShowEditModal(true); setOpenAction(null) }} className="flex items-center gap-2 px-3 py-2 text-sm text-[#64748B] hover:bg-[#F1F5F9] w-full">
+                          <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="absolute end-0 top-full mt-1 w-48 bg-white rounded-xl shadow-lg border border-line/60 py-1 z-20">
+                            <button onClick={() => { setEditUser({ ...user }); setShowEditModal(true); setOpenAction(null) }} className="flex items-center gap-2 px-3 py-2 text-sm text-soft hover:bg-tint w-full">
                               <Edit className="w-3.5 h-3.5" /> {isAr ? "تعديل" : "Edit"}
                             </button>
-                            <button onClick={() => handleResetPassword(user.id)} className="flex items-center gap-2 px-3 py-2 text-sm text-[#64748B] hover:bg-[#F1F5F9] w-full">
+                            <button onClick={() => handleResetPassword(user.id)} className="flex items-center gap-2 px-3 py-2 text-sm text-soft hover:bg-tint w-full">
                               <Key className="w-3.5 h-3.5" /> {isAr ? "إعادة تعيين كلمة المرور" : "Reset Password"}
                             </button>
-                            <button onClick={() => handleImpersonate(user.id)} className="flex items-center gap-2 px-3 py-2 text-sm text-[#64748B] hover:bg-[#F1F5F9] w-full">
+                            <button onClick={() => handleImpersonate(user.id)} className="flex items-center gap-2 px-3 py-2 text-sm text-soft hover:bg-tint w-full">
                               <LogIn className="w-3.5 h-3.5" /> {isAr ? "تسجيل دخول كمستخدم" : "Login as User"}
                             </button>
-                            <button onClick={() => handleToggleStatus(user)} className="flex items-center gap-2 px-3 py-2 text-sm text-[#64748B] hover:bg-[#F1F5F9] w-full">
+                            <button onClick={() => handleToggleStatus(user)} className="flex items-center gap-2 px-3 py-2 text-sm text-soft hover:bg-tint w-full">
                               <Ban className="w-3.5 h-3.5" /> {user.status === "active" ? (isAr ? "تعطيل" : "Disable") : (isAr ? "تفعيل" : "Enable")}
                             </button>
                             <button onClick={() => { setConfirmDelete(user.id); setOpenAction(null) }} className="flex items-center gap-2 px-3 py-2 text-sm text-red-500 hover:bg-red-50 w-full">
@@ -492,21 +492,21 @@ export default function UsersPage() {
           </div>
         )}
 
-        <div className="p-4 border-t border-[#E2E8F0]/60 flex items-center justify-between">
-          <span className="text-xs text-[#94A3B8]">
+        <div className="p-4 border-t border-line/60 flex items-center justify-between">
+          <span className="text-xs text-soft">
             {isAr ? `عرض ${filtered.length} مستخدم — صفحة ${page}` : `Showing ${filtered.length} users — Page ${page}`}
           </span>
           <div className="flex items-center gap-1">
-            <button onClick={() => setPage(Math.max(1, page - 1))} disabled={page <= 1} className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 hover:bg-[#F1F5F9] transition-colors disabled:opacity-40">
-              <ChevronLeft className="w-4 h-4 text-[#64748B]" />
+            <button onClick={() => setPage(Math.max(1, page - 1))} disabled={page <= 1} className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 hover:bg-tint transition-colors disabled:opacity-40">
+              <ChevronLeft className="w-4 h-4 text-soft" />
             </button>
             {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => i + 1).map(p => (
-              <button key={p} onClick={() => setPage(p)} className={`flex items-center justify-center w-8 h-8 rounded-lg text-xs font-semibold transition-colors ${page === p ? "bg-primary text-white" : "border border-[#E2E8F0]/60 text-[#64748B] hover:bg-[#F1F5F9]"}`}>
+              <button key={p} onClick={() => setPage(p)} className={`flex items-center justify-center w-8 h-8 rounded-lg text-xs font-semibold transition-colors ${page === p ? "bg-primary text-white" : "border border-line/60 text-soft hover:bg-tint"}`}>
                 {p}
               </button>
             ))}
-            <button onClick={() => setPage(Math.min(totalPages, page + 1))} disabled={page >= totalPages} className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#E2E8F0]/60 hover:bg-[#F1F5F9] transition-colors disabled:opacity-40">
-              <ChevronRight className="w-4 h-4 text-[#64748B]" />
+            <button onClick={() => setPage(Math.min(totalPages, page + 1))} disabled={page >= totalPages} className="flex items-center justify-center w-8 h-8 rounded-lg border border-line/60 hover:bg-tint transition-colors disabled:opacity-40">
+              <ChevronRight className="w-4 h-4 text-soft" />
             </button>
           </div>
         </div>
@@ -516,29 +516,29 @@ export default function UsersPage() {
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl shadow-xl w-full max-w-md">
-            <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-              <h3 className="text-lg font-bold text-[#0F172A]">{isAr ? "إضافة مستخدم جديد" : "Add New User"}</h3>
-              <button onClick={() => { setShowAddModal(false); setAddErrors({}) }} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9]"><X className="w-4 h-4 text-[#64748B]" /></button>
+            <div className="flex items-center justify-between p-5 border-b border-line/60">
+              <h3 className="text-lg font-bold text-ink">{isAr ? "إضافة مستخدم جديد" : "Add New User"}</h3>
+              <button onClick={() => { setShowAddModal(false); setAddErrors({}) }} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint"><X className="w-4 h-4 text-soft" /></button>
             </div>
             <div className="p-5 space-y-4">
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الاسم الكامل" : "Full Name"} *</label>
-                <input value={addName} onChange={(e) => setAddName(e.target.value)} className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none transition-colors ${addErrors.name ? "border-red-400" : "border-[#E2E8F0]/60 focus:border-primary"}`} />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الاسم الكامل" : "Full Name"} *</label>
+                <input value={addName} onChange={(e) => setAddName(e.target.value)} className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none transition-colors ${addErrors.name ? "border-red-400" : "border-line/60 focus:border-primary"}`} />
                 {addErrors.name && <p className="text-xs text-red-500 mt-1">{addErrors.name}</p>}
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "البريد الإلكتروني" : "Email"} *</label>
-                <input type="email" value={addEmail} onChange={(e) => setAddEmail(e.target.value)} className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none transition-colors ${addErrors.email ? "border-red-400" : "border-[#E2E8F0]/60 focus:border-primary"}`} />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "البريد الإلكتروني" : "Email"} *</label>
+                <input type="email" value={addEmail} onChange={(e) => setAddEmail(e.target.value)} className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none transition-colors ${addErrors.email ? "border-red-400" : "border-line/60 focus:border-primary"}`} />
                 {addErrors.email && <p className="text-xs text-red-500 mt-1">{addErrors.email}</p>}
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "كلمة المرور" : "Password"} *</label>
-                <input type="password" value={addPassword} onChange={(e) => setAddPassword(e.target.value)} className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none transition-colors ${addErrors.password ? "border-red-400" : "border-[#E2E8F0]/60 focus:border-primary"}`} />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "كلمة المرور" : "Password"} *</label>
+                <input type="password" value={addPassword} onChange={(e) => setAddPassword(e.target.value)} className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none transition-colors ${addErrors.password ? "border-red-400" : "border-line/60 focus:border-primary"}`} />
                 {addErrors.password && <p className="text-xs text-red-500 mt-1">{addErrors.password}</p>}
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الدور" : "Role"}</label>
-                <select value={addRole} onChange={(e) => setAddRole(e.target.value)} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white">
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الدور" : "Role"}</label>
+                <select value={addRole} onChange={(e) => setAddRole(e.target.value)} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white">
                   <option value="student">{isAr ? "طالب" : "Student"}</option>
                   <option value="teacher">{isAr ? "معلم" : "Teacher"}</option>
                   <option value="parent">{isAr ? "ولي أمر" : "Parent"}</option>
@@ -546,11 +546,11 @@ export default function UsersPage() {
                 </select>
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الدولة" : "Country"}</label>
-                <input value={addCountry} onChange={(e) => setAddCountry(e.target.value)} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary transition-colors" />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الدولة" : "Country"}</label>
+                <input value={addCountry} onChange={(e) => setAddCountry(e.target.value)} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary transition-colors" />
               </div>
             </div>
-            <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end">
+            <div className="p-5 border-t border-line/60 flex gap-3 justify-end">
               <Button variant="outline" onClick={() => { setShowAddModal(false); setAddErrors({}) }} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button onClick={handleAddUser} disabled={saving} className="rounded-xl bg-primary hover:bg-primary-hover text-white">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : (isAr ? "إضافة" : "Add User")}
@@ -564,22 +564,22 @@ export default function UsersPage() {
       {showEditModal && editUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl shadow-xl w-full max-w-md">
-            <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-              <h3 className="text-lg font-bold text-[#0F172A]">{isAr ? "تعديل المستخدم" : "Edit User"}</h3>
-              <button onClick={() => { setShowEditModal(false); setEditUser(null) }} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#F1F5F9]"><X className="w-4 h-4 text-[#64748B]" /></button>
+            <div className="flex items-center justify-between p-5 border-b border-line/60">
+              <h3 className="text-lg font-bold text-ink">{isAr ? "تعديل المستخدم" : "Edit User"}</h3>
+              <button onClick={() => { setShowEditModal(false); setEditUser(null) }} className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-tint"><X className="w-4 h-4 text-soft" /></button>
             </div>
             <div className="p-5 space-y-4">
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الاسم الكامل" : "Full Name"}</label>
-                <input value={editUser.name} onChange={(e) => setEditUser({ ...editUser, name: e.target.value })} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الاسم الكامل" : "Full Name"}</label>
+                <input value={editUser.name} onChange={(e) => setEditUser({ ...editUser, name: e.target.value })} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "البريد الإلكتروني" : "Email"}</label>
-                <input type="email" value={editUser.email} onChange={(e) => setEditUser({ ...editUser, email: e.target.value })} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "البريد الإلكتروني" : "Email"}</label>
+                <input type="email" value={editUser.email} onChange={(e) => setEditUser({ ...editUser, email: e.target.value })} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الدور" : "Role"}</label>
-                <select value={editUser.role} onChange={(e) => setEditUser({ ...editUser, role: e.target.value })} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white">
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الدور" : "Role"}</label>
+                <select value={editUser.role} onChange={(e) => setEditUser({ ...editUser, role: e.target.value })} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none bg-white">
                   <option value="student">{isAr ? "طالب" : "Student"}</option>
                   <option value="teacher">{isAr ? "معلم" : "Teacher"}</option>
                   <option value="parent">{isAr ? "ولي أمر" : "Parent"}</option>
@@ -587,11 +587,11 @@ export default function UsersPage() {
                 </select>
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الدولة" : "Country"}</label>
-                <input value={editUser.country} onChange={(e) => setEditUser({ ...editUser, country: e.target.value })} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الدولة" : "Country"}</label>
+                <input value={editUser.country} onChange={(e) => setEditUser({ ...editUser, country: e.target.value })} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
               </div>
             </div>
-            <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end">
+            <div className="p-5 border-t border-line/60 flex gap-3 justify-end">
               <Button variant="outline" onClick={() => { setShowEditModal(false); setEditUser(null) }} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button onClick={handleEditUser} disabled={saving} className="rounded-xl bg-primary hover:bg-primary-hover text-white">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : (isAr ? "حفظ" : "Save")}
@@ -608,8 +608,8 @@ export default function UsersPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 mx-auto mb-4">
               <AlertTriangle className="w-6 h-6 text-red-600" />
             </div>
-            <h3 className="text-lg font-bold text-[#0F172A] mb-2">{isAr ? "تأكيد الحذف" : "Confirm Delete"}</h3>
-            <p className="text-sm text-[#64748B] mb-6">{isAr ? "هل أنت متأكد من حذف هذا المستخدم؟ لا يمكن التراجع." : "Are you sure you want to delete this user? This cannot be undone."}</p>
+            <h3 className="text-lg font-bold text-ink mb-2">{isAr ? "تأكيد الحذف" : "Confirm Delete"}</h3>
+            <p className="text-sm text-soft mb-6">{isAr ? "هل أنت متأكد من حذف هذا المستخدم؟ لا يمكن التراجع." : "Are you sure you want to delete this user? This cannot be undone."}</p>
             <div className="flex gap-3 justify-center">
               <Button variant="outline" onClick={() => setConfirmDelete(null)} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button onClick={() => handleDeleteUser(confirmDelete)} className="rounded-xl bg-red-600 hover:bg-red-700 text-white">{isAr ? "حذف" : "Delete"}</Button>
@@ -622,27 +622,27 @@ export default function UsersPage() {
       {showNotifModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white rounded-2xl shadow-xl w-full max-w-md">
-            <div className="flex items-center justify-between p-5 border-b border-[#E2E8F0]/60">
-              <h3 className="text-lg font-bold text-[#0F172A] flex items-center gap-2">
+            <div className="flex items-center justify-between p-5 border-b border-line/60">
+              <h3 className="text-lg font-bold text-ink flex items-center gap-2">
                 <Bell className="w-5 h-5 text-primary" />
                 {isAr ? "إرسال إشعار للمحددين" : "Send Notification to Selected"}
               </h3>
-              <button onClick={() => { setShowNotifModal(false); setNotifTitle(""); setNotifMessage("") }} className="p-2 rounded-lg hover:bg-[#F1F5F9]">
-                <X className="w-4 h-4 text-[#64748B]" />
+              <button onClick={() => { setShowNotifModal(false); setNotifTitle(""); setNotifMessage("") }} className="p-2 rounded-lg hover:bg-tint">
+                <X className="w-4 h-4 text-soft" />
               </button>
             </div>
             <div className="p-5 space-y-4">
-              <p className="text-sm text-[#64748B]">{isAr ? `${selectedIds.size} مستخدم محدد` : `${selectedIds.size} users selected`}</p>
+              <p className="text-sm text-soft">{isAr ? `${selectedIds.size} مستخدم محدد` : `${selectedIds.size} users selected`}</p>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "العنوان" : "Title"} *</label>
-                <input value={notifTitle} onChange={(e) => setNotifTitle(e.target.value)} placeholder={isAr ? "عنوان الإشعار" : "Notification title"} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "العنوان" : "Title"} *</label>
+                <input value={notifTitle} onChange={(e) => setNotifTitle(e.target.value)} placeholder={isAr ? "عنوان الإشعار" : "Notification title"} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary" />
               </div>
               <div>
-                <label className="text-sm font-medium text-[#0F172A] block mb-1.5">{isAr ? "الرسالة" : "Message"} *</label>
-                <textarea value={notifMessage} onChange={(e) => setNotifMessage(e.target.value)} rows={3} placeholder={isAr ? "نص الإشعار" : "Notification message"} className="w-full border border-[#E2E8F0]/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none" />
+                <label className="text-sm font-medium text-ink block mb-1.5">{isAr ? "الرسالة" : "Message"} *</label>
+                <textarea value={notifMessage} onChange={(e) => setNotifMessage(e.target.value)} rows={3} placeholder={isAr ? "نص الإشعار" : "Notification message"} className="w-full border border-line/60 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-primary resize-none" />
               </div>
             </div>
-            <div className="p-5 border-t border-[#E2E8F0]/60 flex gap-3 justify-end">
+            <div className="p-5 border-t border-line/60 flex gap-3 justify-end">
               <Button variant="outline" onClick={() => { setShowNotifModal(false); setNotifTitle(""); setNotifMessage("") }} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button onClick={handleBulkNotify} disabled={bulkLoading || !notifTitle.trim() || !notifMessage.trim()} className="rounded-xl bg-primary hover:bg-primary-hover text-white gap-2">
                 {bulkLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Bell className="w-4 h-4" />}
@@ -660,8 +660,8 @@ export default function UsersPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-100 mx-auto mb-4">
               <AlertTriangle className="w-6 h-6 text-red-600" />
             </div>
-            <h3 className="text-lg font-bold text-[#0F172A] mb-2">{isAr ? "حذف المستخدمين المحددين" : "Delete Selected Users"}</h3>
-            <p className="text-sm text-[#64748B] mb-6">{isAr ? `هل أنت متأكد من حذف ${selectedIds.size} مستخدم؟ لا يمكن التراجع.` : `Are you sure you want to delete ${selectedIds.size} users? This cannot be undone.`}</p>
+            <h3 className="text-lg font-bold text-ink mb-2">{isAr ? "حذف المستخدمين المحددين" : "Delete Selected Users"}</h3>
+            <p className="text-sm text-soft mb-6">{isAr ? `هل أنت متأكد من حذف ${selectedIds.size} مستخدم؟ لا يمكن التراجع.` : `Are you sure you want to delete ${selectedIds.size} users? This cannot be undone.`}</p>
             <div className="flex gap-3 justify-center">
               <Button variant="outline" onClick={() => setConfirmBulkDelete(false)} className="rounded-xl">{isAr ? "إلغاء" : "Cancel"}</Button>
               <Button onClick={handleBulkDelete} disabled={bulkLoading} className="rounded-xl bg-red-600 hover:bg-red-700 text-white gap-2">

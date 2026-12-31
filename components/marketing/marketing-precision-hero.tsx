@@ -2,90 +2,52 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { m } from "framer-motion"
-import { ArrowRight, GraduationCap, ShoppingBag } from "lucide-react"
 import { useI18n } from "@/lib/i18n"
-import { MEDEX_MARKETING_IMAGES } from "@/components/marketing/medex-marketing-images"
+import { useStore } from "@/lib/store"
+import { getDashboardPath } from "@/lib/utils"
 
 export function MarketingPrecisionHero() {
-  const { locale, t, dir } = useI18n()
+  const { locale } = useI18n()
+  const { isLoggedIn, user, hydrated } = useStore()
   const isAr = locale === "ar"
+  const signedIn = hydrated && isLoggedIn && user
 
   return (
-    <section className="relative flex min-h-0 items-center overflow-hidden mds-tonal-layering-1 pt-20 pb-12 sm:pt-24 sm:pb-16 lg:min-h-[720px] lg:pt-28 lg:pb-20" aria-labelledby="mds-hero-heading">
-      <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <m.div
-          className="relative z-10 lg:col-span-7"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-        >
-          <span className="mb-6 inline-block rounded-full bg-mds-secondary-container px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-mds-on-secondary-container">
-            {t("marketing.heroBadge")}
-          </span>
-          <h1
-            id="mds-hero-heading"
-            className="mb-6 text-3xl font-extrabold leading-[1.05] tracking-tight text-mds-on-background sm:mb-8 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
-          >
-            {isAr ? (
-              <>
-                <span className="block">{t("marketing.heroTitleBefore")}</span>
-                <span className="text-mds-primary">{t("marketing.heroTitleHighlight")}</span>{" "}
-                <span className="block">{t("marketing.heroTitleAfter")}</span>
-              </>
-            ) : (
-              <>
-                <span className="block">
-                  {t("marketing.heroTitleBefore")} <br />
-                  <span className="text-mds-primary">{t("marketing.heroTitleHighlight")}</span>{" "}
-                  {t("marketing.heroTitleAfter")}
-                </span>
-              </>
-            )}
+    <section className="bg-primary text-white" aria-labelledby="home-heading">
+      <div className="mx-auto grid max-w-6xl lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:px-8">
+        <div className="self-center px-4 pb-10 pt-8 sm:px-6 lg:px-0 lg:py-20">
+          <h1 id="home-heading" className="text-[2rem] font-extrabold !leading-[1.4] sm:text-5xl xl:text-[3.25rem]">
+            {isAr ? "البرمجة والذكاء الاصطناعي للصف الثاني الثانوي" : "Programming and AI for second-year secondary"}
           </h1>
-          <p className="mb-8 max-w-xl text-base leading-relaxed text-mds-on-surface-variant sm:mb-10 sm:text-lg lg:text-xl">
-            {t("marketing.heroSubtitle")}
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+            {isAr
+              ? "دورة البكالوريا مع المهندس لؤي عصام: شرح الدرس، ثم الواجب، ثم لعبة مباشرة مع زملائك."
+              : "The baccalaureate course with Eng. Loay Essam: the lesson, then homework, then a live game with your class."}
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-            <Link
-              href="/services"
-              className="mds-hero-gradient flex w-full items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-mds-primary/10 transition-transform hover:scale-[1.02] sm:w-auto sm:px-8 sm:py-4"
-            >
-              <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden />
-              {t("marketing.exploreCatalog")}
-              <ArrowRight className={`h-5 w-5 shrink-0 ${dir === "rtl" ? "rotate-180" : ""}`} aria-hidden />
-            </Link>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/courses"
-              className="flex w-full items-center justify-center rounded-md bg-mds-surface-container-lowest px-6 py-3.5 text-sm font-bold text-mds-primary transition-colors hover:bg-mds-surface-container-low sm:w-auto sm:px-8 sm:py-4"
+              className="flex h-[52px] items-center justify-center rounded-xl bg-sun px-7 font-bold text-navy transition-colors hover:bg-sun-hover"
             >
-              <span className="inline-flex items-center gap-2">
-                <GraduationCap className="h-5 w-5" aria-hidden />
-                {t("marketing.educationalPortal")}
-              </span>
+              {isAr ? "شاهد محتوى الدورة" : "See the course"}
+            </Link>
+            <Link
+              href={signedIn ? getDashboardPath(user.role) : "/register"}
+              className="flex h-[52px] items-center justify-center rounded-xl border-[1.5px] border-white/70 px-7 font-bold transition-colors hover:bg-white/10"
+            >
+              {signedIn ? (isAr ? "اذهب إلى لوحتك" : "Go to your dashboard") : isAr ? "إنشاء حساب" : "Create account"}
             </Link>
           </div>
-        </m.div>
-
-        <div className="relative lg:col-span-5">
-          <div className="mds-hero-gradient absolute -top-20 -right-20 h-64 w-64 rounded-full opacity-20 blur-3xl max-lg:right-0 sm:h-96 sm:w-96" />
-          <m.div
-            className="relative overflow-hidden rounded-xl shadow-2xl"
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <Image
-              src={MEDEX_MARKETING_IMAGES.hero}
-              alt=""
-              width={800}
-              height={960}
-              className="aspect-[4/5] w-full max-h-[420px] object-cover object-[center_12%] sm:aspect-auto sm:max-h-none sm:h-[380px] sm:object-[center_18%] md:h-[480px] md:object-[center_22%] lg:h-[560px] lg:object-center xl:h-[600px]"
-              priority
-              sizes="(max-width: 1024px) 100vw, 40vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-mds-on-background/40 to-transparent" />
-          </m.div>
+        </div>
+        <div className="relative h-80 overflow-hidden sm:h-[420px] lg:mt-10 lg:h-auto lg:min-h-[520px] lg:rounded-t-3xl">
+          <Image
+            src="/brand/hero/loay-essam.jpg"
+            alt={isAr ? "المهندس لؤي عصام" : "Eng. Loay Essam"}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="object-cover object-[50%_18%]"
+          />
         </div>
       </div>
     </section>

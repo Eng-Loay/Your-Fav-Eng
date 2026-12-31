@@ -156,7 +156,7 @@ export default function QuizBuilder({
           <div className="flex items-center justify-between bg-white rounded-lg border border-slate-200/60 p-3">
             <div>
               <p className="text-xs font-medium text-slate-700">مطلوب للمتابعة</p>
-              <p className="text-[10px] text-slate-400">يجب اجتياز الاختبار للانتقال</p>
+              <p className="text-xs text-slate-400">يجب اجتياز الاختبار للانتقال</p>
             </div>
             <Switch
               checked={settings.requiredToContinue}
@@ -214,7 +214,7 @@ export default function QuizBuilder({
                 <p className="text-sm font-medium text-slate-900 truncate">
                   {q.question || "سؤال بدون عنوان"}
                 </p>
-                <p className="text-[10px] text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-400 mt-0.5">
                   {quizTypeConfig[q.type].label} — {q.options.length} خيارات
                 </p>
               </div>

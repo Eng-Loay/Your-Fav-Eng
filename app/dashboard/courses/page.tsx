@@ -43,10 +43,9 @@ export default function MyCoursesPage() {
         instructorAr: instructorName,
         instructorEn: instructorName,
         progress,
-        completedLessons: Math.round((progress / 100) * 50),
-        lessons: 50,
-        hours: Number(c?.duration ?? 20),
-        rating: Number(c?.averageRating ?? 4.5),
+        // The API gives the duration in minutes.
+        hours: Math.round(Number(c?.duration ?? 0) / 60),
+        rating: Number(c?.averageRating ?? 0),
       }
     })
   }, [apiCourses])
@@ -83,10 +82,10 @@ export default function MyCoursesPage() {
         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div>
-          <h2 className="text-2xl font-extrabold text-[#0F172A]">
+          <h2 className="text-2xl font-extrabold text-ink">
             {locale === "ar" ? "دوراتي" : "My Courses"}
           </h2>
-          <p className="text-sm text-[#94A3B8] mt-1">
+          <p className="text-sm text-soft mt-1">
             {locale === "ar"
               ? `${myCourses.length} دورات مسجلة`
               : `${myCourses.length} courses enrolled`}
@@ -107,7 +106,7 @@ export default function MyCoursesPage() {
         transition={{ delay: 0.1 }}
         className="flex flex-col sm:flex-row items-start sm:items-center gap-4"
       >
-        <div className="flex items-center gap-1 rounded-2xl border border-[#E2E8F0]/60 bg-white p-1">
+        <div className="flex items-center gap-1 rounded-2xl border border-line/60 bg-white p-1">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -115,13 +114,13 @@ export default function MyCoursesPage() {
               className={`relative flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all ${
                 activeTab === tab.key
                   ? "bg-primary text-white shadow-md shadow-primary/20"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+                  : "text-soft hover:text-ink"
               }`}
             >
               {tab.label}
               <span
                 className={`flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold ${
-                  activeTab === tab.key ? "bg-white/20 text-white" : "bg-[#F1F5F9] text-[#94A3B8]"
+                  activeTab === tab.key ? "bg-white/20 text-white" : "bg-tint text-soft"
                 }`}
               >
                 {tab.count}
@@ -131,13 +130,13 @@ export default function MyCoursesPage() {
         </div>
 
         <div className="relative flex-1 max-w-xs">
-          <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+          <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-soft" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={locale === "ar" ? "ابحث في دوراتك..." : "Search courses..."}
-            className="h-11 w-full rounded-xl border border-[#E2E8F0] bg-white ps-10 pe-4 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none transition-all"
+            className="h-11 w-full rounded-xl border border-line bg-white ps-10 pe-4 text-sm text-ink placeholder:text-soft focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none transition-all"
           />
         </div>
       </m.div>
@@ -150,10 +149,10 @@ export default function MyCoursesPage() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="flex flex-col items-center justify-center rounded-2xl border border-[#E2E8F0] bg-white py-20"
+            className="flex flex-col items-center justify-center rounded-2xl border border-line bg-white py-20"
           >
-            <BookOpen className="h-12 w-12 text-[#E2E8F0] mb-4" />
-            <p className="text-sm font-medium text-[#94A3B8]">
+            <BookOpen className="h-12 w-12 text-soft mb-4" />
+            <p className="text-sm font-medium text-soft">
               {searchQuery
                 ? (locale === "ar" ? "لا توجد نتائج" : "No results found")
                 : (locale === "ar" ? "لم تسجل في أي دورة بعد" : "No courses enrolled yet")}
@@ -176,15 +175,15 @@ export default function MyCoursesPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="group overflow-hidden rounded-2xl border border-[#E2E8F0]/60 bg-white shadow-sm transition-all hover:border-primary/15 hover:shadow-lg"
+                  className="group overflow-hidden rounded-2xl border border-line/60 bg-white shadow-sm transition-all hover:border-primary/15 hover:shadow-lg"
                 >
                   {/* Thumbnail */}
-                  <div className="relative aspect-video overflow-hidden bg-[#F1F5F9]">
+                  <div className="relative aspect-video overflow-hidden bg-tint">
                     <Image
                       src={course.thumbnail}
                       alt={locale === "ar" ? course.titleAr : course.titleEn}
                       fill
-                      className="object-contain transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-[50%_15%]"
                       unoptimized
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -204,14 +203,14 @@ export default function MyCoursesPage() {
                           initial={{ width: 0 }}
                           animate={{ width: `${course.progress}%` }}
                           transition={{ duration: 1, delay: 0.3 + i * 0.1, ease: "easeOut" }}
-                          className={`h-full rounded-full ${isComplete ? "bg-emerald-400" : "bg-gradient-to-r from-primary to-primary/90"}`}
+                          className={`h-full rounded-full ${isComplete ? "bg-emerald-400" : "bg-primary"}`}
                         />
                       </div>
                     </div>
 
                     {/* Status badge */}
                     {isComplete && (
-                      <div className="absolute top-3 end-3 flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1.5 text-[11px] font-bold text-white shadow-lg">
+                      <div className="absolute top-3 end-3 flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white shadow-lg">
                         <Trophy className="w-3 h-3" />
                         {locale === "ar" ? "مكتمل" : "Complete"}
                       </div>
@@ -230,22 +229,21 @@ export default function MyCoursesPage() {
 
                   {/* Content */}
                   <div className="p-5">
-                    <p className="text-xs text-[#94A3B8] mb-3">{safeStr(locale === "ar" ? course.instructorAr : course.instructorEn)}</p>
+                    <p className="text-xs text-soft mb-3">{safeStr(locale === "ar" ? course.instructorAr : course.instructorEn)}</p>
 
                     <div className="flex items-center gap-4 mb-4">
-                      <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
-                        <BookOpen className="w-3.5 h-3.5 text-primary" />
-                        <span className="font-semibold text-[#0F172A]">{course.completedLessons}</span>
-                        <span>/ {course.lessons}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
-                        <Clock className="w-3.5 h-3.5 text-primary" />
-                        <span>{course.hours} {locale === "ar" ? "ساعة" : "hrs"}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
-                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                        <span className="font-semibold text-[#0F172A]">{course.rating}</span>
-                      </div>
+                      {course.hours > 0 && (
+                        <div className="flex items-center gap-1.5 text-sm text-soft">
+                          <Clock className="w-4 h-4 text-primary" />
+                          <span>{locale === "ar" ? `${course.hours} ساعات` : `${course.hours} hrs`}</span>
+                        </div>
+                      )}
+                      {course.rating > 0 && (
+                        <div className="flex items-center gap-1.5 text-sm text-soft">
+                          <Star className="w-4 h-4 fill-sun text-sun" />
+                          <span className="font-semibold text-ink">{course.rating}</span>
+                        </div>
+                      )}
                     </div>
 
                     <Link href={`/learning/${course.id}`} className="block">

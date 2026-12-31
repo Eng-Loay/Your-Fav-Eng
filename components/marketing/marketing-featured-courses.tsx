@@ -170,7 +170,7 @@ export function MarketingFeaturedCourses() {
                     className={`${portraitAwareObjectClass(course.image)} transition-transform duration-500 group-hover:scale-110`}
                     sizes="(max-width: 1024px) 100vw, 33vw"
                   />
-                  <div className="absolute start-4 top-4 rounded-md bg-white/90 px-3 py-1 text-[10px] font-bold text-mds-primary backdrop-blur">
+                  <div className="absolute start-4 top-4 rounded-md bg-white/90 px-3 py-1 text-xs font-bold text-mds-primary backdrop-blur">
                     {t(`marketing.${course.badgeKey}`)}
                   </div>
                 </div>

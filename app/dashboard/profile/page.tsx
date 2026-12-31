@@ -194,7 +194,7 @@ export default function ProfilePage() {
             <Button
               onClick={handleSave}
               disabled={saving}
-              className="bg-gradient-to-r from-primary to-primary/90 text-white px-8"
+              className="bg-primary text-white px-8"
             >
               {saving
                 ? locale === "ar" ? "جاري الحفظ..." : "Saving..."

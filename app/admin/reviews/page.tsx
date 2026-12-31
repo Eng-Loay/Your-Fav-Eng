@@ -146,10 +146,10 @@ export default function AdminReviewsPage() {
   return (
     <m.div variants={fadeUp} initial="initial" animate="animate" className="space-y-6">
       <m.div variants={fadeUp}>
-        <h1 className="text-2xl font-bold text-[#0F172A]">
+        <h1 className="text-2xl font-bold text-ink">
           {isAr ? "مراجعة التقييمات" : "Review Management"}
         </h1>
-        <p className="text-sm text-[#64748B] mt-1">
+        <p className="text-sm text-soft mt-1">
           {isAr ? "قبول أو رفض التقييمات وعرضها في الصفحة الرئيسية" : "Approve or reject reviews and show them on homepage"}
         </p>
       </m.div>
@@ -162,7 +162,7 @@ export default function AdminReviewsPage() {
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
               statusFilter === s
                 ? "bg-primary text-white"
-                : "bg-white border border-[#E2E8F0] text-[#64748B] hover:border-primary/50"
+                : "bg-white border border-line text-soft hover:border-primary/50"
             }`}
           >
             {s === "PENDING" && (isAr ? "قيد المراجعة" : "Pending")}
@@ -172,27 +172,27 @@ export default function AdminReviewsPage() {
         ))}
       </m.div>
 
-      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-[#E2E8F0]/60 shadow-sm">
-        <div className="p-4 border-b border-[#E2E8F0]/60">
-          <div className="flex items-center gap-2 bg-[#F1F5F9] rounded-xl px-3 py-2 max-w-md">
-            <Search className="w-4 h-4 text-[#94A3B8]" />
+      <m.div variants={fadeUp} className="bg-white rounded-2xl border border-line/60 shadow-sm">
+        <div className="p-4 border-b border-line/60">
+          <div className="flex items-center gap-2 bg-tint rounded-xl px-3 py-2 max-w-md">
+            <Search className="w-4 h-4 text-soft" />
             <input
               type="text"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1) }}
               placeholder={isAr ? "بحث..." : "Search..."}
-              className="bg-transparent text-sm outline-none w-full text-[#0F172A] placeholder:text-[#94A3B8]"
+              className="bg-transparent text-sm outline-none w-full text-ink placeholder:text-soft"
             />
           </div>
         </div>
 
         {paginated.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 px-4">
-            <Star className="w-12 h-12 text-[#94A3B8] mb-4" />
-            <p className="text-sm font-semibold text-[#0F172A]">
+            <Star className="w-12 h-12 text-soft mb-4" />
+            <p className="text-sm font-semibold text-ink">
               {isAr ? "لا توجد تقييمات" : "No reviews"}
             </p>
-            <p className="text-xs text-[#94A3B8] mt-1">
+            <p className="text-xs text-soft mt-1">
               {statusFilter === "PENDING"
                 ? (isAr ? "لا توجد تقييمات بانتظار المراجعة" : "No reviews pending approval")
                 : (isAr ? "لا توجد تقييمات بهذه الحالة" : "No reviews with this status")}
@@ -203,7 +203,7 @@ export default function AdminReviewsPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px]">
                 <thead>
-                  <tr className="text-[11px] text-[#94A3B8] uppercase tracking-wider border-b border-[#E2E8F0]/40">
+                  <tr className="text-xs text-soft uppercase tracking-wider border-b border-line/40">
                     <th className="text-start px-5 py-3 font-semibold">{isAr ? "الطالب" : "Student"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "الدورة" : "Course"}</th>
                     <th className="text-start px-3 py-3 font-semibold">{isAr ? "التقييم" : "Rating"}</th>
@@ -214,17 +214,17 @@ export default function AdminReviewsPage() {
                 </thead>
                 <tbody>
                   {paginated.map((r) => (
-                    <tr key={r.id} className="border-t border-[#E2E8F0]/40 hover:bg-[#F8FAFC]">
-                      <td className="px-5 py-3 text-sm font-medium text-[#0F172A]">{r.userName}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{r.courseTitle}</td>
+                    <tr key={r.id} className="border-t border-line/40 hover:bg-mist">
+                      <td className="px-5 py-3 text-sm font-medium text-ink">{r.userName}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{r.courseTitle}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-1">
                           <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                           <span className="text-sm font-bold">{r.rating}</span>
                         </div>
                       </td>
-                      <td className="px-3 py-3 text-sm text-[#64748B] max-w-[200px] truncate">{r.comment}</td>
-                      <td className="px-3 py-3 text-sm text-[#64748B]">{r.createdAt}</td>
+                      <td className="px-3 py-3 text-sm text-soft max-w-[200px] truncate">{r.comment}</td>
+                      <td className="px-3 py-3 text-sm text-soft">{r.createdAt}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-1">
                           {statusFilter === "PENDING" && (
@@ -250,7 +250,7 @@ export default function AdminReviewsPage() {
                               onClick={() => handleToggleHomepage(r.id, !r.showOnHomepage)}
                               disabled={actingId === r.id}
                               className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium ${
-                                r.showOnHomepage ? "bg-primary text-white" : "bg-[#F1F5F9] text-[#64748B] hover:bg-[#E2E8F0]"
+                                r.showOnHomepage ? "bg-primary text-white" : "bg-tint text-soft hover:bg-line"
                               }`}
                             >
                               {actingId === r.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Home className="w-3 h-3" />}
@@ -266,15 +266,15 @@ export default function AdminReviewsPage() {
             </div>
 
             {totalPages > 1 && (
-              <div className="flex justify-between px-5 py-3 border-t border-[#E2E8F0]/40">
-                <p className="text-xs text-[#94A3B8]">
+              <div className="flex justify-between px-5 py-3 border-t border-line/40">
+                <p className="text-xs text-soft">
                   {isAr ? `عرض ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, filtered.length)} من ${filtered.length}` : `Showing ${(currentPage - 1) * PAGE_SIZE + 1}-${Math.min(currentPage * PAGE_SIZE, filtered.length)} of ${filtered.length}`}
                 </p>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="w-8 h-8 rounded-lg border border-[#E2E8F0] flex items-center justify-center disabled:opacity-40"
+                    className="w-8 h-8 rounded-lg border border-line flex items-center justify-center disabled:opacity-40"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -282,7 +282,7 @@ export default function AdminReviewsPage() {
                   <button
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="w-8 h-8 rounded-lg border border-[#E2E8F0] flex items-center justify-center disabled:opacity-40"
+                    className="w-8 h-8 rounded-lg border border-line flex items-center justify-center disabled:opacity-40"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
